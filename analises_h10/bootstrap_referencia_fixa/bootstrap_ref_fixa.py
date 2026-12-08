@@ -348,11 +348,18 @@ def sha256(caminho):
     return h.hexdigest()
 
 
+def sha256_lf(caminho):
+    """sha256 do texto com fim de linha normalizado (LF), comparável a `git show <commit>:<arquivo>`."""
+    return hashlib.sha256(Path(caminho).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def git_commit():
     try:
         c = subprocess.run(["git", "rev-parse", "HEAD"], cwd=P.RAIZ, capture_output=True, text=True, check=True)
-        s = subprocess.run(["git", "status", "--porcelain", "--", "analises_h10", "h10_shapley.py",
-                            "divergencia_modelo.py"], cwd=P.RAIZ, capture_output=True, text=True, check=True)
+        # só arquivos de código versionados (as saídas em resultados/ não contam)
+        s = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no", "--",
+                            "analises_h10/bootstrap_referencia_fixa/*.py", "h10_shapley.py", "divergencia_modelo.py"],
+                           cwd=P.RAIZ, capture_output=True, text=True, check=True)
         return c.stdout.strip(), bool(s.stdout.strip())
     except Exception:  # pragma: no cover
         return "desconhecido", None
@@ -406,6 +413,7 @@ def _manifesto(saida, t0, args, grupos, extra=None):
         "python": sys.version, "numpy": np.__version__, "pandas": pd.__version__, "plataforma": platform.platform(),
         "sha256_entradas": {f: sha256(P.RAIZ / f) for f in entradas},
         "sha256_codigo": {f: sha256(_PASTA / f) for f in ("bootstrap_ref_fixa.py", "parametros.py")},
+        "sha256_codigo_lf": {f: sha256_lf(_PASTA / f) for f in ("bootstrap_ref_fixa.py", "parametros.py")},
         **(extra or {}),
     }
     m["sha256_saidas"] = {f.name: sha256(f) for f in sorted(saida.iterdir()) if f.is_file()}
