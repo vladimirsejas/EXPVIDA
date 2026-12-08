@@ -1,4 +1,10 @@
-r"""Bootstrap pareado por blocos de UF das contribuicoes Shapley ABSOLUTAS do H10.
+r"""OBSOLETO — NAO USAR. Este bootstrap recalcula a taxa nacional de referencia dentro de cada
+replica (erro metodologico apontado na auditoria). A versao correta, com referencia nacional fixa,
+esta em analises_h10/bootstrap_referencia_fixa/ (bootstrap_ref_fixa.py). Os arquivos
+H10_BOOTSTRAP_UF_*.csv gerados por este script tambem sao obsoletos e nao devem ser citados.
+A execucao foi bloqueada; o arquivo fica so como registro historico (e para o teste de comparacao).
+
+Bootstrap pareado por blocos de UF das contribuicoes Shapley ABSOLUTAS do H10.
 
 Projeto EXPVIDA (C:\EXPVIDA), estudo H10. Abra no VS Code e clique em Run Python File,
 ou no terminal:  python bootstrap_h10.py
@@ -140,6 +146,8 @@ def carregar(periodos):
 
 
 def principal():
+    raise SystemExit("bootstrap_h10.py esta OBSOLETO (referencia nacional recalculada por replica). "
+                     "Use analises_h10/bootstrap_referencia_fixa/bootstrap_ref_fixa.py")
     ap = argparse.ArgumentParser()
     ap.add_argument("--replicas", type=int, default=B_PADRAO)
     ap.add_argument("--semente", type=int, default=SEMENTE)
