@@ -3,11 +3,13 @@ r"""Compara o bootstrap corrigido (referência fixa) com o antigo e avalia a est
 Na raiz do repositório (C:\EXPVIDA):
     python analises_h10\bootstrap_referencia_fixa\comparar_e_estabilidade.py --validacao resultados\B200_semente20261205 --final resultados\B10000_semente20261205
 
-Lê (sem alterar) os resultados antigos H10_BOOTSTRAP_UF_*.csv da raiz e grava em resultados\comparacao\:
+Lê (sem alterar) os resultados antigos H10_BOOTSTRAP_UF_*.csv da raiz e grava em resultados\comparacao_antigo_B200\:
   COMPARACAO_IC95_ANTIGO_NOVO.csv        IC de phi: antigo x novo (ref. 558 e completa), mesmos sorteios (B=200)
   COMPARACAO_CONTRASTES_ANTIGO_NOVO.csv  contrastes de períodos (phi): antigo x novo, B=200
   COMPARACAO_REPLICA_A_REPLICA.csv       |phi novo - phi antigo| réplica a réplica; checagem de V idêntico
+e em resultados\estabilidade_B\ (quando a execução final existe):
   ESTABILIDADE_B.csv                     IC (phi, %, V) e contrastes com B = 200, 2000, 5000, 10000 (prefixos)
+  IC95_POR_B.csv, CONTRASTES_POR_B.csv   os intervalos de cada B
   CONFERENCIA_PREFIXO.csv                execução B=200 isolada = 200 primeiras réplicas da execução final
 """
 from __future__ import annotations
@@ -63,7 +65,7 @@ def comparar_antigo(rep200, pontos, saida):
     # ---- contrastes de períodos (phi)
     ct = bf.contrastes(rep200, pontos)
     ct = ct[(ct.tipo == "periodo") & (ct.medida == "phi")]
-    a = ant_ct.rename(columns={"periodo_A": "A", "periodo_B": "B", "dif_B_menos_A": "dif_antigo",
+    a = ant_ct.drop(columns=["B"], errors="ignore").rename(columns={"periodo_A": "A", "periodo_B": "B", "dif_B_menos_A": "dif_antigo",
                                "dif_ic95_inf": "antigo_inf", "dif_ic95_sup": "antigo_sup"})
     a = a[["sexo", "grupo", "A", "B", "dif_antigo", "antigo_inf", "antigo_sup"]]
     for ref in P.REFERENCIAS:
@@ -143,7 +145,8 @@ def principal():
     ap = argparse.ArgumentParser()
     ap.add_argument("--validacao", default=str(P.RESULTADOS / f"B{P.B_VALIDACAO}_semente{P.SEMENTE}"))
     ap.add_argument("--final", default=str(P.RESULTADOS / f"B10000_semente{P.SEMENTE}"))
-    ap.add_argument("--saida", default=str(P.RESULTADOS / "comparacao"))
+    ap.add_argument("--saida", default=str(P.RESULTADOS / "comparacao_antigo_B200"))
+    ap.add_argument("--saida-estabilidade", default=str(P.RESULTADOS / "estabilidade_B"))
     args = ap.parse_args()
     saida = Path(args.saida)
     saida.mkdir(parents=True, exist_ok=True)
@@ -160,9 +163,11 @@ def principal():
                               "max_abs_dif_phi": float((x.phi_iso - x.phi_final).abs().max()),
                               "max_abs_dif_V": float((x.V_iso - x.V_final).abs().max()),
                               "pontos_identicos": bool(np.allclose(pontos.phi, pontosF.phi, atol=0, rtol=0))}])
-        conf.to_csv(saida / "CONFERENCIA_PREFIXO.csv", sep=";", index=False)
+        se = Path(args.saida_estabilidade)
+        se.mkdir(parents=True, exist_ok=True)
+        conf.to_csv(se / "CONFERENCIA_PREFIXO.csv", sep=";", index=False)
         print(conf.to_string(index=False))
-        print(estabilidade(repF, pontosF, saida).to_string(index=False))
+        print(estabilidade(repF, pontosF, se).to_string(index=False))
 
 
 if __name__ == "__main__":
