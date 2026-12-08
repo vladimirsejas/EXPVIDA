@@ -11,7 +11,10 @@ sobre 2^12 = 4.096 cenários; contribuições com sinal; soma das contribuiçõe
 
 Uso (na raiz do repositório C:\EXPVIDA):
     python analises_h10\bootstrap_referencia_fixa\bootstrap_ref_fixa.py --replicas 200
-    python analises_h10\bootstrap_referencia_fixa\bootstrap_ref_fixa.py --replicas 10000 --processos 11
+    python analises_h10\bootstrap_referencia_fixa\bootstrap_ref_fixa.py --replicas 10000 --referencias completa
+
+Desempenho: o cálculo é limitado pela memória. Neste notebook (6 núcleos físicos) o melhor é usar ~6 processos;
+com 11 processos a vazão cai pela metade. O BLAS é fixado em 1 thread por processo.
 """
 from __future__ import annotations
 
@@ -27,6 +30,9 @@ import time
 from math import factorial
 from multiprocessing import Pool
 from pathlib import Path
+
+for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")         # antes de importar numpy: evita disputa de threads entre processos
 
 import numpy as np
 import pandas as pd
@@ -130,10 +136,8 @@ def valores_cenarios(deaths, py, ref, sexo, idade_inicial=P.IDADE_INICIAL, bloco
     M = bits.shape[0]
     if idade_inicial == 1:
         # Caminho rápido: idade a idade, todos os 2^k cenários de uma vez (vetores longos e contíguos).
-        # Blocos de 64 cenários cabem no cache e são ~3x mais rápidos que um bloco único.
         dA = np.ascontiguousarray(delta.transpose(1, 2, 0))    # (A, k, n)
-        return np.concatenate([_e1_80_por_idade(base, dA, bits[i:i + 64]).var(axis=1)   # ddof = 0
-                               for i in range(0, M, 64)])
+        return _var_e1_80_cenarios(base, dA, bits)
     vals = np.empty(M)
     deltaT = np.ascontiguousarray(delta.reshape(n * A, k).T)  # (k, n*A)
     for ini in range(0, M, bloco):
@@ -159,24 +163,41 @@ def _e1_80_rapido(m):
     return e
 
 
-def _e1_80_por_idade(base, dA, bits):
-    """e1-80 [2^k, n] para todos os cenários; base (n, A), dA (A, k, n), bits (2^k, k).
+def _var_e1_80_cenarios(base, dA, bits, bloco=64):
+    """Var(e1-80) entre territórios para cada cenário; base (n, A), dA (A, k, n), bits (2^k, k).
 
     Mesma tábua de h10_shapley._life_e1_80: q = n m / (1 + n/2 m) truncado em 1, L = n/2 (lx + lx+n).
+    Blocos de 64 cenários e buffers pré-alocados (sem alocação dentro do laço): cabe no cache e escala
+    bem com vários processos.
     """
-    M, n = bits.shape[0], base.shape[0]
-    l = np.ones((M, n))
-    e = np.zeros((M, n))
-    for a in range(base.shape[1]):
-        w = _N_E1[a]
-        m = bits @ dA[a]                                       # (M, n)
-        m += base[:, a]
-        q = w * m / (1.0 + (w / 2.0) * m)
-        np.minimum(q, 1.0, out=q)
-        l_prox = l * (1.0 - q)
-        e += (w / 2.0) * (l + l_prox)
-        l = l_prox
-    return e
+    M = bits.shape[0]
+    A, _, n = dA.shape
+    baseT = np.ascontiguousarray(base.T)                       # (A, n)
+    out = np.empty(M)
+    m, q, l, lp, e, tmp = (np.empty((bloco, n)) for _ in range(6))
+    for i in range(0, M, bloco):
+        b = bits[i:i + bloco]
+        c = b.shape[0]
+        mm, qq, ll, ln, ee, tt = m[:c], q[:c], l[:c], lp[:c], e[:c], tmp[:c]
+        ll.fill(1.0)
+        ee.fill(0.0)
+        for a in range(A):
+            w = _N_E1[a]
+            np.matmul(b, dA[a], out=mm)
+            mm += baseT[a]                                     # taxa total no cenário
+            np.multiply(mm, w / 2.0, out=tt)
+            tt += 1.0
+            np.multiply(mm, w, out=qq)
+            qq /= tt                                           # q = n m / (1 + n/2 m)
+            np.minimum(qq, 1.0, out=qq)
+            np.subtract(1.0, qq, out=qq)
+            np.multiply(ll, qq, out=ln)                        # l(x+n)
+            np.add(ll, ln, out=tt)
+            tt *= w / 2.0
+            ee += tt                                           # L = n/2 (lx + lx+n)
+            ll, ln = ln, ll
+        out[i:i + c] = ee.var(axis=1)                          # ddof = 0
+    return out
 
 
 _PESOS_CACHE = {}
@@ -337,7 +358,7 @@ def git_commit():
         return "desconhecido", None
 
 
-def preparar(periodos=P.PERIODOS, sexos=P.SEXOS):
+def preparar(periodos=P.PERIODOS, sexos=P.SEXOS, referencias=P.REFERENCIAS):
     """Carrega os dados, calcula as referências fixas e as estimativas pontuais."""
     causas = ler_causas()
     codigos = [str(c) for c in dm.carregar()[2]]
@@ -347,7 +368,7 @@ def preparar(periodos=P.PERIODOS, sexos=P.SEXOS):
             deaths, py, grupos, d0 = carregar_celula(per, sx)
             u, cods_u = obitos_nao_atribuidos(causas, codigos, per, sx, grupos)
             refs = {"completa": referencia_nacional(deaths, py, u), "558": referencia_nacional(deaths, py)}
-            refs = {k: refs[k] for k in P.REFERENCIAS}
+            refs = {k: refs[k] for k in referencias}
             for r in refs.values():
                 r.setflags(write=False)                       # referência congelada
             dados[(per, sx)] = {"deaths": deaths, "py": py, "grupos": grupos, "refs": refs}
@@ -362,7 +383,7 @@ def preparar(periodos=P.PERIODOS, sexos=P.SEXOS):
                          "pct_sem_microrregiao": 100 * float(u.sum()) / float(deaths.sum() + u.sum()),
                          "codigos_sem_microrregiao": len(cods_u),
                          "max_dif_relativa_ref_completa_vs_558_idades_1_79": float(np.nanmax(np.abs(
-                             refs.get("completa", refs[P.REFERENCIAS[0]])[1:17].sum(1) /
+                             referencia_nacional(deaths, py, u)[1:17].sum(1) /
                              referencia_nacional(deaths, py)[1:17].sum(1) - 1))),
                          **{f"fechamento_{k}": v for k, v in d0.items() if k != "territories"}})
     return dados, codigos, pd.DataFrame(pontos), pd.DataFrame(diag)
@@ -372,7 +393,9 @@ def principal(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--replicas", type=int, default=P.B_VALIDACAO)
     ap.add_argument("--semente", type=int, default=P.SEMENTE)
-    ap.add_argument("--processos", type=int, default=max(1, (os.cpu_count() or 2) - 1))
+    ap.add_argument("--processos", type=int, default=max(1, min(6, (os.cpu_count() or 2) // 2)))
+    ap.add_argument("--referencias", nargs="+", default=list(P.REFERENCIAS), choices=list(P.REFERENCIAS),
+                    help="referências a reamostrar (padrão: completa e 558)")
     ap.add_argument("--saida", type=str, default=None, help="pasta de saída (padrão: resultados/B<replicas>_semente<semente>)")
     args = ap.parse_args(argv)
     t0 = time.time()
@@ -381,7 +404,7 @@ def principal(argv=None):
     if any(saida.iterdir()):
         raise SystemExit(f"{saida} não está vazia: não sobrescrevo resultados. Apague ou use --saida.")
 
-    dados, codigos, pontos, diag = preparar()
+    dados, codigos, pontos, diag = preparar(referencias=tuple(args.referencias))
     lista, sorteios = sortear(codigos, args.replicas, args.semente)
     _, pos = blocos_por_uf(codigos)
     print(f"{len(codigos)} microrregiões, {len(lista)} UFs, B={args.replicas}, {args.processos} processos", flush=True)
@@ -428,7 +451,7 @@ def principal(argv=None):
         "estimando": {"idade_inicial": P.IDADE_INICIAL, "agrupamento": P.AGRUPAMENTO, "versao_causas": P.VERSAO_CAUSAS,
                       "fracao_indeterminada_agressao": P.FRACAO_INDETERMINADA_AGRESSAO, "pesos": "iguais",
                       "variancia": "ddof=0", "grupos": grupos, "periodos": list(P.PERIODOS)},
-        "referencias": list(P.REFERENCIAS), "referencia_principal": P.REFERENCIA_PRINCIPAL,
+        "referencias": list(args.referencias), "referencia_principal": P.REFERENCIA_PRINCIPAL,
         "git_commit": commit, "codigo_com_alteracoes_nao_commitadas": sujo,
         "python": sys.version, "numpy": np.__version__, "pandas": pd.__version__, "plataforma": platform.platform(),
         "sha256_entradas": {f: sha256(P.RAIZ / f) for f in entradas},
