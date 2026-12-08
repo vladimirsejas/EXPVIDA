@@ -464,13 +464,13 @@ def consolidar(pasta_segmentos, B, saida=None):
         man0 = man0 or man
         if (man["semente"], man["B"], man["referencias"]) != (man0["semente"], man0["B"], man0["referencias"]):
             raise ValueError(f"Segmento {s.name} com parâmetros diferentes")
-        p = pd.read_csv(s / "PONTOS.csv", sep=";")
+        p = pd.read_csv(s / "PONTOS.csv", sep=";", float_precision="round_trip")
         if pontos is None:
-            pontos, diag = p, pd.read_csv(s / "DIAGNOSTICOS.csv", sep=";")
+            pontos, diag = p, pd.read_csv(s / "DIAGNOSTICOS.csv", sep=";", float_precision="round_trip")
         elif not p.equals(pontos):
             raise ValueError(f"Pontos diferentes no segmento {s.name}")
-        reps.append(pd.read_csv(s / "REPLICAS.csv.gz", sep=";"))
-        sort.append(pd.read_csv(s / "SORTEIOS.csv", sep=";"))
+        reps.append(pd.read_csv(s / "REPLICAS.csv.gz", sep=";", float_precision="round_trip"))
+        sort.append(pd.read_csv(s / "SORTEIOS.csv", sep=";", float_precision="round_trip"))
         cobertos = fim
         if cobertos >= B:
             break

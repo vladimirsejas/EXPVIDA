@@ -33,16 +33,16 @@ CHAVE = ["periodo", "sexo", "grupo"]
 
 def ler_execucao(pasta):
     pasta = Path(pasta)
-    rep = pd.read_csv(pasta / "REPLICAS.csv.gz", sep=";")
-    pontos = pd.read_csv(pasta / "PONTOS.csv", sep=";")
+    rep = pd.read_csv(pasta / "REPLICAS.csv.gz", sep=";", float_precision="round_trip")
+    pontos = pd.read_csv(pasta / "PONTOS.csv", sep=";", float_precision="round_trip")
     return rep, pontos
 
 
 def comparar_antigo(rep200, pontos, saida):
     raiz = P.RAIZ
-    ant_rep = pd.read_csv(raiz / "H10_BOOTSTRAP_UF_REPLICAS.csv", sep=";")
-    ant_ic = pd.read_csv(raiz / "H10_BOOTSTRAP_UF_PHI_IC95.csv", sep=";")
-    ant_ct = pd.read_csv(raiz / "H10_BOOTSTRAP_UF_CONTRASTES.csv", sep=";")
+    ant_rep = pd.read_csv(raiz / "H10_BOOTSTRAP_UF_REPLICAS.csv", sep=";", float_precision="round_trip")
+    ant_ic = pd.read_csv(raiz / "H10_BOOTSTRAP_UF_PHI_IC95.csv", sep=";", float_precision="round_trip")
+    ant_ct = pd.read_csv(raiz / "H10_BOOTSTRAP_UF_CONTRASTES.csv", sep=";", float_precision="round_trip")
     novo_ic = bf.resumir(rep200, pontos)
 
     # ---- IC de phi
