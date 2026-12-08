@@ -1,0 +1,90 @@
+﻿C:\Python314\python.exe : test_eficiencia_nos_arquivos_originais 
+(testes_h10_auditoria.TestReproducaoDosResultadosV2.test_eficiencia_nos_arquivos_originais) ... ok
+No linha:1 caractere:393
++ ... t=Get-Date; C:\Python314\python.exe -B -m unittest -v testes_h10_audi ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_eficiencia...iginais) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_fechamento_dos_dados (testes_h10_auditoria.TestReproducaoDosResultadosV2.test_fechamento_dos_dados)
+Soma das causas = obitos gerais em todas as celulas, exceto 2000-2004 (37 obitos, microrregiao 43016). ... ok
+test_reproducao_independente_dos_36_conjuntos 
+(testes_h10_auditoria.TestReproducaoDosResultadosV2.test_reproducao_independente_dos_36_conjuntos) ... ok
+test_tensor_igual_ao_do_modulo_original 
+(testes_h10_auditoria.TestReproducaoDosResultadosV2.test_tensor_igual_ao_do_modulo_original) ... ok
+test_eficiencia (testes_h10_auditoria.TestShapleyAbstrato.test_eficiencia) ... ok
+test_jogador_nulo (testes_h10_auditoria.TestShapleyAbstrato.test_jogador_nulo) ... ok
+test_linearidade (testes_h10_auditoria.TestShapleyAbstrato.test_linearidade) ... ok
+test_monte_carlo_converge_para_exato_k12 
+(testes_h10_auditoria.TestShapleyAbstrato.test_monte_carlo_converge_para_exato_k12) ... FAIL
+test_pesos_somam_um (testes_h10_auditoria.TestShapleyAbstrato.test_pesos_somam_um) ... ok
+test_simetria (testes_h10_auditoria.TestShapleyAbstrato.test_simetria) ... ok
+test_subconjuntos_igual_permutacoes (testes_h10_auditoria.TestShapleyAbstrato.test_subconjuntos_igual_permutacoes) ... 
+ok
+test_equalizar_tudo_zera_variancia 
+(testes_h10_auditoria.TestShapleyVarianciaTerritorial.test_equalizar_tudo_zera_variancia) ... ok
+test_fechamento_exato (testes_h10_auditoria.TestShapleyVarianciaTerritorial.test_fechamento_exato) ... ok
+test_grupo_sem_heterogeneidade_tem_phi_zero 
+(testes_h10_auditoria.TestShapleyVarianciaTerritorial.test_grupo_sem_heterogeneidade_tem_phi_zero) ... ok
+test_invariancia_escala_de_exposicao 
+(testes_h10_auditoria.TestShapleyVarianciaTerritorial.test_invariancia_escala_de_exposicao)
+Multiplicar obitos e pessoas-ano pela mesma constante nao altera taxas nem Shapley. ... ok
+test_invariancia_ordem_dos_grupos 
+(testes_h10_auditoria.TestShapleyVarianciaTerritorial.test_invariancia_ordem_dos_grupos) ... ok
+test_invariancia_ordem_dos_territorios 
+(testes_h10_auditoria.TestShapleyVarianciaTerritorial.test_invariancia_ordem_dos_territorios) ... ok
+test_nan_nao_e_detectado_pelo_original 
+(testes_h10_auditoria.TestShapleyVarianciaTerritorial.test_nan_nao_e_detectado_pelo_original)
+ACHADO DE AUDITORIA: NaN em obitos passa pelas validacoes e produz resultado NaN sem erro. ... ok
+test_obitos_negativos_rejeitados 
+(testes_h10_auditoria.TestShapleyVarianciaTerritorial.test_obitos_negativos_rejeitados) ... ok
+test_original_igual_independente 
+(testes_h10_auditoria.TestShapleyVarianciaTerritorial.test_original_igual_independente) ... ok
+test_pessoas_ano_zero_rejeitado (testes_h10_auditoria.TestShapleyVarianciaTerritorial.test_pessoas_ano_zero_rejeitado) 
+... ok
+test_sem_obitos_variancia_zero (testes_h10_auditoria.TestShapleyVarianciaTerritorial.test_sem_obitos_variancia_zero) 
+... ok
+test_sensibilidade_arredondamento_de_obitos 
+(testes_h10_auditoria.TestShapleyVarianciaTerritorial.test_sensibilidade_arredondamento_de_obitos)
+Perturbar obitos em +-1 em celulas aleatorias muda os percentuais por menos de 0,5 p.p. ... ok
+test_simetria_de_grupos_identicos 
+(testes_h10_auditoria.TestShapleyVarianciaTerritorial.test_simetria_de_grupos_identicos) ... ok
+test_um_grupo_apenas (testes_h10_auditoria.TestShapleyVarianciaTerritorial.test_um_grupo_apenas) ... ok
+test_e_dentro_dos_limites (testes_h10_auditoria.TestTabuaDeVida.test_e_dentro_dos_limites) ... ok
+test_monotonia_taxas_maiores_reduzem_e (testes_h10_auditoria.TestTabuaDeVida.test_monotonia_taxas_maiores_reduzem_e) 
+... ok
+test_original_igual_independente (testes_h10_auditoria.TestTabuaDeVida.test_original_igual_independente) ... ok
+test_ramo_de_mortalidade_infantil_alta (testes_h10_auditoria.TestTabuaDeVida.test_ramo_de_mortalidade_infantil_alta)
+m0 >= 0,107 muda as constantes a0/a1: original e independente devem concordar nos dois lados do limiar. ... ok
+test_sem_mortalidade (testes_h10_auditoria.TestTabuaDeVida.test_sem_mortalidade) ... ok
+test_vetorizada_igual_escalar (testes_h10_auditoria.TestTabuaDeVida.test_vetorizada_igual_escalar) ... ERROR
+
+======================================================================
+ERROR: test_vetorizada_igual_escalar (testes_h10_auditoria.TestTabuaDeVida.test_vetorizada_igual_escalar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\EXPVIDA\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py", line 46, in test_vetorizada_igual_escalar
+    esc = np.array([ind.e0_80_escalar(l, sexo) for l in m])
+                    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\EXPVIDA\ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py", line 83, in e0_80_escalar
+    a0, a1 = [float(x) for x in _a01(np.array([m[0]]), sexo)]
+              ~~~~~^^^
+TypeError: only 0-dimensional arrays can be converted to Python scalars
+
+======================================================================
+FAIL: test_monte_carlo_converge_para_exato_k12 
+(testes_h10_auditoria.TestShapleyAbstrato.test_monte_carlo_converge_para_exato_k12)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\EXPVIDA\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py", line 131, in 
+test_monte_carlo_converge_para_exato_k12
+    self.assertLess(np.max(np.abs(mc - ex)) / np.max(np.abs(ex)), 0.05)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: np.float64(0.05728687125605633) not less than 0.05
+
+----------------------------------------------------------------------
+Ran 31 tests in 219.034s
+
+FAILED (failures=1, errors=1)
+
+  maior diferenca absoluta de contribuicao entre original e independente (36 conjuntos): 4.441e-16

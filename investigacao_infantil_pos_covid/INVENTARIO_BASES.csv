@@ -1,0 +1,12 @@
+arquivo;fonte;periodo;unidade_analise;variaveis;faixas_etarias;cruzamentos_possiveis;limitacoes;usado_nesta_investigacao
+CAUSAS_MUNICIPIO.csv;SIM/DATASUS (residencia);2000-2024 em 6 janelas;municipio x sexo x faixa x causa;obitos;0, 1-14, 15-29, 30-59, 60-69, 70-79, 80+;POP_MUNICIPIO, MUNICIPIOS_INDICADORES, CNES;faixa 1-14 e 15-29 sao largas (nao separa 15-19); 39 grupos de causa; sem hospitalizacao;sim (verificado: 4.190.204 linhas)
+POP_MUNICIPIO.csv;IBGE/POPSVS via DATASUS;2000-2024 em 6 janelas;municipio x sexo x faixa;pessoas_ano;0, 1-14, 15-29, 30-59, 60-69, 70-79, 80+;CAUSAS_MUNICIPIO;denominadores de 2022+ ligados ao Censo 2022 (possivel descontinuidade); incerteza da populacao nao propagada;sim
+BRASIL_taxas_por_idade.csv;SIM + POPSVS (derivado);2000-2024 em 6 janelas;microrregiao, UF e Brasil x sexo x idade;obitos, pessoas_ano;0, 1-4, 5-9, 10-14, 15-19, ... 80+;UF/regiao;sem causa; 2020-2021 e 2022-2024 sao janelas curtas;sim
+MUNICIPIOS_INDICADORES.csv;SIM + IBGE/IDHM (derivado);janela agregada;municipio;taxas empiricas-Bayes de causas externas, idosos, IDHM_R, IDHM_E;adultos e idosos principalmente;CAUSAS_MUNICIPIO;quase nenhuma variavel infantil;lido (cabecalho), nao usado
+CNES_EQUIPES_MUNICIPIO.csv;CNES/DATASUS;2010-2024 (a confirmar);municipio x tipo de equipe;equipes;nao se aplica;oferta de APS por municipio;log mostra equipes com data de desativacao; cobertura anual a conferir;lido (cabecalho), nao analisado
+IBGE_SOCIOECONOMICO_MUNICIPIOS.csv;IBGE;varios;municipio;indicadores socioeconomicos;nao verificado;vulnerabilidade, renda;nao aberto nesta rodada (248 MB);nao
+CENSO2022_SOCIO_MUNICIPIOS.csv e CENSO2022_COMPACTO.csv;IBGE Censo 2022;2022;municipio;variaveis do Censo;nao verificado;denominador e saneamento;nao abertos (678 MB e 33 MB);nao
+CALAZANS_CAUSAS_ANUAL.csv;SIM (projeto Calazans);anual;nao verificado;causas por ano;nao verificado;serie anual por causa;857 MB, acima do limite de copia; nao aberto;nao (possivel fonte de serie anual)
+CALAZANS_SERIE_ANUAL.csv;SIM (projeto Calazans);anual;nao verificado;serie anual;nao verificado;resolucao anual de ondas;copiado, nao analisado;nao
+VIOLENCIA_ANUAL_MUNICIPIO.csv;SIM (homicidio por ocorrencia);anual;municipio;homicidios;nao verificado;violencia contra criancas;nao aberto;nao
+SIH/SUS, SIA, SINAN, SIVEP-Gripe, SI-PNI, SISAB, SINASC, PeNSE, INEP, INMET, INPE;nao existem no EXPVIDA;-;-;-;-;-;ver LACUNAS_DADOS.md;nao

@@ -1,0 +1,2 @@
+
+  maior diferenca absoluta de contribuicao entre original e independente (36 conjuntos): 4.441e-16
