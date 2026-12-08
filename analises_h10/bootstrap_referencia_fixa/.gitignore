@@ -1,0 +1,6 @@
+# Réplicas das pastas consolidadas: são cópias dos segmentos versionados em
+# resultados/segmentos_B10000_semente20261205/ (recrie com --consolidar B; o sha256
+# esperado está no MANIFESTO.json de cada pasta).
+resultados/B2000_semente20261205/REPLICAS.csv.gz
+resultados/B5000_semente20261205/REPLICAS.csv.gz
+resultados/B10000_semente20261205/REPLICAS.csv.gz

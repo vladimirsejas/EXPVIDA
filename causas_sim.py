@@ -17,8 +17,8 @@ A ligacao municipio-microrregiao vem de MUNICIPIO_MICRORREGIAO.csv (na mesma pas
 tabela_municipio_microrregiao.py).
 
 Grava na pasta do script, SO DUAS TABELAS PEQUENAS (nenhum registro individual e guardado):
-  CAUSAS_OBITOS_2015_2019.csv   microrregiao;sexo;idade_inicio;causa;obitos
-  CAUSAS_QUALIDADE.csv          por UF e ano: total de obitos lidos, ignorados por sexo, idade e municipio, sem causa
+  CAUSAS_OBITOS_2015_2019_V2.csv microrregiao;sexo;idade_inicio;causa;obitos
+  CAUSAS_QUALIDADE_V2.csv        por UF e ano: total de obitos lidos, ignorados por sexo, idade e municipio, sem causa
 Nao altera nenhum arquivo do EXPVIDA. Nao envia nada para a internet alem do download do DATASUS.
 """
 import concurrent.futures
@@ -35,22 +35,33 @@ import brasil_expectativa as be
 import inventario_sim_ac as inv
 
 PASTA = os.path.dirname(os.path.abspath(__file__))
-CACHE = os.path.join(tempfile.gettempdir(), "expvida_causas_cache")
+CACHE = os.path.join(tempfile.gettempdir(), "expvida_causas_cache_v3")
 ANOS = (2015, 2016, 2017, 2018, 2019)
 UFS = be.UFS
 PROCESSOS = be.PROCESSOS
 CAMINHO_SIM = be.CAMINHO_SIM
 GRUPOS = ["agressoes", "intervencao_legal", "suicidio", "transporte", "intencao_indeterminada", "acidentes_outros",
-          "externas_outras", "infecciosas", "neoplasias", "endocrinas_nutricionais", "circulatorias", "respiratorias",
+          "externas_outras", "covid19", "infecciosas", "neoplasias", "endocrinas_nutricionais", "circulatorias", "respiratorias",
           "digestivas", "perinatais", "congenitas", "mal_definidas", "outras_doencas", "sem_causa"]
 
 
-def grupo_causa(cb):
-    """CAUSABAS (bytes, ex.: b'X954') -> grupo de causa (mutuamente exclusivo)."""
+def grupo_causa(cb, linhas_do_atestado=()):
+    """Classifica causa basica; COVID exige B34.2 e marcador U07.1/U07.2."""
     s = cb.decode("latin-1").strip().upper()
     if len(s) < 3 or not s[0].isalpha() or not s[1:3].isdigit():
         return "sem_causa"
     L, n = s[0], int(s[1:3])
+    codigo_normalizado = s.replace(".", "").replace("-", "").replace(" ", "")
+    if codigo_normalizado in ("U071", "U072"):
+        return "covid19"
+    if L == "B" and n == 34:
+        if isinstance(linhas_do_atestado, bool):
+            marcador = linhas_do_atestado
+        else:
+            codigos = "".join(ch for valor in linhas_do_atestado for ch in (valor.decode("latin-1") if isinstance(valor, bytes) else str(valor)).upper() if ch.isalnum())
+            marcador = "U071" in codigos or "U072" in codigos
+        if marcador:
+            return "covid19"
     if L in "VWXY":
         if L == "X" and 60 <= n <= 84:
             return "suicidio"
@@ -107,8 +118,9 @@ def contar(dbf, mapa):
     i0, i1 = pos["IDADE"]
     m0, m1 = pos["CODMUNRES"]
     c0, c1 = pos["CAUSABAS"]
+    campos_linhas = [pos[n] for n in ("LINHAA", "LINHAB", "LINHAC", "LINHAD", "LINHAII") if n in pos]
     cont = defaultdict(int)
-    q = {"total": 0, "sexo_ign": 0, "idade_ign": 0, "municipio_ign": 0, "sem_causa": 0}
+    q = {"total": 0, "sexo_ign": 0, "idade_ign": 0, "municipio_ign": 0, "sem_causa": 0, "sem_colunas_linhas": 0, "b342_com_u07": 0, "b342_sem_u07": 0, "u07_basica": 0}
     grupos_idade, grupos_causa = {}, {}
     base = tam_cab
     fim = len(dbf)
@@ -117,6 +129,8 @@ def contar(dbf, mapa):
             break
         if dbf[base] != 0x2A:
             q["total"] += 1
+            if len(campos_linhas) < 5:
+                q["sem_colunas_linhas"] += 1
             sx = dbf[base + s0:base + s1].strip()
             if sx != b"1" and sx != b"2":
                 q["sexo_ign"] += 1
@@ -134,9 +148,17 @@ def contar(dbf, mapa):
                         q["municipio_ign"] += 1
                     else:
                         cb = dbf[base + c0:base + c1].strip()
-                        gc = grupos_causa.get(cb)
+                        marcadores = [dbf[base + a:base + b].strip() for a, b in campos_linhas]
+                        tem_marcador = any("U071" in v.decode("latin-1").upper().replace(".", "").replace("-", "").replace(" ", "") or "U072" in v.decode("latin-1").upper().replace(".", "").replace("-", "").replace(" ", "") for v in marcadores)
+                        cb_norm = cb.decode("latin-1").upper().replace(".", "").replace("-", "").replace(" ", "")
+                        if cb_norm.startswith("B342"):
+                            q["b342_com_u07" if tem_marcador else "b342_sem_u07"] += 1
+                        elif cb_norm.startswith("U07"):
+                            q["u07_basica"] += 1
+                        chave = (cb, tem_marcador)
+                        gc = grupos_causa.get(chave)
                         if gc is None:
-                            gc = grupos_causa[cb] = grupo_causa(cb)
+                            gc = grupos_causa[chave] = grupo_causa(cb, tem_marcador)
                         if gc == "sem_causa":
                             q["sem_causa"] += 1
                         cont[(mic, sx.decode("latin-1"), g, gc)] += 1
@@ -184,19 +206,19 @@ def principal():
         r = be._ler_pickle(os.path.join(CACHE, "causas_%s_%d.pkl" % (uf, a)))
         for k, v in r["cont"].items():
             soma[k] += v
-        qual.append([uf, a] + [r["q"][c] for c in ("total", "sexo_ign", "idade_ign", "municipio_ign", "sem_causa")])
-    with open(os.path.join(PASTA, "CAUSAS_OBITOS_2015_2019.csv"), "w", encoding="utf-8", newline="") as f:
+        qual.append([uf, a] + [r["q"][c] for c in ("total", "sexo_ign", "idade_ign", "municipio_ign", "sem_causa", "sem_colunas_linhas", "b342_com_u07", "b342_sem_u07", "u07_basica")])
+    with open(os.path.join(PASTA, "CAUSAS_OBITOS_2015_2019_V2.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter=";")
         w.writerow(["microrregiao", "sexo", "idade_inicio", "causa", "obitos"])
         for (mic, sx, g, gc), n in sorted(soma.items()):
             w.writerow([mic, sx, inv_idade(g), gc, n])
-    with open(os.path.join(PASTA, "CAUSAS_QUALIDADE.csv"), "w", encoding="utf-8", newline="") as f:
+    with open(os.path.join(PASTA, "CAUSAS_QUALIDADE_V2.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter=";")
-        w.writerow(["uf", "ano", "obitos_lidos", "sexo_ignorado", "idade_ignorada", "municipio_ignorado", "sem_causa"])
+        w.writerow(["uf", "ano", "obitos_lidos", "sexo_ignorado", "idade_ignorada", "municipio_ignorado", "sem_causa", "sem_colunas_linhas", "b342_com_u07", "b342_sem_u07", "u07_basica"])
         w.writerows(qual)
     import shutil
     shutil.rmtree(CACHE, ignore_errors=True)
-    print("\nPronto. Gravados CAUSAS_OBITOS_2015_2019.csv e CAUSAS_QUALIDADE.csv. Pode fechar.")
+    print("\nPronto. Gravados CAUSAS_OBITOS_2015_2019_V2.csv e CAUSAS_QUALIDADE_V2.csv. Pode fechar.")
 
 
 def inv_idade(g):

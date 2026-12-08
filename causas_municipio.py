@@ -17,7 +17,7 @@ Causas (CAUSABAS, CID-10), mutuamente exclusivas:
   transito_pedestre V01-V09 | transito_ciclista V10-V19 | transito_moto V20-V29 | transito_automovel V40-V49
   transito_pesado V60-V79 | transito_outros (demais V01-V99)
   afogamento W65-W74 | quedas W00-W19 | acidentes_outros (demais W00-X59) | externas_outras (demais V-Y)
-  covid U07 | infecciosas A00-B99 | neoplasias C00-D48 | diabetes E10-E14 | endocrinas_outras (demais E)
+  covid U07.1/U07.2 ou B34.2 + marcador U07.1/U07.2 | infecciosas A00-B99 | neoplasias C00-D48 | diabetes E10-E14 | endocrinas_outras (demais E)
   isquemicas I20-I25 | cerebrovasculares I60-I69 | hipertensivas I10-I15 | circulatorias_outras (demais I)
   pneumonia_influenza J09-J18 | respiratorias_cronicas J40-J47 | respiratorias_outras (demais J)
   demencias F00-F03 e G30 | renais N17-N19 | alcool F10, K70, X45 | digestivas_outras (demais K)
@@ -45,7 +45,7 @@ import brasil_expectativa as be
 import inventario_sim_ac as inv
 
 PASTA = os.path.dirname(os.path.abspath(__file__))
-CACHE = os.path.join(tempfile.gettempdir(), "expvida_municipio_cache")
+CACHE = os.path.join(tempfile.gettempdir(), "expvida_municipio_cache_v3")
 PERIODOS = be.PERIODOS
 ANO_PER = {a: p for p, anos in PERIODOS.items() for a in anos}
 UFS = be.UFS
@@ -74,12 +74,21 @@ AMPLA["diabetes"] = "diabetes"
 AMPLA["covid"] = "covid"
 
 
-def causa(cb):
+def causa(cb, linhas_do_atestado=()):
     """CAUSABAS (bytes, ex.: b'X954') -> causa detalhada (mutuamente exclusiva)."""
     s = cb.decode("latin-1").strip().upper()
     if len(s) < 3 or not s[0].isalpha() or not s[1:3].isdigit():
         return "sem_causa"
     L, n = s[0], int(s[1:3])
+    codigo_normalizado = s.replace(".", "").replace("-", "").replace(" ", "")
+    if L == "B" and n == 34:
+        if isinstance(linhas_do_atestado, bool):
+            marcador = linhas_do_atestado
+        else:
+            codigos = "".join(ch for valor in linhas_do_atestado for ch in (valor.decode("latin-1") if isinstance(valor, bytes) else str(valor)).upper() if ch.isalnum())
+            marcador = "U071" in codigos or "U072" in codigos
+        if marcador:
+            return "covid"
     if L == "X" and 93 <= n <= 95:
         return "agressao_arma_fogo"
     if L == "X" and n == 99:
@@ -122,7 +131,7 @@ def causa(cb):
         return "acidentes_outros"
     if L in "XY":
         return "externas_outras"
-    if L == "U" and n == 7:
+    if codigo_normalizado in ("U071", "U072"):
         return "covid"
     if L in "AB":
         return "infecciosas"
@@ -176,11 +185,12 @@ def contar(dbf):
     i0, i1 = pos["IDADE"]
     m0, m1 = pos["CODMUNRES"]
     c0, c1 = pos["CAUSABAS"]
+    campos_linhas = [pos[n] for n in ("LINHAA", "LINHAB", "LINHAC", "LINHAD", "LINHAII") if n in pos]
     r01 = pos.get("RACACOR")
     e01 = pos.get("ESC")
     cont = defaultdict(int)
     rac = defaultdict(int)
-    q = {"total": 0, "sexo_ign": 0, "idade_ign": 0, "sem_causa": 0, "racacor_ign": 0, "esc_ign": 0}
+    q = {"total": 0, "sexo_ign": 0, "idade_ign": 0, "sem_causa": 0, "racacor_ign": 0, "esc_ign": 0, "sem_colunas_linhas": 0, "b342_com_u07": 0, "b342_sem_u07": 0, "u07_basica": 0}
     gi, gc = {}, {}
     base, fim = tam_cab, len(dbf)
     for _ in range(n_reg):
@@ -188,6 +198,8 @@ def contar(dbf):
             break
         if dbf[base] != 0x2A:
             q["total"] += 1
+            if len(campos_linhas) < 5:
+                q["sem_colunas_linhas"] += 1
             sx = dbf[base + s0:base + s1].strip()
             if sx != b"1" and sx != b"2":
                 q["sexo_ign"] += 1
@@ -202,9 +214,17 @@ def contar(dbf):
                     f = G2F[g]
                     mun = dbf[base + m0:base + m1].strip()[:6].decode("latin-1")
                     cb = dbf[base + c0:base + c1].strip()
-                    c = gc.get(cb)
+                    marcadores = [dbf[base + a:base + b].strip() for a, b in campos_linhas]
+                    tem_marcador = any("U071" in v.decode("latin-1").upper().replace(".", "").replace("-", "").replace(" ", "") or "U072" in v.decode("latin-1").upper().replace(".", "").replace("-", "").replace(" ", "") for v in marcadores)
+                    cb_norm = cb.decode("latin-1").upper().replace(".", "").replace("-", "").replace(" ", "")
+                    if cb_norm.startswith("B342"):
+                        q["b342_com_u07" if tem_marcador else "b342_sem_u07"] += 1
+                    elif cb_norm.startswith("U07"):
+                        q["u07_basica"] += 1
+                    chave = (cb, tem_marcador)
+                    c = gc.get(chave)
                     if c is None:
-                        c = gc[cb] = causa(cb)
+                        c = gc[chave] = causa(cb, tem_marcador)
                     if c == "sem_causa":
                         q["sem_causa"] += 1
                     sxs = sx.decode("latin-1")
@@ -289,7 +309,7 @@ def principal():
             for (mun, sx, fx, ca, var, cat), n in r["rac"].items():
                 rac[(per, mapa.get(mun, "ignorado"), sx, fx, ca, var, cat)] += n
             qq = r["q"]
-            qual.append([uf, a] + [qq[k] for k in ("total", "sexo_ign", "idade_ign", "sem_causa", "racacor_ign", "esc_ign")])
+            qual.append([uf, a] + [qq[k] for k in ("total", "sexo_ign", "idade_ign", "sem_causa", "racacor_ign", "esc_ign", "sem_colunas_linhas", "b342_com_u07", "b342_sem_u07", "u07_basica")])
     with open(os.path.join(PASTA, "CAUSAS_MUNICIPIO.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter=";")
         w.writerow(["periodo", "municipio", "sexo", "faixa", "causa", "obitos"])
@@ -307,7 +327,7 @@ def principal():
             w.writerow([per, mic, sx, FAIXAS[fx], ca, var, cat, n])
     with open(os.path.join(PASTA, "CAUSAS_MUNICIPIO_QUALIDADE.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter=";")
-        w.writerow(["uf", "ano", "obitos_lidos", "sexo_ign", "idade_ign", "sem_causa", "racacor_ign", "esc_ign"])
+        w.writerow(["uf", "ano", "obitos_lidos", "sexo_ign", "idade_ign", "sem_causa", "racacor_ign", "esc_ign", "sem_colunas_linhas", "b342_com_u07", "b342_sem_u07", "u07_basica"])
         w.writerows(qual)
     shutil.rmtree(CACHE, ignore_errors=True)
     print("\nPronto (%.0f min). Gravados CAUSAS_MUNICIPIO.csv, POP_MUNICIPIO.csv, CAUSAS_RACA_ESCOLARIDADE.csv e "

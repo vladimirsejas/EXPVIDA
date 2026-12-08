@@ -5,3 +5,35 @@ CAUSAS_MUNICIPIO.csv
 CAUSAS_RACA_ESCOLARIDADE.csv
 CENSO2022_SOCIO_MUNICIPIOS.csv
 IBGE_SOCIOECONOMICO_MUNICIPIOS.csv
+
+# caches
+.pytest_cache/
+
+# dados brutos e intermediarios grandes (regeraveis pelos scripts; ficam so no notebook)
+dados/
+BRASIL_municipios.csv
+BRASIL_taxas_por_idade.csv
+CAUSAS_OBITOS_*.csv
+CENSO2022_COMPACTO.csv
+CNES_EQUIPES_MUNICIPIO.csv
+HOMICIDIO_OCORRENCIA_LOCAL.csv
+POP_MUNICIPIO.csv
+VIOLENCIA_ANUAL_MUNICIPIO.csv
+MUNICIPIOS_INDICADORES.csv
+CALAZANS_CAUSAS_ANUAL.csv
+CALAZANS_DECOMP_PERIODOS.csv
+
+# manuscritos e documentos de submissao (ficam so no notebook)
+*.docx
+MANUSCRITO_*
+Rebep_*
+
+# PDFs, planilhas e fontes de terceiros, pacotes compactados
+*.pdf
+*.xlsx
+*.RData
+*.jsonl
+*.zip
+fontes_externas/
+PACOTE_CONTINUIDADE_H10/
+PACOTE_FONTES_H10/

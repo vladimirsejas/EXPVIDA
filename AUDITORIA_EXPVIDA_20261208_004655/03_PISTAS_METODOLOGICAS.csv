@@ -1,0 +1,433 @@
+﻿arquivo;linha;texto
+analise_municipios.py;3;(Poisson-gama, metodo dos momentos de Marshall). Periodo principal: 2015-2019 + 2022-2024 (sem a pandemia).
+arriaga_territorial.py;4;usando os efeitos SUAVIZADOS do modelo Poisson-lognormal (sem o acaso de Poisson).
+bootstrap_subregistro_sem_mal_definidas.py;1;"""""""Bootstrap pareado por blocos de UF para sensibilidade de sub-registro."
+bootstrap_subregistro_sem_mal_definidas.py;8;mesmo modelo Poisson-lognormal de divergencia_modelo.py.
+bootstrap_subregistro_sem_mal_definidas.py;11;- RESULTADO_FINAL_BOOTSTRAP_300.csv
+bootstrap_subregistro_sem_mal_definidas.py;12;- REPLICACOES_BOOTSTRAP_300.csv
+bootstrap_subregistro_sem_mal_definidas.py;92;bootstrap = {name: [] for name, _ in scenarios}
+bootstrap_subregistro_sem_mal_definidas.py;93;"bootstrap[""2022-2024""] = []"
+bootstrap_subregistro_sem_mal_definidas.py;94;failures = {name: 0 for name in bootstrap}
+bootstrap_subregistro_sem_mal_definidas.py;102;"bootstrap[""2022-2024""].append(fit[""tau""])"
+bootstrap_subregistro_sem_mal_definidas.py;105;"bootstrap[""2022-2024""].append(np.nan)"
+bootstrap_subregistro_sem_mal_definidas.py;113;"bootstrap[name].append(fit[""tau""])"
+bootstrap_subregistro_sem_mal_definidas.py;116;bootstrap[name].append(np.nan)
+bootstrap_subregistro_sem_mal_definidas.py;120;raw = pd.DataFrame(bootstrap)
+bootstrap_subregistro_sem_mal_definidas.py;121;"raw.to_csv(""REPLICACOES_BOOTSTRAP_300.csv"", index=False)"
+bootstrap_subregistro_sem_mal_definidas.py;145;"summary.to_csv(""RESULTADO_FINAL_BOOTSTRAP_300.csv"", index=False)"
+bootstrap_subregistro_todas_causas_1000.py;1;"""""""Bootstrap pareado por blocos de UF (2.000 replicacoes) para todas as causas."
+bootstrap_subregistro_todas_causas_1000.py;9;calculados na amostra completa antes do bootstrap. Os pares (O_i,E_i) sao
+bootstrap_subregistro_todas_causas_1000.py;99;"raw_df.to_csv(""REPLICACOES_BOOTSTRAP_TODAS_CAUSAS_1000.csv"", index=False)"
+bootstrap_subregistro_todas_causas_1000.py;122;"""metodo_referencia"":""pares O/E fixos calculados na amostra completa; bootstrap pareado por UF"","
+bootstrap_subregistro_todas_causas_1000.py;125;"result.to_csv(""RESULTADO_BOOTSTRAP_TODAS_CAUSAS_1000.csv"",index=False)"
+brasil_expectativa.py;15;3. Calcula incerteza por simulacao (obitos como contagens de Poisson) e descreve a desigualdade
+brasil_expectativa.py;40;import piloto_expectativa as pil     # tabua de vida, Poisson, percentis, FTP
+brasil_expectativa.py;279;t = pil.tabua([pil.poisson(d, rng) for d in D], PY, sexo)
+brasil_expectativa.py;424;"""Incerteza (IC 95%%) por simulação de Poisson, considerando só os óbitos (a incerteza da população não entra). """
+calazans_ampliacao.py;531;"df = pd.DataFrame(saida, columns=[""nivel"", ""unidade"", ""sexo"", ""medida"", ""correcao"", ""versao_causas"", ""de"", ""para"","
+calazans_ampliacao.py;538;"cab = [""ano"", ""uf"", ""microrregiao"", ""sexo"", ""idade"", ""versao_causas"", ""correcao"", ""grupo_causa"", ""obitos""]"
+causas_comparacao.py;3;Comparacao dirigida de tau entre grupos de causa e a mortalidade geral, com IC 95% por bootstrap em BLOCOS DE UF
+causas_tau.py;5;2) Para cada sexo, faixa de idade e grupo de causa: tau (mesmo modelo Poisson-lognormal da mortalidade geral, referencia = resto do
+causas_tau.py;6;Brasil na mesma causa e idade), IC 95% por bootstrap em BLOCOS DE UF (300 sorteios) e numero de obitos.
+causas_tau_periodos.py;4;as rotinas do modelo/bootstrap ja existentes em causas_tau.py e validacao_tau.py.
+causas_tau_periodos.py;68;def analisar_periodo(df, periodo, D, PY, codigos, B=B, min_obitos=MIN_OBITOS):
+causas_tau_periodos.py;69;"""""""Executa a mesma estimacao e bootstrap de causas_tau.py para um periodo."""""""
+causas_tau_periodos.py;148;estimativas, conferencia = analisar_periodo(
+causas_temporal.py;4;"bootstrap em BLOCOS DE UF (300 sorteios; os MESMOS estados em todos os periodos e grupos, o que da intervalo proprio as"
+causas_temporal_3059.py;4;"bootstrap em BLOCOS DE UF (300 sorteios; os MESMOS estados em todos os periodos e grupos, o que da intervalo proprio as"
+comparacao_sexos.py;3;Diferencas absolutas de tau e comparacao homens x mulheres, com intervalos pelo bootstrap em BLOCOS DE UF
+comparacao_sexos.py;4;"(27 blocos; sorteia estados inteiros, respeitando a dependencia espacial mostrada em VALIDACAO_MORAN.csv)."
+comparacao_sexos.py;114;"ax.text(0.99, 0.02, ""Faixa sombreada: IC 95% por bootstrap de estados (27 blocos). Fonte: SIM e POPSVS, 558 microrregiões."","
+divergencia_modelo.py;17;modelo Poisson-lognormal:
+divergencia_modelo.py;18;obitos(i) ~ Poisson( E(i) * exp(mu + u(i)) ),   u(i) ~ Normal(0, tau^2)
+divergencia_modelo.py;20;tau e o desvio-padrao, entre microrregioes, do log da razao de risco REAL (sem o acaso de Poisson):
+divergencia_modelo.py;74;# ------------------------------------------------------------------ modelo Poisson-lognormal
+divergencia_territorial.py;12;Poisson da diferenca verdadeira. Da tambem o IC 95% de tau (verossimilhanca de perfil), o teste de
+h10_shapley.py;1;"""""""Decomposição Shapley da variância territorial de e0-80 por grupos de causas."
+h10_shapley.py;9;A soma Shapley fecha exatamente V(vazio)-V(todas), salvo erro numérico.
+h10_shapley.py;81;"def agrupar_categorias_causa(part, agrupamento=""atual""):"
+h10_shapley.py;82;"""""""Mapeia e agrega categorias originais usando um agrupamento nomeado."""""""
+h10_shapley.py;83;if agrupamento not in CAUSE_GROUPINGS:
+h10_shapley.py;84;"raise ValueError(f""Agrupamento desconhecido: {agrupamento}"")"
+h10_shapley.py;85;mapping = CAUSE_GROUPINGS[agrupamento]
+h10_shapley.py;94;"def arquivos_causas(versao_causas=""v1""):"
+h10_shapley.py;97;return ARQUIVOS_CAUSAS[versao_causas]
+h10_shapley.py;99;"raise ValueError(f""Versão de causas desconhecida: {versao_causas}"") from None"
+h10_shapley.py;102;def _life_e0_80(mortality_rates, sex):
+h10_shapley.py;134;def _life_e1_80(mortality_rates):
+h10_shapley.py;151;def _redistribuir_indeterminadas(deaths, group_names, agrupamento, fracao):
+h10_shapley.py;153;"raise ValueError(""fracao_indeterminada_agressao deve ser 0.0, 0.5 ou 1.0"")"
+h10_shapley.py;157;"if agrupamento != ""violencia_detalhada"":"
+h10_shapley.py;158;"raise ValueError(""fracao_indeterminada_agressao só vale com agrupamento='violencia_detalhada'"")"
+h10_shapley.py;163;"raise ValueError(""O agrupamento detalhado precisa conter os grupos de agressões e intenção indeterminada"") from None"
+h10_shapley.py;185;e = _life_e0_80(total_rates[:, :17], sex)
+h10_shapley.py;189;def shapley_variance(deaths_by_cause, person_years, sex, group_names=None, max_groups=16, idade_inicial=0):
+h10_shapley.py;190;"""""""Calcula Shapley exato sobre todos os 2^K cenários."""""""
+h10_shapley.py;206;if idade_inicial not in (0, 1):
+h10_shapley.py;207;"raise ValueError(""idade_inicial deve ser 0 ou 1"")"
+h10_shapley.py;218;if idade_inicial == 0:
+h10_shapley.py;219;e = _life_e0_80(total_rates[:, :17], sex)
+h10_shapley.py;221;e = _life_e1_80(total_rates[:, 1:17])
+h10_shapley.py;253;"agrupamento=""atual"","
+h10_shapley.py;254;"versao_causas=""v1"","
+h10_shapley.py;255;fracao_indeterminada_agressao=0.0,
+h10_shapley.py;258;if agrupamento not in CAUSE_GROUPINGS:
+h10_shapley.py;259;"raise ValueError(f""Agrupamento desconhecido: {agrupamento}"")"
+h10_shapley.py;260;if fracao_indeterminada_agressao not in (0.0, 0.5, 1.0):
+h10_shapley.py;261;"raise ValueError(""fracao_indeterminada_agressao deve ser 0.0, 0.5 ou 1.0"")"
+h10_shapley.py;262;"if fracao_indeterminada_agressao != 0.0 and agrupamento != ""violencia_detalhada"":"
+h10_shapley.py;263;"raise ValueError(""fracao_indeterminada_agressao só vale com agrupamento='violencia_detalhada'"")"
+h10_shapley.py;265;arquivo_2015_2019, arquivo_outros_periodos = arquivos_causas(versao_causas)
+h10_shapley.py;274;group_names = CAUSE_GROUPS_BY_NAME[agrupamento]
+h10_shapley.py;280;agg = agrupar_categorias_causa(part, agrupamento)
+h10_shapley.py;288;deaths, list(group_names), agrupamento, fracao_indeterminada_agressao
+h10_shapley.py;308;strict_closure=True,
+h10_shapley.py;309;"agrupamento=""atual"","
+h10_shapley.py;310;"versao_causas=""v1"","
+h10_shapley.py;311;idade_inicial=0,
+h10_shapley.py;312;fracao_indeterminada_agressao=0.0,
+h10_shapley.py;318;agrupamento=agrupamento,
+h10_shapley.py;319;versao_causas=versao_causas,
+h10_shapley.py;320;fracao_indeterminada_agressao=fracao_indeterminada_agressao,
+h10_shapley.py;322;"if strict_closure and diagnostics[""cells_with_difference""] > 0:"
+h10_shapley.py;327;result = shapley_variance(deaths, py, sex, groups, idade_inicial=idade_inicial)
+idt_experimento.py;13;"p exato de Poisson (bilateral);"
+idt_experimento.py;55;def p_poisson(O, E):
+idt_experimento.py;56;sup = stats.poisson.sf(O - 1, E)       # P(X >= O)
+idt_experimento.py;57;inf = stats.poisson.cdf(O, E)          # P(X <= O)
+idt_experimento.py;63;p = p_poisson(O, E)
+idt_experimento.py;135;O = rng.poisson(E).astype(float)
+idt_experimento.py;156;O = rng.poisson(E * fator[None, :]).astype(float)
+imd_alternativa.py;16;"Definida so quando G difere de zero (erro-padrao por bootstrap de Poisson, 200 sorteios; correcao FDR de 5% sobre as"
+imd_alternativa.py;34;R = 200                 # sorteios do bootstrap de Poisson
+imd_alternativa.py;59;sim = rng.poisson(np.repeat(d[:, None, :], reps, axis=1)).astype(float)
+imd_alternativa.py;146;_, _, defin, *_ = estimar(rng.poisson(E).astype(float), py, sx, ref, rng, R_SIM)
+imd_alternativa.py;163;G, ix, defin, *_ = estimar(rng.poisson(D_ver).astype(float), py, sx, ref, rng, R_SIM)
+imd_sem_ruido.py;5;multiplicada por RR a partir daquela idade), SEM ruido de Poisson, e calcula-se a IMD exata (a que a regra daria se nao
+montar_artigo2.py;32;"""Por isso, os níveis de e† não são comparáveis aos publicados, e o e† é analisado aqui apenas por suas diferenças entre regiões e ao longo do tempo dentro deste estudo, calculado sempre pelo mesmo procedimento. """
+pandemia_tau.py;4;com bootstrap em BLOCOS DE UF (27 estados), usando OS MESMOS estados sorteados em todos os periodos
+piloto_expectativa.py;11;4. Calcula incerteza por simulacao (obitos tratados como contagens de Poisson).
+piloto_expectativa.py;122;def poisson(lam, rng):
+piloto_expectativa.py;252;ds = [poisson(x, rng) for x in d]
+piloto_expectativa.py;312;"""somados em cada janela. Incerteza (IC 95%%) por simulacao de Poisson com %d repeticoes, considerando so os obitos. """
+rodar_h10.py;5;from h10_shapley import run_h10
+rodar_h10.py;25;"""fracao_indeterminada"","
+rodar_h10.py;35;"""fracao_indeterminada"","
+rodar_h10.py;67;strict_closure=False,
+rodar_h10.py;68;"agrupamento=""violencia_detalhada"","
+rodar_h10.py;69;"versao_causas=""v2"","
+rodar_h10.py;70;idade_inicial=1,
+rodar_h10.py;71;fracao_indeterminada_agressao=fracao,
+rodar_h10.py;86;"""fracao_indeterminada"": fracao,"
+rodar_h10.py;100;"""fracao_indeterminada"": fracao,"
+rodar_h10.py;109;"f""fracao_indeterminada={fracao} concluida"","
+sensibilidade_faixas.py;11;principal), com dois outros agrupamentos (bootstrap de 300 microrregioes, mesma semente), e o resultado e
+sensibilidade_faixas.py;13;Agrupamento B: 0 | 1-9 | 10-24 | 25-44 | 45-64 | 65-79 | 80+      (H2: 10-24 contra 1-9 e contra 25-44)
+sensibilidade_faixas.py;14;Agrupamento C: 0 | 1-14 | 15-24 | 25-34 | 35-59 | 60-79 | 80+     (H2: 15-24 contra 1-14 e contra 25-34)
+sensibilidade_faixas.py;16;(H1a, H2 e H3 em seis periodos), com valores p analiticos ou normais, e nao os do bootstrap, que tem resolucao de 1/B.
+sensibilidade_faixas.py;63;"linhas.append({""agrupamento"": nome, ""hipotese"": ""tau_por_faixa"", ""sexo"": dm.SEXOS[sx], ""descricao"": b,"
+sensibilidade_faixas.py;68;"linhas.append({""agrupamento"": nome, ""hipotese"": ""H2"", ""sexo"": ""homens"","
+sensibilidade_faixas.py;82;"linhas.append({""agrupamento"": nome, ""hipotese"": ""H3"", ""sexo"": ""homens vs mulheres"","
+sensibilidade_faixas.py;86;"print(""agrupamento pronto:"", nome, flush=True)"
+sensibilidade_faixas.py;91;# logaritmo da razao, com erro-padrao tirado da largura do IC de bootstrap (o p do bootstrap com 300 repeticoes
+tabelas_figuras_artigo.py;64;base = h10[h10.fracao_indeterminada == 0.0]
+tabelas_figuras_artigo.py;91;"index=""periodo"", columns=""fracao_indeterminada"", values=""percentual_da_reducao"", aggfunc=""first"""
+tabelas_figuras_artigo.py;123;parte = h10[(h10.sexo == sexo) & (h10.fracao_indeterminada == 0.0)]
+testes_hipoteses.py;10;modelo Poisson-lognormal que separa o acaso do Poisson da diferenca verdadeira (ver divergencia_modelo.py).
+testes_hipoteses.py;18;(decomposicao de Arriaga + decomposicao da covariancia), com IC por bootstrap de microrregioes.
+testes_hipoteses.py;22;razoes tem IC 95% (bootstrap de microrregioes) acima de 1.
+testes_hipoteses.py;24;Teste de Wald, com covariancia por bootstrap pareado, de que a diferenca entre sexos em log(tau) e
+testes_hipoteses.py;26;no bootstrap, de coincidirem. Sustentada se p < 0,05.
+testes_hipoteses.py;27;O bootstrap sorteia microrregioes com reposicao (as mesmas nos dois sexos e em todas as faixas), 1000 vezes
+testes_hipoteses.py;94;# ---- bootstrap pareado de microrregioes
+testes_hipoteses.py;109;"""tau"": a[""tau""], ""tau_ic_inf_bootstrap"": lo, ""tau_ic_sup_bootstrap"": hi,"
+testes_hipoteses.py;161;"""prob. no bootstrap de o pico coincidir=%.3f"" % (len(cest), pm, pf, coincide),"
+testes_hipoteses.py;164;"print(""periodo pronto:"", per, ""(bootstrap %d)"" % B, flush=True)"
+test_calazans_ampliacao.py;83;def test_agrupamentos_somam_todos_os_obitos(self):
+test_causas_tau_periodos.py;113;esperado, _ = novo.analisar_periodo(
+test_h10_shapley.py;3;Executar: python -m unittest test_h10_shapley
+test_h10_shapley.py;9;from h10_shapley import (
+test_h10_shapley.py;14;_life_e1_80,
+test_h10_shapley.py;19;shapley_variance,
+test_h10_shapley.py;23;class TestH10Shapley(unittest.TestCase):
+test_h10_shapley.py;44;"load_period_sex(""."", ""2015-2019"", 1, versao_causas=""v9"")"
+test_h10_shapley.py;46;def test_agrupamentos_preservam_categorias_obitos_e_fechamento(self):
+test_h10_shapley.py;67;"agrupamento_detalhado = CAUSE_GROUPINGS[""violencia_detalhada""]"
+test_h10_shapley.py;69;{grupo: {causa for causa, alvo in agrupamento_detalhado.items() if alvo == grupo}
+test_h10_shapley.py;74;with self.subTest(agrupamento=nome):
+test_h10_shapley.py;97;resultado = shapley_variance(deaths, self.py, 1, list(grupos))
+test_h10_shapley.py;104;def test_shapley_closes(self):
+test_h10_shapley.py;105;"r = shapley_variance(self.deaths, self.py, 1, [""causa_variavel"", ""causa_constante""])"
+test_h10_shapley.py;115;def test_life_e1_80_mortalidade_zero_soma_79(self):
+test_h10_shapley.py;116;np.testing.assert_array_equal(_life_e1_80(np.zeros((2, 16))), np.array([79.0, 79.0]))
+test_h10_shapley.py;118;def test_shapley_closes_com_idade_inicial_1(self):
+test_h10_shapley.py;119;r = shapley_variance(
+test_h10_shapley.py;120;"self.deaths, self.py, 1, [""causa_variavel"", ""causa_constante""], idade_inicial=1"
+test_h10_shapley.py;129;def test_fracao_indeterminada_mantem_total_de_obitos(self):
+test_h10_shapley.py;143;def test_fracao_indeterminada_invalida_levanta_erro(self):
+test_h10_shapley.py;153;"agrupamento=""violencia_detalhada"","
+test_h10_shapley.py;154;fracao_indeterminada_agressao=0.3,
+test_h10_shapley.py;158;"r = shapley_variance(self.deaths, self.py, 1, [""causa_variavel"", ""causa_constante""])"
+test_h10_shapley.py;163;"a = shapley_variance(self.deaths, self.py, 1, [""A"", ""B""])"
+test_h10_shapley.py;164;"b = shapley_variance(self.deaths[:, :, ::-1], self.py, 1, [""B"", ""A""])"
+test_h10_shapley.py;172;shapley_variance(self.deaths[:, :17, :], self.py[:, :17], 1)
+v03_sintese.py;10;"h = h[h[""fracao_indeterminada""] == 0].copy()"
+validacao_tau.py;4;moran      autocorrelacao espacial dos efeitos territoriais estimados, contra a distribuicao esperada sem
+validacao_tau.py;6;blocos     bootstrap em blocos geograficos (por UF e por agrupamentos espaciais) para H2 e H3
+validacao_tau.py;60;def moran(z, Wrs):
+validacao_tau.py;72;# ---------------------------------------------------------------- etapa 1: Moran
+validacao_tau.py;73;def _sim_moran(args):
+validacao_tau.py;78;O = rng.poisson(E * np.exp(mu + u)).astype(float)
+validacao_tau.py;80;"return moran(a[""u""], Wrs), r2_uf(a[""u""], uf_idx, n_uf), a[""tau""]"
+validacao_tau.py;83;def etapa_moran():
+validacao_tau.py;93;"I0, R0 = moran(a[""u""], Wrs), r2_uf(a[""u""], uf_idx, len(ufs))"
+validacao_tau.py;95;res = np.array(pool.map(_sim_moran, args))
+validacao_tau.py;96;"linhas.append({""sexo"": dm.SEXOS[sx], ""faixa"": b, ""tau"": a[""tau""], ""moran_observado"": I0,"
+validacao_tau.py;97;"""moran_nulo_media"": res[:, 0].mean(), ""moran_nulo_dp"": res[:, 0].std(ddof=1),"
+validacao_tau.py;98;"""p_moran"": float((1 + np.sum(res[:, 0] >= I0)) / 301),"
+validacao_tau.py;101;"print(""moran"", sx, b, ""I=%.3f nulo=%.3f"" % (I0, res[:, 0].mean()), flush=True)"
+validacao_tau.py;102;"saida(""VALIDACAO_MORAN.csv"", pd.DataFrame(linhas))"
+validacao_tau.py;105;# ---------------------------------------------------------------- etapa 2: bootstrap em blocos
+validacao_tau.py;145;"esquemas[""agrupamentos espaciais (%d blocos)"" % kk] = [np.where(lab == l)[0] for l in sorted(set(lab)) if (lab == l).any()]"
+validacao_tau.py;211;O = rng.poisson(E * np.exp(u)).astype(float)
+validacao_tau.py;352;"""agrupamentos espaciais (20 blocos)"": [np.where(lab == l)[0] for l in sorted(set(lab)) if (lab == l).any()]}"
+validacao_tau.py;391;"ETAPAS = {""periodos"": etapa_periodos, ""moran"": etapa_moran, ""blocos"": etapa_blocos, ""simulacao"": etapa_simulacao, ""tstudent"": etapa_tstudent,"
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;5;C:\\Python314\\python.exe -B analises_auditoria.py [--bootstrap B]
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;8;Para os calculos em lote usa o modulo ORIGINAL (h10_shapley.shapley_variance), cuja equivalencia com a
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;25;import h10_shapley as orig          # noqa: E402
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;49;r = orig.shapley_variance(d, py, sx, list(ind.GRUPOS_12[:d.shape[2]]) if d.shape[2] == 12 else None, idade_inicial=inicio)
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;58;h10 = h10[h10.fracao_indeterminada == 0.0]
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;66;"""erro_fechamento_shapley"": err1, ""V_todas_equalizadas"": o.variancia_todas_equalizadas.iloc[0]})"
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;107;# ------------------------------------------------------------------ A4: ruido de Poisson
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;117;dsim = rng.poisson(py[:, 1:17] * taxa[:, 1:17])
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;120;# nulo: taxas identicas ao nacional em todas as microrregioes, so ruido de Poisson
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;124;ds = rng.poisson(py[:, :, None] * nac[None, :, :]).astype(float)
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;130;"ln.append({""periodo"": per, ""sexo"": NOME_SEXO[sx], ""V_observada"": V_obs, ""variancia_por_ruido_poisson"": ruido,"
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;136;"gravar(pd.DataFrame(ln), ""T_A4_ruido_de_poisson_na_variancia.csv"")"
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;137;"gravar(pd.DataFrame(nulo), ""T_A4b_shapley_sob_hipotese_nula_so_ruido.csv"")"
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;169;r11 = orig.shapley_variance(d11, py, sx, nomes11, idade_inicial=1)
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;174;"gravar(pd.DataFrame(linhas), ""T_A6_sensibilidade_ponderacao_e_agrupamento.csv"")"
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;177;# ------------------------------------------------------------------ A7: bootstrap por blocos de UF
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;180;r = orig.shapley_variance(d[idx], py[idx], sx, None, idade_inicial=1)
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;205;"print(""   bootstrap %s %s: %.0fs"" % (per, NOME_SEXO[sx], time.time() - t0), flush=True)"
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;206;"gravar(pd.DataFrame(linhas), ""T_A7_bootstrap_UF_intervalos.csv"")"
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;271;"ax.set_title(""Contribuições Shapley em valores absolutos — %s"" % sx)"
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;281;"ap.add_argument(""--bootstrap"", type=int, default=200)"
+ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;295;a7(dados, codigos, a.bootstrap)
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_entrega.py;29;"A5, A6, A7, A4, A4b = (rd(""T_A5_contribuicoes_absolutas_e_percentuais.csv""), rd(""T_A6_sensibilidade_ponderacao_e_agrupamento.csv""),"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_entrega.py;30;"rd(""T_A7_bootstrap_UF_intervalos.csv""), rd(""T_A4_ruido_de_poisson_na_variancia.csv""),"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_entrega.py;31;"rd(""T_A4b_shapley_sob_hipotese_nula_so_ruido.csv""))"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_entrega.py;137;"fig.suptitle(""Figura 1. Contribuições de Shapley para a variância territorial de e1-80: valores absolutos e relativos"", fontsize=11)"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_entrega.py;148;"ax[i].set_title((""Homens"" if sexo == ""homens"" else ""Mulheres"") + "" — agressões, % de V (IC95% bootstrap por UF)"")"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_entrega.py;150;"fig.suptitle(""Figura 2. Contribuição relativa de agressões e intervenção legal com intervalos de bootstrap por UF (B=200)"", fontsize=11)"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_entrega.py;176;"R(f""phi_{s}_{p}_{g}"", f""Contribuição Shapley absoluta (anos²), {s}, {p}, {g}"", round(ab(p, s, g), 6),"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_entrega.py;181;"R(f""ic_{r.sexo}_{r.periodo}_{r.grupo}"", f""IC95% bootstrap por UF (B=200, semente 20261205): {r.grupo}, {r.sexo}, {r.periodo}"","
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_entrega.py;182;"f""{r.pct_ic95_inf:.4f};{r.pct_ic95_sup:.4f}"", ""TABELAS_FIGURAS/T_A7_bootstrap_UF_intervalos.csv"", ""pct_ic95_inf;pct_ic95_sup"")"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_entrega.py;184;"R(f""ruido_{r.sexo}_{r.periodo}"", f""Fração de V atribuível a ruído de Poisson, {r.sexo}, {r.periodo}"", round(r.fracao_ruido_de_V, 6),"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_entrega.py;185;"""TABELAS_FIGURAS/T_A4_ruido_de_poisson_na_variancia.csv"", ""fracao_ruido_de_V"")"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_entrega.py;203;"orig = [""h10_shapley.py"", ""rodar_h10.py"", ""test_h10_shapley.py"", ""test_classificacao_causas.py"", ""divergencia_modelo.py"","
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_entrega.py;204;"""tabelas_figuras_artigo.py"", ""MANUSCRITO_V0_2_2026-11-27.md"", ""ESPECIFICACAO_H10_SHAPLEY_VARIANCIA_TERRITORIAL_2026-11-27.md"","
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_entrega.py;232;"f.write(""\nDependências: h10_shapley.py ← rodar_h10.py → H10_RESULTADOS_V2.csv / H10_DIAGNOSTICOS_V2.csv; """
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;9;"A5 = rd(""T_A5_contribuicoes_absolutas_e_percentuais.csv""); A6 = rd(""T_A6_sensibilidade_ponderacao_e_agrupamento.csv"")"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;10;"A7 = rd(""T_A7_bootstrap_UF_intervalos.csv""); A4 = rd(""T_A4_ruido_de_poisson_na_variancia.csv""); A4b = rd(""T_A4b_shapley_sob_hipotese_nula_so_ruido.csv"")"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;59;"add(f""""""<h1>Quanto da desigualdade territorial da expectativa de vida temporária no Brasil se deve a cada grupo de causas? Decomposição de Shapley em 558 microrregiões, 2000–2024</h1>"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;66;<p><b>Métodos.</b> Estudo ecológico com 558 microrregiões, óbitos do SIM por causa básica e populações do POPSVS. Cada grupo de causas teve suas taxas locais substituídas pela taxa nacional (mesma idade, sexo e período) em todos os 4.096 cenários possíveis dos 12 grupos. A variância territorial de e1-80 (pesos iguais) foi distribuída entre grupos pelo valor de Shapley exato. A decomposição é descritiva e contrafactual, não causal. Intervalos foram obtidos por bootstrap em blocos de UF (B = 200). A implementação foi auditada com reescrita independente e 31 testes automatizados.</p>
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;67;<p><b>Resultados.</b> A variância territorial de e1-80 caiu {f(N['queda_h'], 0)}% entre homens (de {f(N['Vh0'], 2)} para {f(N['Vh5'], 2)} anos²) e {f(N['queda_m'], 0)}% entre mulheres (de {f(N['Vm0'], 2)} para {f(N['Vm5'], 2)} anos²), de 2000–2004 a 2022–2024. Entre homens, a participação de agressões e intervenção legal subiu de {f(pct(P0, H, AG))}% ({ic(P0, H, AG)}) para {f(pct(P3, H, AG))}% em 2015–2019 ({ic(P3, H, AG)}) e foi {f(pct(P5, H, AG))}% em 2022–2024. Essa alta relativa decorreu sobretudo da queda do denominador: a contribuição absoluta de agressões foi {f(phi_ag_h[0], 2)} anos² em 2000–2004 e {f(phi_ag_h[5], 2)} anos² em 2022–2024, sem tendência de alta. Entre mulheres, agressões contribuíram com {f(min(pct(p, M, AG) for p in PER))}% a {f(max(pct(p, M, AG) for p in PER))}%, e as doenças circulatórias foram o maior grupo em todos os períodos, exceto 2020–2021 (COVID-19). Em 2020–2021, a COVID-19 contribuiu com {f(pct(P4, H, CV))}% (homens) e {f(pct(P4, M, CV))}% (mulheres) de V. A decomposição fecha exatamente (soma = variância observada, erro numérico da ordem de 1e-16). O ruído de Poisson responde por {f(rud_h.min())}–{f(rud_h.max())}% de V entre homens e {f(rud_m.min())}–{f(rud_m.max())}% entre mulheres.</p>
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;69;"<p><b>Palavras-chave:</b> desigualdades territoriais em saúde; expectativa de vida; mortalidade por causas; valor de Shapley; pequenas áreas; Brasil.</p>"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;73;"<p><b>Lacuna.</b> Não encontramos, entre as referências conferidas para este estudo, uma decomposição que (i) use as 558 microrregiões como unidades do painel nacional, (ii) cubra 2000–2024 em seis períodos separados por sexo e (iii) atribua a variância territorial a grupos de causas por Shapley exato, que trata de forma simétrica as interações entre grupos e dispensa a escolha de uma ordem de substituição. A afirmação de ausência vale para essa lista e não equivale a uma busca sistemática; a novidade deve ser reavaliada antes da submissão. Uma segunda lacuna é interpretativa: contribuições percentuais são proporções de uma variância total que muda no tempo, e a literatura de decomposição nem sempre separa mudança da contribuição de mudança do denominador.</p>"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;74;<p><b>Objetivos.</b> (1) Quantificar a contribuição de 12 grupos de causas para a variância territorial de e1-80 por sexo e período. (2) Separar, nas variações da participação relativa de cada grupo, o efeito da contribuição absoluta e o do denominador. (3) Verificar a sensibilidade a redistribuição de óbitos de intenção indeterminada, ponderação das microrregiões, fusão de causas mal definidas, escolha da idade inicial e ruído de Poisson. (4) Verificar a correção matemática e computacional do procedimento.</p>
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;89;<h3>2.4 Cenários contrafactuais e valor de Shapley</h3>
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;100;<li><b>Ruído de Poisson:</b> estimativa da parcela de V atribuível à variação aleatória das contagens, e Shapley sob hipótese nula (todas as microrregiões com o mesmo risco, óbitos simulados).</li>
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;101;"<li><b>Bootstrap em blocos de UF</b> (27 blocos, B = 200, semente 20261205), com reamostragem das UFs e recálculo completo das taxas nacionais e de Shapley em cada réplica; intervalos percentil de 95%. Os intervalos cobrem a variação entre blocos de UF e não a incerteza dos denominadores; com apenas 27 blocos são aproximados.</li>"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;105;"<p>Antes da reescrita, foram executados os testes existentes (11 do módulo Shapley, 17 da classificação de causas; todos aprovados). Foi escrita uma segunda implementação, independente, da tábua de vida e do Shapley (também por permutações e por Monte Carlo), e 31 testes automatizados: eficiência, simetria, jogador nulo, linearidade, equivalência subconjuntos–permutações, convergência de Monte Carlo para K = 12, invariância à ordem de territórios e grupos e à escala da exposição, casos-limite (sem óbitos, um grupo, exposição zero, óbitos negativos), sensibilidade ao arredondamento, igualdade com o módulo original e reprodução dos 36 conjuntos de resultados (6 períodos × 2 sexos × 3 frações). Ambiente: Python 3.14.3; numpy 2.4.3; pandas 3.0.1; scipy 1.18.1; matplotlib 3.11.2. Detalhes em <i>RELATORIO_TESTES.md</i>.</p>"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;115;"<p>As Tabelas 1 e 2 apresentam as contribuições relativas (com IC95% de bootstrap por UF) e absolutas. Entre homens, as circulatórias foram o maior grupo em 2000–2004 ({f(pct(P0, H, CI))}%) e 2005–2009 ({f(pct(PER[1], H, CI))}%, contra {f(pct(PER[1], H, AG))}% de agressões); a partir de 2010–2014, agressões passaram a ser o maior grupo em todos os períodos ({f(pct(PER[2], H, AG))}% contra {f(pct(PER[2], H, CI))}% de circulatórias). Entre mulheres, as circulatórias foram o maior grupo em todos os períodos, exceto 2020–2021, quando a COVID-19 foi maior ({f(pct(P0, M, CI))}% em 2000–2004; {f(pct(P5, M, CI))}% em 2022–2024), seguidas, em geral, por neoplasias e demais doenças (Tabela 1b); agressões ficaram entre {f(min(pct(p, M, AG) for p in PER))}% e {f(max(pct(p, M, AG) for p in PER))}% (em valor absoluto, no máximo {f(max(ab(p, M, AG) for p in PER), 3)} anos²).</p>"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;116;"<p><b>Tabela 1a.</b> Contribuição relativa (% de V) de cada grupo de causas, homens, com IC95% de bootstrap por UF entre colchetes. Positivo: equalizar o grupo reduz a variância; negativo: aumenta. Soma das contribuições = 100%.</p>"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;120;<p><b>Tabela 2a.</b> Contribuição absoluta de Shapley (anos²), homens. A última linha é a variância observada V, que é a soma das linhas.</p>
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;125;"<p class=""leg""><b>Figura 1.</b> Contribuições de Shapley por grupo selecionado: acima, valores absolutos (anos²); abaixo, % de V. A linha tracejada é a variância total.</p>"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;130;"<p class=""leg""><b>Figura 2.</b> Contribuição relativa de agressões e intervenção legal, com IC95% de bootstrap por UF (B = 200).</p>"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;144;"<p><b>Ruído de Poisson.</b> A parcela de V atribuível à variação aleatória das contagens é {f(rud_h.min())}% a {f(rud_h.max())}% entre homens e {f(rud_m.min())}% a {f(rud_m.max())}% entre mulheres, mais relevante nos períodos curtos e entre mulheres (Tabela 4). Sob hipótese nula (sem diferenças reais de risco), nenhuma contribuição de Shapley passa de {f(nulo_max, 2)}% de V; portanto, contribuições maiores que isso não são ruído isolado, e as pequenas, como suicídio e intenção indeterminada, não se distinguem do ruído. As contribuições principais não foram corrigidas para o ruído.</p>"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;145;<p><b>Tabela 4.</b> Parcela da variância territorial de e1-80 atribuível ao ruído de Poisson.</p>
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;146;{tabela(['Sexo', 'Período', 'V observada', 'V por ruído', 'Fração de V (%)'], [[('Homens' if r.sexo == H else 'Mulheres'), PERL[PER.index(r.periodo)], f(r.V_observada, 3), f(r.variancia_por_ruido_poisson, 3), f(100 * r.fracao_ruido_de_V, 1)] for _, r in A4.sort_values(['sexo', 'periodo'], ascending=[True, True]).iterrows()])}
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;154;"<p>O desenho é uma variante da substituição de taxas locais por taxas nacionais usada por Vierboom et al. (2019) para a variância geográfica da esperança de vida nos Estados Unidos, aqui estendida ao Brasil, a 12 grupos de causas e à atribuição de Shapley (Shapley, 1953), usada em economia da desigualdade (Shorrocks, 2013) e relacionada a algoritmos de decomposição de diferenças de esperança de vida (Andreev et al., 2002). Calazans et al. (2023) decompõem diferenças regionais de esperança de vida e da dispersão da idade à morte no Brasil por idade e causa, em grandes regiões; este estudo trabalha em escala microrregional e na variância <i>entre territórios</i>, não na dispersão individual da idade à morte, estimandos de natureza distinta dos de Seaman et al. (2019) e Nau e Firebaugh (2012), que tratam da variância e da desigualdade da idade à morte. Baptista et al. (2021) descrevem a distribuição espaço-temporal de causas em pequenas áreas brasileiras; o presente trabalho quantifica quanto de cada causa se converte em dispersão da esperança de vida. Lima et al. (2024) mostram a heterogeneidade da qualidade dos registros nas microrregiões, coerente com o nosso achado sobre mal definidas. Monteiro da Silva et al. (2026) decompõem a diferença urbano–rural por idade e causa, outro recorte territorial. Não comparamos valores numéricos com esses estudos, porque os estimandos e as unidades diferem.</p>"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;163;"<li>Ruído de Poisson: {f(rud_h.min())}–{f(rud_h.max())}% (homens) e {f(rud_m.min())}–{f(rud_m.max())}% (mulheres) de V; não corrigido nas tabelas principais.</li>"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;164;"<li>O bootstrap por UF usa 27 blocos e não incorpora incerteza dos denominadores; os intervalos são aproximados. Não há intervalo para contribuições absolutas nem teste formal para diferenças entre períodos; intervalos que não se sobrepõem em Tabela 1 são evidência descritiva.</li>"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;172;"<p>A variância territorial da expectativa temporária de vida (1–80 anos) entre 558 microrregiões brasileiras caiu aproximadamente {f(N['queda_h'], 0)}% entre homens e {f(N['queda_m'], 0)}% entre mulheres entre 2000–2004 e 2022–2024, com recrudescimento transitório em 2020–2021, em que a COVID-19 respondeu por {f(pct(P4, H, CV), 0)}% (homens) e {f(pct(P4, M, CV), 0)}% (mulheres) da dispersão. A composição por causas mudou: entre homens, agressões e intervenção legal passaram de {f(pct(P0, H, AG), 0)}% a {f(pct(P5, H, AG), 0)}% da dispersão, por queda do denominador e não por aumento absoluto sustentado ({f(phi_ag_h[0], 2)} → {f(phi_ag_h[5], 2)} anos²); entre mulheres, as doenças circulatórias seguem como principal grupo, exceto em 2020–2021, quando a COVID-19 o foi. A decomposição de Shapley fechou exatamente e foi reproduzida por implementação independente. Os resultados são descritivos; ainda dependem de decisões sobre ponderação, idade inicial e qualidade de registro, tratadas aqui como análises de sensibilidade.</p>"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;189;"<li>Shapley LS. A value for n-person games. In: Kuhn HW, Tucker AW, editors. <i>Contributions to the Theory of Games, Volume II</i>. Princeton: Princeton University Press; 1953. p. 307–318. https://doi.org/10.1515/9781400881970-018</li>"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;190;"<li>Shorrocks AF. Decomposition procedures for distributional analysis: a unified framework based on the Shapley value. <i>Journal of Economic Inequality</i>. 2013;11:99–126. https://doi.org/10.1007/s10888-011-9214-z</li>"
+ENTREGA_H10\CODIGO_VALIDACAO\gerar_manuscrito.py;195;<p>S1: reconciliação 558/586 (T_A8). S2: impacto do fechamento na microrregião 43016 (T_A3). S3: e0-80 versus e1-80 (T_A2). S4: ponderação e fusão (T_A6). S5: Shapley sob hipótese nula (T_A4b). S6: intervalos de bootstrap (T_A7). S7: mal definidas e qualidade (T_A9). S8: reprodução dos 36 conjuntos (T_A1). S9: conferência da Tabela 1 do manuscrito V0.2 (T_A10).</p>
+ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;2;Reimplementacao INDEPENDENTE da decomposicao H10 (Shapley da variancia territorial da esperanca de vida
+ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;3;temporaria), escrita a partir da especificacao, sem copiar o codigo de C:\\EXPVIDA\\h10_shapley.py.
+ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;5;Uso: validar (a) a tabua de vida, (b) o valor de Shapley, (c) o carregamento/agrupamento dos dados e
+ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;29;"# 19 categorias originais -> 12 grupos (agrupamento ""violencia_detalhada""), declarado aqui de forma literal"
+ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;114;# ------------------------------------------------------------------ Shapley
+ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;115;def pesos_shapley(k):
+ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;119;def shapley_de_valores(valores, k):
+ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;121;w = pesos_shapley(k)
+ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;131;def shapley_permutacoes(valores, k):
+ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;144;def shapley_monte_carlo(valores, k, n_perm, semente=20261205):
+ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;180;phi = shapley_de_valores(v, k)
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;7;Comparam o modulo original (C:\\EXPVIDA\\h10_shapley.py, so leitura) com a reimplementacao independente
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;8;(h10_independente.py) e verificam as propriedades do valor de Shapley.
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;23;import h10_shapley as orig                # noqa: E402
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;53;np.testing.assert_allclose(orig._life_e0_80(m, sexo), ind.e0_80(m, sexo), rtol=1e-12)
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;54;np.testing.assert_allclose(orig._life_e1_80(m[:, 1:]), ind.e1_80(m[:, 1:]), rtol=1e-12)
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;61;np.testing.assert_allclose(orig._life_e0_80(m, sexo), ind.e0_80(m, sexo), rtol=1e-13)
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;78;class TestShapleyAbstrato(unittest.TestCase):
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;79;"""""""Propriedades do valor de Shapley sobre funcoes de valor arbitrarias."""""""
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;87;np.testing.assert_allclose(ind.shapley_de_valores(v, k), ind.shapley_permutacoes(v, k), atol=1e-12)
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;92;self.assertAlmostEqual(ind.shapley_de_valores(v, k).sum(), v[0] - v[-1], places=12)
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;98;np.testing.assert_allclose(ind.shapley_de_valores(a * v1 + b * v2, k),
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;99;a * ind.shapley_de_valores(v1, k) + b * ind.shapley_de_valores(v2, k), atol=1e-12)
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;108;phi = ind.shapley_de_valores(v, k)
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;118;self.assertAlmostEqual(ind.shapley_de_valores(v, k)[3], 0.0, places=12)
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;122;w = ind.pesos_shapley(k)
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;129;ex = ind.shapley_de_valores(v, k)
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;130;mc = ind.shapley_monte_carlo(v, k, 100000)    # a 1a execucao com 20000 permutacoes deu erro de 5,7% (> 5%)
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;134;class TestShapleyVarianciaTerritorial(unittest.TestCase):
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;142;o = orig.shapley_variance(self.d, self.py, sexo, self.nomes, idade_inicial=ini)
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;149;o = orig.shapley_variance(self.d, self.py, 1, self.nomes, idade_inicial=ini)
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;159;"a = orig.shapley_variance(self.d, self.py, 1, self.nomes, idade_inicial=1)[""contributions""]"
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;160;"b = orig.shapley_variance(self.d[perm], self.py[perm], 1, self.nomes, idade_inicial=1)[""contributions""]"
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;165;"a = orig.shapley_variance(self.d, self.py, 1, self.nomes)[""contributions""]"
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;166;"b = orig.shapley_variance(self.d[:, :, perm], self.py, 1, [self.nomes[j] for j in perm])[""contributions""]"
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;170;"""""""Multiplicar obitos e pessoas-ano pela mesma constante nao altera taxas nem Shapley."""""""
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;171;"a = orig.shapley_variance(self.d, self.py, 1, self.nomes)[""contributions""]"
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;172;"b = orig.shapley_variance(self.d * 7.0, self.py * 7.0, 1, self.nomes)[""contributions""]"
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;178;"phi = orig.shapley_variance(d, self.py, 2, self.nomes)[""contributions""]"
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;185;"phi = orig.shapley_variance(d, self.py, 1, self.nomes)[""contributions""]"
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;190;"r = orig.shapley_variance(d, self.py, 1, [""tudo""])"
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;194;r = orig.shapley_variance(np.zeros_like(self.d), self.py, 1, self.nomes)
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;202;orig.shapley_variance(self.d, py, 1)
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;208;orig.shapley_variance(d, self.py, 1)
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;215;r = orig.shapley_variance(d, self.py, 1)
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;240;"d_o, py_o, grupos, _ = orig.load_period_sex(r""C:\EXPVIDA"", per, sx, agrupamento=""violencia_detalhada"","
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;241;"versao_causas=""v2"")"
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;262;"for (per, sx, fr), g in res.groupby([""periodo"", ""sexo"", ""fracao_indeterminada""]):"
+ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;274;g = self.h10[(self.h10.periodo == per) & (self.h10.sexo == sx) & (self.h10.fracao_indeterminada == fr)]
+investigacao_infantil_pos_covid\ANALISES_REPRODUZIVEIS\01_mortalidade_infantojuvenil_pos_covid.py;23;# --- 1. Brasil, taxas por faixa e sexo, IC de Poisson exato, razao vs 2015-2019
+investigacao_infantil_pos_covid\ANALISES_REPRODUZIVEIS\01_mortalidade_infantojuvenil_pos_covid.py;35;# --- 2. Causas (faixas 0 e 1-14): observado 2022-2024 vs extrapolacao Poisson log-linear de 2000-2019
+investigacao_infantil_pos_covid\ANALISES_REPRODUZIVEIS\01_mortalidade_infantojuvenil_pos_covid.py;50;fit = sm.GLM(s.loc[PRE, 'obitos'].values, X, family=sm.families.Poisson(),
+investigacao_infantil_pos_covid\ANALISES_REPRODUZIVEIS\01_mortalidade_infantojuvenil_pos_covid.py;60;# --- 3. UF: razao 2022-2024/2015-2019 (0 e 1-14 anos), IC log-Poisson, Q de Cochran e I2
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;1;"""""""Decomposição Shapley da variância territorial de e0-80 por grupos de causas."
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;9;A soma Shapley fecha exatamente V(vazio)-V(todas), salvo erro numérico.
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;81;"def agrupar_categorias_causa(part, agrupamento=""atual""):"
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;82;"""""""Mapeia e agrega categorias originais usando um agrupamento nomeado."""""""
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;83;if agrupamento not in CAUSE_GROUPINGS:
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;84;"raise ValueError(f""Agrupamento desconhecido: {agrupamento}"")"
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;85;mapping = CAUSE_GROUPINGS[agrupamento]
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;94;"def arquivos_causas(versao_causas=""v1""):"
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;97;return ARQUIVOS_CAUSAS[versao_causas]
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;99;"raise ValueError(f""Versão de causas desconhecida: {versao_causas}"") from None"
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;102;def _life_e0_80(mortality_rates, sex):
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;134;def _life_e1_80(mortality_rates):
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;151;def _redistribuir_indeterminadas(deaths, group_names, agrupamento, fracao):
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;153;"raise ValueError(""fracao_indeterminada_agressao deve ser 0.0, 0.5 ou 1.0"")"
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;157;"if agrupamento != ""violencia_detalhada"":"
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;158;"raise ValueError(""fracao_indeterminada_agressao só vale com agrupamento='violencia_detalhada'"")"
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;163;"raise ValueError(""O agrupamento detalhado precisa conter os grupos de agressões e intenção indeterminada"") from None"
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;185;e = _life_e0_80(total_rates[:, :17], sex)
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;189;def shapley_variance(deaths_by_cause, person_years, sex, group_names=None, max_groups=16, idade_inicial=0):
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;190;"""""""Calcula Shapley exato sobre todos os 2^K cenários."""""""
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;206;if idade_inicial not in (0, 1):
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;207;"raise ValueError(""idade_inicial deve ser 0 ou 1"")"
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;218;if idade_inicial == 0:
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;219;e = _life_e0_80(total_rates[:, :17], sex)
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;221;e = _life_e1_80(total_rates[:, 1:17])
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;253;"agrupamento=""atual"","
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;254;"versao_causas=""v1"","
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;255;fracao_indeterminada_agressao=0.0,
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;258;if agrupamento not in CAUSE_GROUPINGS:
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;259;"raise ValueError(f""Agrupamento desconhecido: {agrupamento}"")"
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;260;if fracao_indeterminada_agressao not in (0.0, 0.5, 1.0):
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;261;"raise ValueError(""fracao_indeterminada_agressao deve ser 0.0, 0.5 ou 1.0"")"
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;262;"if fracao_indeterminada_agressao != 0.0 and agrupamento != ""violencia_detalhada"":"
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;263;"raise ValueError(""fracao_indeterminada_agressao só vale com agrupamento='violencia_detalhada'"")"
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;265;arquivo_2015_2019, arquivo_outros_periodos = arquivos_causas(versao_causas)
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;274;group_names = CAUSE_GROUPS_BY_NAME[agrupamento]
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;280;agg = agrupar_categorias_causa(part, agrupamento)
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;288;deaths, list(group_names), agrupamento, fracao_indeterminada_agressao
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;308;strict_closure=True,
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;309;"agrupamento=""atual"","
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;310;"versao_causas=""v1"","
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;311;idade_inicial=0,
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;312;fracao_indeterminada_agressao=0.0,
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;318;agrupamento=agrupamento,
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;319;versao_causas=versao_causas,
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;320;fracao_indeterminada_agressao=fracao_indeterminada_agressao,
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;322;"if strict_closure and diagnostics[""cells_with_difference""] > 0:"
+PACOTE_CONTINUIDADE_H10\h10_shapley.py;327;result = shapley_variance(deaths, py, sex, groups, idade_inicial=idade_inicial)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;5;C:\\Python314\\python.exe -B analises_auditoria.py [--bootstrap B]
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;8;Para os calculos em lote usa o modulo ORIGINAL (h10_shapley.shapley_variance), cuja equivalencia com a
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;25;import h10_shapley as orig          # noqa: E402
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;49;r = orig.shapley_variance(d, py, sx, list(ind.GRUPOS_12[:d.shape[2]]) if d.shape[2] == 12 else None, idade_inicial=inicio)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;58;h10 = h10[h10.fracao_indeterminada == 0.0]
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;66;"""erro_fechamento_shapley"": err1, ""V_todas_equalizadas"": o.variancia_todas_equalizadas.iloc[0]})"
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;107;# ------------------------------------------------------------------ A4: ruido de Poisson
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;117;dsim = rng.poisson(py[:, 1:17] * taxa[:, 1:17])
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;120;# nulo: taxas identicas ao nacional em todas as microrregioes, so ruido de Poisson
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;124;ds = rng.poisson(py[:, :, None] * nac[None, :, :]).astype(float)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;130;"ln.append({""periodo"": per, ""sexo"": NOME_SEXO[sx], ""V_observada"": V_obs, ""variancia_por_ruido_poisson"": ruido,"
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;136;"gravar(pd.DataFrame(ln), ""T_A4_ruido_de_poisson_na_variancia.csv"")"
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;137;"gravar(pd.DataFrame(nulo), ""T_A4b_shapley_sob_hipotese_nula_so_ruido.csv"")"
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;169;r11 = orig.shapley_variance(d11, py, sx, nomes11, idade_inicial=1)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;174;"gravar(pd.DataFrame(linhas), ""T_A6_sensibilidade_ponderacao_e_agrupamento.csv"")"
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;177;# ------------------------------------------------------------------ A7: bootstrap por blocos de UF
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;180;r = orig.shapley_variance(d[idx], py[idx], sx, None, idade_inicial=1)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;205;"print(""   bootstrap %s %s: %.0fs"" % (per, NOME_SEXO[sx], time.time() - t0), flush=True)"
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;206;"gravar(pd.DataFrame(linhas), ""T_A7_bootstrap_UF_intervalos.csv"")"
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;271;"ax.set_title(""Contribuições Shapley em valores absolutos — %s"" % sx)"
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;281;"ap.add_argument(""--bootstrap"", type=int, default=200)"
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\analises_auditoria.py;295;a7(dados, codigos, a.bootstrap)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;2;Reimplementacao INDEPENDENTE da decomposicao H10 (Shapley da variancia territorial da esperanca de vida
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;3;temporaria), escrita a partir da especificacao, sem copiar o codigo de C:\\EXPVIDA\\h10_shapley.py.
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;5;Uso: validar (a) a tabua de vida, (b) o valor de Shapley, (c) o carregamento/agrupamento dos dados e
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;29;"# 19 categorias originais -> 12 grupos (agrupamento ""violencia_detalhada""), declarado aqui de forma literal"
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;114;# ------------------------------------------------------------------ Shapley
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;115;def pesos_shapley(k):
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;119;def shapley_de_valores(valores, k):
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;121;w = pesos_shapley(k)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;131;def shapley_permutacoes(valores, k):
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;144;def shapley_monte_carlo(valores, k, n_perm, semente=20261205):
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\h10_independente.py;180;phi = shapley_de_valores(v, k)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;7;Comparam o modulo original (C:\\EXPVIDA\\h10_shapley.py, so leitura) com a reimplementacao independente
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;8;(h10_independente.py) e verificam as propriedades do valor de Shapley.
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;23;import h10_shapley as orig                # noqa: E402
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;53;np.testing.assert_allclose(orig._life_e0_80(m, sexo), ind.e0_80(m, sexo), rtol=1e-12)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;54;np.testing.assert_allclose(orig._life_e1_80(m[:, 1:]), ind.e1_80(m[:, 1:]), rtol=1e-12)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;61;np.testing.assert_allclose(orig._life_e0_80(m, sexo), ind.e0_80(m, sexo), rtol=1e-13)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;78;class TestShapleyAbstrato(unittest.TestCase):
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;79;"""""""Propriedades do valor de Shapley sobre funcoes de valor arbitrarias."""""""
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;87;np.testing.assert_allclose(ind.shapley_de_valores(v, k), ind.shapley_permutacoes(v, k), atol=1e-12)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;92;self.assertAlmostEqual(ind.shapley_de_valores(v, k).sum(), v[0] - v[-1], places=12)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;98;np.testing.assert_allclose(ind.shapley_de_valores(a * v1 + b * v2, k),
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;99;a * ind.shapley_de_valores(v1, k) + b * ind.shapley_de_valores(v2, k), atol=1e-12)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;108;phi = ind.shapley_de_valores(v, k)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;118;self.assertAlmostEqual(ind.shapley_de_valores(v, k)[3], 0.0, places=12)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;122;w = ind.pesos_shapley(k)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;129;ex = ind.shapley_de_valores(v, k)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;130;mc = ind.shapley_monte_carlo(v, k, 100000)    # a 1a execucao com 20000 permutacoes deu erro de 5,7% (> 5%)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;134;class TestShapleyVarianciaTerritorial(unittest.TestCase):
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;142;o = orig.shapley_variance(self.d, self.py, sexo, self.nomes, idade_inicial=ini)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;149;o = orig.shapley_variance(self.d, self.py, 1, self.nomes, idade_inicial=ini)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;159;"a = orig.shapley_variance(self.d, self.py, 1, self.nomes, idade_inicial=1)[""contributions""]"
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;160;"b = orig.shapley_variance(self.d[perm], self.py[perm], 1, self.nomes, idade_inicial=1)[""contributions""]"
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;165;"a = orig.shapley_variance(self.d, self.py, 1, self.nomes)[""contributions""]"
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;166;"b = orig.shapley_variance(self.d[:, :, perm], self.py, 1, [self.nomes[j] for j in perm])[""contributions""]"
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;170;"""""""Multiplicar obitos e pessoas-ano pela mesma constante nao altera taxas nem Shapley."""""""
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;171;"a = orig.shapley_variance(self.d, self.py, 1, self.nomes)[""contributions""]"
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;172;"b = orig.shapley_variance(self.d * 7.0, self.py * 7.0, 1, self.nomes)[""contributions""]"
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;178;"phi = orig.shapley_variance(d, self.py, 2, self.nomes)[""contributions""]"
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;185;"phi = orig.shapley_variance(d, self.py, 1, self.nomes)[""contributions""]"
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;190;"r = orig.shapley_variance(d, self.py, 1, [""tudo""])"
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;194;r = orig.shapley_variance(np.zeros_like(self.d), self.py, 1, self.nomes)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;202;orig.shapley_variance(self.d, py, 1)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;208;orig.shapley_variance(d, self.py, 1)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;215;r = orig.shapley_variance(d, self.py, 1)
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;240;"d_o, py_o, grupos, _ = orig.load_period_sex(r""C:\EXPVIDA"", per, sx, agrupamento=""violencia_detalhada"","
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;241;"versao_causas=""v2"")"
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;262;"for (per, sx, fr), g in res.groupby([""periodo"", ""sexo"", ""fracao_indeterminada""]):"
+PACOTE_CONTINUIDADE_H10\ENTREGA_H10\CODIGO_VALIDACAO\testes_h10_auditoria.py;274;g = self.h10[(self.h10.periodo == per) & (self.h10.sexo == sx) & (self.h10.fracao_indeterminada == fr)]
+PACOTE_FONTES_H10\divergencia_modelo.py;17;modelo Poisson-lognormal:
+PACOTE_FONTES_H10\divergencia_modelo.py;18;obitos(i) ~ Poisson( E(i) * exp(mu + u(i)) ),   u(i) ~ Normal(0, tau^2)
+PACOTE_FONTES_H10\divergencia_modelo.py;20;tau e o desvio-padrao, entre microrregioes, do log da razao de risco REAL (sem o acaso de Poisson):
+PACOTE_FONTES_H10\divergencia_modelo.py;74;# ------------------------------------------------------------------ modelo Poisson-lognormal

@@ -1,0 +1,31 @@
+dados carregados (558 microrregioes)
+  gravado T_A1_reproducao_resultados_V2.csv (12 linhas)
+  gravado T_A2_e0_80_versus_e1_80.csv (144 linhas)
+  gravado T_A3_impacto_do_fechamento_2000_2004_micro_43016.csv (6 linhas)
+  gravado T_A5_contribuicoes_absolutas_e_percentuais.csv (144 linhas)
+  figuras F_A1 gravadas
+  gravado T_A6_sensibilidade_ponderacao_e_agrupamento.csv (144 linhas)
+  gravado T_A8_reconciliacao_558_586.csv (586 linhas)
+                                                                         codigos      obitos
+situacao                                                                                    
+codigo 00000: IGNORADO OU EXTERIOR                                             1         0.0
+codigo especial fora do painel (ver exemplo)                                   1         0.0
+codigo xx000: municipio ignorado da UF (sem microrregiao identificavel)       26     50232.0
+incluida                                                                     558  30444714.0
+  gravado T_A9_mal_definidas_qualidade_e_associacao.csv (12 linhas)
+  gravado T_A4_ruido_de_poisson_na_variancia.csv (12 linhas)
+  gravado T_A4b_shapley_sob_hipotese_nula_so_ruido.csv (144 linhas)
+   bootstrap 2000-2004 homens: 121s
+   bootstrap 2005-2009 homens: 117s
+   bootstrap 2010-2014 homens: 114s
+   bootstrap 2015-2019 homens: 114s
+   bootstrap 2020-2021 pandemia homens: 111s
+   bootstrap 2022-2024 homens: 116s
+   bootstrap 2000-2004 mulheres: 113s
+   bootstrap 2005-2009 mulheres: 104s
+   bootstrap 2010-2014 mulheres: 114s
+   bootstrap 2015-2019 mulheres: 111s
+   bootstrap 2020-2021 pandemia mulheres: 101s
+   bootstrap 2022-2024 mulheres: 113s
+  gravado T_A7_bootstrap_UF_intervalos.csv (156 linhas)
+concluido em 1790 s

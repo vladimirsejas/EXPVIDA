@@ -1,0 +1,157 @@
+sexo;periodo;linha;valor_manuscrito_v0_2;valor_recalculado_arredondado;confere
+homens;2000-2004;Agressões e intervenção legal;18.37;18.37;True
+homens;2005-2009;Agressões e intervenção legal;22.13;22.13;True
+homens;2010-2014;Agressões e intervenção legal;32.5;32.5;True
+homens;2015-2019;Agressões e intervenção legal;46.67;46.67;True
+homens;2020-2021 pandemia;Agressões e intervenção legal;31.74;31.74;True
+homens;2022-2024;Agressões e intervenção legal;36.57;36.57;True
+homens;2000-2004;Intenção indeterminada;2.02;2.02;True
+homens;2005-2009;Intenção indeterminada;0.64;0.64;True
+homens;2010-2014;Intenção indeterminada;0.17;0.17;True
+homens;2015-2019;Intenção indeterminada;2.55;2.55;True
+homens;2020-2021 pandemia;Intenção indeterminada;2.19;2.19;True
+homens;2022-2024;Intenção indeterminada;1.78;1.78;True
+homens;2000-2004;Suicídio;1.64;1.64;True
+homens;2005-2009;Suicídio;0.8;0.8;True
+homens;2010-2014;Suicídio;-0.72;-0.72;True
+homens;2015-2019;Suicídio;-1.71;-1.71;True
+homens;2020-2021 pandemia;Suicídio;-0.81;-0.81;True
+homens;2022-2024;Suicídio;-0.59;-0.59;True
+homens;2000-2004;Transporte;7.62;7.62;True
+homens;2005-2009;Transporte;7.13;7.13;True
+homens;2010-2014;Transporte;6.14;6.14;True
+homens;2015-2019;Transporte;5.86;5.86;True
+homens;2020-2021 pandemia;Transporte;5.93;5.93;True
+homens;2022-2024;Transporte;11.91;11.91;True
+homens;2000-2004;Demais causas externas;4.0;4.0;True
+homens;2005-2009;Demais causas externas;2.02;2.02;True
+homens;2010-2014;Demais causas externas;2.1;2.1;True
+homens;2015-2019;Demais causas externas;0.65;0.65;True
+homens;2020-2021 pandemia;Demais causas externas;2.48;2.48;True
+homens;2022-2024;Demais causas externas;3.13;3.13;True
+homens;2000-2004;COVID-19;0.0;0.0;True
+homens;2005-2009;COVID-19;0.0;0.0;True
+homens;2010-2014;COVID-19;0.0;0.0;True
+homens;2015-2019;COVID-19;0.0;0.0;True
+homens;2020-2021 pandemia;COVID-19;22.67;22.67;True
+homens;2022-2024;COVID-19;0.35;0.35;True
+homens;2000-2004;Infecciosas sem COVID-19;5.66;5.66;True
+homens;2005-2009;Infecciosas sem COVID-19;5.02;5.02;True
+homens;2010-2014;Infecciosas sem COVID-19;5.27;5.27;True
+homens;2015-2019;Infecciosas sem COVID-19;4.82;4.82;True
+homens;2020-2021 pandemia;Infecciosas sem COVID-19;4.74;4.74;True
+homens;2022-2024;Infecciosas sem COVID-19;4.09;4.09;True
+homens;2000-2004;Neoplasias;18.02;18.02;True
+homens;2005-2009;Neoplasias;15.21;15.21;True
+homens;2010-2014;Neoplasias;9.24;9.24;True
+homens;2015-2019;Neoplasias;1.83;1.83;True
+homens;2020-2021 pandemia;Neoplasias;1.7;1.7;True
+homens;2022-2024;Neoplasias;0.33;0.33;True
+homens;2000-2004;Circulatórias;30.01;30.01;True
+homens;2005-2009;Circulatórias;24.52;24.52;True
+homens;2010-2014;Circulatórias;21.13;21.13;True
+homens;2015-2019;Circulatórias;15.27;15.27;True
+homens;2020-2021 pandemia;Circulatórias;10.78;10.78;True
+homens;2022-2024;Circulatórias;14.19;14.19;True
+homens;2000-2004;Respiratórias;9.17;9.17;True
+homens;2005-2009;Respiratórias;8.05;8.05;True
+homens;2010-2014;Respiratórias;6.31;6.31;True
+homens;2015-2019;Respiratórias;3.34;3.34;True
+homens;2020-2021 pandemia;Respiratórias;4.5;4.5;True
+homens;2022-2024;Respiratórias;4.04;4.04;True
+homens;2000-2004;Mal definidas e sem causa;-14.24;-14.24;True
+homens;2005-2009;Mal definidas e sem causa;-1.34;-1.34;True
+homens;2010-2014;Mal definidas e sem causa;0.06;0.06;True
+homens;2015-2019;Mal definidas e sem causa;3.66;3.66;True
+homens;2020-2021 pandemia;Mal definidas e sem causa;3.34;3.34;True
+homens;2022-2024;Mal definidas e sem causa;5.32;5.32;True
+homens;2000-2004;Demais doenças;17.72;17.72;True
+homens;2005-2009;Demais doenças;15.83;15.83;True
+homens;2010-2014;Demais doenças;17.8;17.8;True
+homens;2015-2019;Demais doenças;17.06;17.06;True
+homens;2020-2021 pandemia;Demais doenças;10.75;10.75;True
+homens;2022-2024;Demais doenças;18.88;18.88;True
+homens;2000-2004;Variância observada;3.86;3.86;True
+homens;2005-2009;Variância observada;2.4;2.4;True
+homens;2010-2014;Variância observada;1.62;1.62;True
+homens;2015-2019;Variância observada;1.41;1.41;True
+homens;2020-2021 pandemia;Variância observada;1.58;1.58;True
+homens;2022-2024;Variância observada;1.14;1.14;True
+mulheres;2000-2004;Agressões e intervenção legal;2.72;2.72;True
+mulheres;2005-2009;Agressões e intervenção legal;2.77;2.77;True
+mulheres;2010-2014;Agressões e intervenção legal;2.73;2.73;True
+mulheres;2015-2019;Agressões e intervenção legal;2.43;2.43;True
+mulheres;2020-2021 pandemia;Agressões e intervenção legal;1.29;1.29;True
+mulheres;2022-2024;Agressões e intervenção legal;1.92;1.92;True
+mulheres;2000-2004;Intenção indeterminada;0.8;0.8;True
+mulheres;2005-2009;Intenção indeterminada;0.29;0.29;True
+mulheres;2010-2014;Intenção indeterminada;0.14;0.14;True
+mulheres;2015-2019;Intenção indeterminada;0.27;0.27;True
+mulheres;2020-2021 pandemia;Intenção indeterminada;0.76;0.76;True
+mulheres;2022-2024;Intenção indeterminada;0.78;0.78;True
+mulheres;2000-2004;Suicídio;0.81;0.81;True
+mulheres;2005-2009;Suicídio;0.36;0.36;True
+mulheres;2010-2014;Suicídio;0.35;0.35;True
+mulheres;2015-2019;Suicídio;0.16;0.16;True
+mulheres;2020-2021 pandemia;Suicídio;0.77;0.77;True
+mulheres;2022-2024;Suicídio;1.07;1.07;True
+mulheres;2000-2004;Transporte;3.54;3.54;True
+mulheres;2005-2009;Transporte;3.29;3.29;True
+mulheres;2010-2014;Transporte;3.25;3.25;True
+mulheres;2015-2019;Transporte;1.89;1.89;True
+mulheres;2020-2021 pandemia;Transporte;1.53;1.53;True
+mulheres;2022-2024;Transporte;3.62;3.62;True
+mulheres;2000-2004;Demais causas externas;2.07;2.07;True
+mulheres;2005-2009;Demais causas externas;1.22;1.22;True
+mulheres;2010-2014;Demais causas externas;1.6;1.6;True
+mulheres;2015-2019;Demais causas externas;1.5;1.5;True
+mulheres;2020-2021 pandemia;Demais causas externas;1.06;1.06;True
+mulheres;2022-2024;Demais causas externas;2.34;2.34;True
+mulheres;2000-2004;COVID-19;0.0;0.0;True
+mulheres;2005-2009;COVID-19;0.0;0.0;True
+mulheres;2010-2014;COVID-19;0.0;0.0;True
+mulheres;2015-2019;COVID-19;0.0;0.0;True
+mulheres;2020-2021 pandemia;COVID-19;42.05;42.05;True
+mulheres;2022-2024;COVID-19;1.93;1.93;True
+mulheres;2000-2004;Infecciosas sem COVID-19;4.79;4.79;True
+mulheres;2005-2009;Infecciosas sem COVID-19;5.81;5.81;True
+mulheres;2010-2014;Infecciosas sem COVID-19;6.19;6.19;True
+mulheres;2015-2019;Infecciosas sem COVID-19;7.24;7.24;True
+mulheres;2020-2021 pandemia;Infecciosas sem COVID-19;4.6;4.6;True
+mulheres;2022-2024;Infecciosas sem COVID-19;5.81;5.81;True
+mulheres;2000-2004;Neoplasias;23.98;23.98;True
+mulheres;2005-2009;Neoplasias;20.25;20.25;True
+mulheres;2010-2014;Neoplasias;17.83;17.83;True
+mulheres;2015-2019;Neoplasias;15.04;15.04;True
+mulheres;2020-2021 pandemia;Neoplasias;8.91;8.91;True
+mulheres;2022-2024;Neoplasias;14.1;14.1;True
+mulheres;2000-2004;Circulatórias;41.43;41.43;True
+mulheres;2005-2009;Circulatórias;34.06;34.06;True
+mulheres;2010-2014;Circulatórias;30.85;30.85;True
+mulheres;2015-2019;Circulatórias;31.75;31.75;True
+mulheres;2020-2021 pandemia;Circulatórias;14.12;14.12;True
+mulheres;2022-2024;Circulatórias;25.97;25.97;True
+mulheres;2000-2004;Respiratórias;11.79;11.79;True
+mulheres;2005-2009;Respiratórias;11.44;11.44;True
+mulheres;2010-2014;Respiratórias;12.16;12.16;True
+mulheres;2015-2019;Respiratórias;11.37;11.37;True
+mulheres;2020-2021 pandemia;Respiratórias;6.14;6.14;True
+mulheres;2022-2024;Respiratórias;11.88;11.88;True
+mulheres;2000-2004;Mal definidas e sem causa;-15.35;-15.35;True
+mulheres;2005-2009;Mal definidas e sem causa;-1.2;-1.2;True
+mulheres;2010-2014;Mal definidas e sem causa;1.69;1.69;True
+mulheres;2015-2019;Mal definidas e sem causa;3.84;3.84;True
+mulheres;2020-2021 pandemia;Mal definidas e sem causa;2.58;2.58;True
+mulheres;2022-2024;Mal definidas e sem causa;7.13;7.13;True
+mulheres;2000-2004;Demais doenças;23.42;23.42;True
+mulheres;2005-2009;Demais doenças;21.71;21.71;True
+mulheres;2010-2014;Demais doenças;23.2;23.2;True
+mulheres;2015-2019;Demais doenças;24.5;24.5;True
+mulheres;2020-2021 pandemia;Demais doenças;16.2;16.2;True
+mulheres;2022-2024;Demais doenças;23.47;23.47;True
+mulheres;2000-2004;Variância observada;1.03;1.03;True
+mulheres;2005-2009;Variância observada;0.72;0.72;True
+mulheres;2010-2014;Variância observada;0.49;0.49;True
+mulheres;2015-2019;Variância observada;0.36;0.36;True
+mulheres;2020-2021 pandemia;Variância observada;0.72;0.72;True
+mulheres;2022-2024;Variância observada;0.36;0.36;True
