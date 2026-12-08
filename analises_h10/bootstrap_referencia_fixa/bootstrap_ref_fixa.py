@@ -389,61 +389,11 @@ def preparar(periodos=P.PERIODOS, sexos=P.SEXOS, referencias=P.REFERENCIAS):
     return dados, codigos, pd.DataFrame(pontos), pd.DataFrame(diag)
 
 
-def principal(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--replicas", type=int, default=P.B_VALIDACAO)
-    ap.add_argument("--semente", type=int, default=P.SEMENTE)
-    ap.add_argument("--processos", type=int, default=max(1, min(6, (os.cpu_count() or 2) // 2)))
-    ap.add_argument("--referencias", nargs="+", default=list(P.REFERENCIAS), choices=list(P.REFERENCIAS),
-                    help="referências a reamostrar (padrão: completa e 558)")
-    ap.add_argument("--saida", type=str, default=None, help="pasta de saída (padrão: resultados/B<replicas>_semente<semente>)")
-    args = ap.parse_args(argv)
-    t0 = time.time()
-    saida = Path(args.saida) if args.saida else P.RESULTADOS / f"B{args.replicas}_semente{args.semente}"
-    saida.mkdir(parents=True, exist_ok=True)
-    if any(saida.iterdir()):
-        raise SystemExit(f"{saida} não está vazia: não sobrescrevo resultados. Apague ou use --saida.")
-
-    dados, codigos, pontos, diag = preparar(referencias=tuple(args.referencias))
-    lista, sorteios = sortear(codigos, args.replicas, args.semente)
-    _, pos = blocos_por_uf(codigos)
-    print(f"{len(codigos)} microrregiões, {len(lista)} UFs, B={args.replicas}, {args.processos} processos", flush=True)
-
-    pd.DataFrame([{"rep": b, "posicao": i, "uf": lista[j]} for b, s in enumerate(sorteios) for i, j in enumerate(s)]
-                 ).to_csv(saida / "SORTEIOS.csv", sep=";", index=False)
-    pontos.to_csv(saida / "PONTOS.csv", sep=";", index=False)
-
-    grupos = dados[next(iter(dados))]["grupos"]
-    tarefas = [(b, indice_replica(s, lista, pos)) for b, s in enumerate(sorteios)]
-    linhas = []
-    with Pool(args.processos, initializer=_iniciar, initargs=(dados,)) as pool:
-        for n, res in enumerate(pool.imap_unordered(_replica, tarefas, chunksize=4), 1):
-            for per, sx, ref, b, phi, V, Vc, err in res:
-                for g, f in zip(grupos, phi):
-                    linhas.append((ref, per, P.NOME_SEXO[sx], b, g, f, 100 * f / V, V, Vc, err))
-            if n % max(1, args.replicas // 20) == 0 or n == len(tarefas):
-                print(f"  {n}/{len(tarefas)} réplicas; {(time.time() - t0) / 60:.1f} min", flush=True)
-    rep = pd.DataFrame(linhas, columns=["referencia", "periodo", "sexo", "rep", "grupo", "phi", "pct", "V",
-                                        "V_todas_equalizadas", "erro_fechamento"])
-    ordem = {p: i for i, p in enumerate(P.PERIODOS)}
-    rep = rep.sort_values(["referencia", "sexo", "periodo", "rep", "grupo"],
-                          key=lambda s: s.map(ordem) if s.name == "periodo" else s).reset_index(drop=True)
-    rep.to_csv(saida / "REPLICAS.csv.gz", sep=";", index=False, float_format="%.10g", compression="gzip")
-    resumir(rep, pontos).to_csv(saida / "IC95.csv", sep=";", index=False)
-    contrastes(rep, pontos).to_csv(saida / "CONTRASTES.csv", sep=";", index=False)
-
-    mult = np.array([np.bincount(s, minlength=len(lista)).max() for s in sorteios])
-    diag["erro_fechamento_max_pontos"] = float(pontos.erro_fechamento.abs().max())
-    diag["erro_fechamento_max_replicas"] = float(rep.erro_fechamento.abs().max())
-    diag["V_todas_equalizadas_max_abs_replicas"] = float(rep.V_todas_equalizadas.abs().max())
-    diag["replicas_com_uf_repetida"] = int((mult > 1).sum())
-    diag["B"] = args.replicas
-    diag.to_csv(saida / "DIAGNOSTICOS.csv", sep=";", index=False)
-
+def _manifesto(saida, t0, args, grupos, extra=None):
     commit, sujo = git_commit()
     entradas = ["BRASIL_taxas_por_idade.csv", *hs.arquivos_causas(P.VERSAO_CAUSAS), "h10_shapley.py",
                 "divergencia_modelo.py"]
-    manifesto = {
+    m = {
         "analise": "H10 bootstrap pareado por UF com referência nacional fixa",
         "inicio_utc": dt.datetime.fromtimestamp(t0, dt.timezone.utc).isoformat(),
         "duracao_min": round((time.time() - t0) / 60, 2),
@@ -456,11 +406,156 @@ def principal(argv=None):
         "python": sys.version, "numpy": np.__version__, "pandas": pd.__version__, "plataforma": platform.platform(),
         "sha256_entradas": {f: sha256(P.RAIZ / f) for f in entradas},
         "sha256_codigo": {f: sha256(_PASTA / f) for f in ("bootstrap_ref_fixa.py", "parametros.py")},
-        "sha256_saidas": {f.name: sha256(f) for f in sorted(saida.iterdir()) if f.is_file()},
+        **(extra or {}),
     }
-    (saida / "MANIFESTO.json").write_text(json.dumps(manifesto, indent=2, ensure_ascii=False), encoding="utf-8")
+    m["sha256_saidas"] = {f.name: sha256(f) for f in sorted(saida.iterdir()) if f.is_file()}
+    (saida / "MANIFESTO.json").write_text(json.dumps(m, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def _ordenar(rep):
+    ordem = {p: i for i, p in enumerate(P.PERIODOS)}
+    return rep.sort_values(["referencia", "sexo", "periodo", "rep", "grupo"],
+                           key=lambda s: s.map(ordem) if s.name == "periodo" else s).reset_index(drop=True)
+
+
+def _resumos_finais(saida, rep, pontos, diag, sorteios_df):
+    """Grava REPLICAS, IC95, CONTRASTES e DIAGNOSTICOS de uma execução completa (0 .. B-1)."""
+    rep = _ordenar(rep)
+    rep.to_csv(saida / "REPLICAS.csv.gz", sep=";", index=False, float_format="%.10g", compression="gzip")
+    resumir(rep, pontos).to_csv(saida / "IC95.csv", sep=";", index=False)
+    contrastes(rep, pontos).to_csv(saida / "CONTRASTES.csv", sep=";", index=False)
+    mult = sorteios_df.groupby(["rep", "uf"]).size().groupby("rep").max()
+    diag = diag.copy()
+    diag["erro_fechamento_max_pontos"] = float(pontos.erro_fechamento.abs().max())
+    diag["erro_fechamento_max_replicas"] = float(rep.erro_fechamento.abs().max())
+    diag["V_todas_equalizadas_max_abs_replicas"] = float(rep.V_todas_equalizadas.abs().max())
+    diag["replicas_com_uf_repetida"] = int((mult > 1).sum())
+    diag["B"] = int(rep.rep.nunique())
+    diag.to_csv(saida / "DIAGNOSTICOS.csv", sep=";", index=False)
     print(f"Fechamento: máx |erro| pontos {diag.erro_fechamento_max_pontos.iloc[0]:.2e}, "
           f"réplicas {diag.erro_fechamento_max_replicas.iloc[0]:.2e}")
+
+
+def consolidar(pasta_segmentos, B, saida=None):
+    """Junta os segmentos 0..B-1 de uma execução segmentada numa pasta resultados/B<B>_semente<s>/.
+
+    Exige cobertura contígua desde a réplica 0, pontos idênticos em todos os segmentos e os mesmos sorteios.
+    """
+    t0 = time.time()
+    pasta_segmentos = Path(pasta_segmentos)
+    segs = sorted(p for p in pasta_segmentos.iterdir() if p.is_dir() and p.name.startswith("segmento_"))
+    reps, sort, pontos, diag, man0 = [], [], None, None, None
+    cobertos = 0
+    for s in segs:
+        ini, fim = (int(x) for x in s.name.split("_")[1:3])
+        if not (s / "MANIFESTO.json").exists():
+            continue                                         # segmento ainda em execução
+        if ini != cobertos:
+            break
+        man = json.loads((s / "MANIFESTO.json").read_text(encoding="utf-8"))
+        man0 = man0 or man
+        if (man["semente"], man["B"], man["referencias"]) != (man0["semente"], man0["B"], man0["referencias"]):
+            raise ValueError(f"Segmento {s.name} com parâmetros diferentes")
+        p = pd.read_csv(s / "PONTOS.csv", sep=";")
+        if pontos is None:
+            pontos, diag = p, pd.read_csv(s / "DIAGNOSTICOS.csv", sep=";")
+        elif not p.equals(pontos):
+            raise ValueError(f"Pontos diferentes no segmento {s.name}")
+        reps.append(pd.read_csv(s / "REPLICAS.csv.gz", sep=";"))
+        sort.append(pd.read_csv(s / "SORTEIOS.csv", sep=";"))
+        cobertos = fim
+        if cobertos >= B:
+            break
+    if cobertos < B:
+        raise SystemExit(f"Só há réplicas contíguas 0..{cobertos - 1}; pedido B={B}.")
+    rep = pd.concat(reps, ignore_index=True)
+    rep = rep[rep.rep < B]
+    sorteios_df = pd.concat(sort, ignore_index=True)
+    sorteios_df = sorteios_df[sorteios_df.rep < B]
+    saida = Path(saida) if saida else P.RESULTADOS / f"B{B}_semente{man0['semente']}"
+    saida.mkdir(parents=True, exist_ok=True)
+    if any(saida.iterdir()):
+        raise SystemExit(f"{saida} não está vazia: não sobrescrevo resultados.")
+    sorteios_df.to_csv(saida / "SORTEIOS.csv", sep=";", index=False)
+    pontos.to_csv(saida / "PONTOS.csv", sep=";", index=False)
+    _resumos_finais(saida, rep, pontos, diag, sorteios_df)
+    args = argparse.Namespace(replicas=B, semente=man0["semente"], processos=man0["processos"],
+                              referencias=man0["referencias"])
+    _manifesto(saida, t0, args, man0["estimando"]["grupos"], extra={
+        "consolidado_de": str(pasta_segmentos.relative_to(P.RAIZ)) if pasta_segmentos.is_relative_to(P.RAIZ) else str(pasta_segmentos),
+        "B_da_execucao_segmentada": man0["B"],
+        "segmentos": [s.name for s in segs if int(s.name.split("_")[1]) < B],
+        "commits_dos_segmentos": sorted({json.loads((s / "MANIFESTO.json").read_text(encoding="utf-8"))["git_commit"]
+                                         for s in segs if (s / "MANIFESTO.json").exists() and int(s.name.split("_")[1]) < B}),
+        "duracao_total_segmentos_min": round(sum(json.loads((s / "MANIFESTO.json").read_text(encoding="utf-8"))["duracao_min"]
+                                                 for s in segs if (s / "MANIFESTO.json").exists() and int(s.name.split("_")[1]) < B), 2),
+    })
+    print(f"Consolidado B={B} em {saida}")
+    return saida
+
+
+def principal(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--replicas", type=int, default=P.B_VALIDACAO, help="B total da execução (define os sorteios)")
+    ap.add_argument("--semente", type=int, default=P.SEMENTE)
+    ap.add_argument("--processos", type=int, default=max(1, min(6, (os.cpu_count() or 2) // 2)))
+    ap.add_argument("--referencias", nargs="+", default=list(P.REFERENCIAS), choices=list(P.REFERENCIAS),
+                    help="referências a reamostrar (padrão: completa e 558)")
+    ap.add_argument("--inicio", type=int, default=0, help="primeira réplica do segmento (execução segmentada)")
+    ap.add_argument("--fim", type=int, default=None, help="réplica final, exclusiva (padrão: --replicas)")
+    ap.add_argument("--consolidar", type=int, default=None, metavar="B",
+                    help="não calcula: junta os segmentos 0..B-1 de resultados/segmentos_B<replicas>_semente<s>")
+    ap.add_argument("--saida", type=str, default=None, help="pasta de saída")
+    args = ap.parse_args(argv)
+    pasta_seg = P.RESULTADOS / f"segmentos_B{args.replicas}_semente{args.semente}"
+    if args.consolidar is not None:
+        return consolidar(pasta_seg, args.consolidar, args.saida)
+
+    t0 = time.time()
+    fim = args.replicas if args.fim is None else args.fim
+    if not 0 <= args.inicio < fim <= args.replicas:
+        raise SystemExit("Exige 0 <= --inicio < --fim <= --replicas")
+    segmentado = (args.inicio, fim) != (0, args.replicas)
+    if args.saida:
+        saida = Path(args.saida)
+    elif segmentado:
+        saida = pasta_seg / f"segmento_{args.inicio:05d}_{fim:05d}"
+    else:
+        saida = P.RESULTADOS / f"B{args.replicas}_semente{args.semente}"
+    saida.mkdir(parents=True, exist_ok=True)
+    if any(saida.iterdir()):
+        raise SystemExit(f"{saida} não está vazia: não sobrescrevo resultados. Apague ou use --saida.")
+
+    dados, codigos, pontos, diag = preparar(referencias=tuple(args.referencias))
+    lista, sorteios = sortear(codigos, args.replicas, args.semente)   # todos os B sorteios, depois o recorte
+    _, pos = blocos_por_uf(codigos)
+    print(f"{len(codigos)} microrregiões, {len(lista)} UFs, B={args.replicas}, réplicas {args.inicio}..{fim - 1}, "
+          f"{args.processos} processos", flush=True)
+
+    faixa = range(args.inicio, fim)
+    sorteios_df = pd.DataFrame([{"rep": b, "posicao": i, "uf": lista[j]} for b in faixa for i, j in enumerate(sorteios[b])])
+    sorteios_df.to_csv(saida / "SORTEIOS.csv", sep=";", index=False)
+    pontos.to_csv(saida / "PONTOS.csv", sep=";", index=False)
+
+    grupos = dados[next(iter(dados))]["grupos"]
+    tarefas = [(b, indice_replica(sorteios[b], lista, pos)) for b in faixa]
+    linhas = []
+    with Pool(args.processos, initializer=_iniciar, initargs=(dados,)) as pool:
+        for n, res in enumerate(pool.imap_unordered(_replica, tarefas, chunksize=4), 1):
+            for per, sx, ref, b, phi, V, Vc, err in res:
+                for g, f in zip(grupos, phi):
+                    linhas.append((ref, per, P.NOME_SEXO[sx], b, g, f, 100 * f / V, V, Vc, err))
+            if n % max(1, len(tarefas) // 20) == 0 or n == len(tarefas):
+                print(f"  {n}/{len(tarefas)} réplicas; {(time.time() - t0) / 60:.1f} min", flush=True)
+    rep = pd.DataFrame(linhas, columns=["referencia", "periodo", "sexo", "rep", "grupo", "phi", "pct", "V",
+                                        "V_todas_equalizadas", "erro_fechamento"])
+    if segmentado:
+        _ordenar(rep).to_csv(saida / "REPLICAS.csv.gz", sep=";", index=False, float_format="%.10g", compression="gzip")
+        diag.to_csv(saida / "DIAGNOSTICOS.csv", sep=";", index=False)
+        print(f"Fechamento: máx |erro| réplicas {rep.erro_fechamento.abs().max():.2e}")
+    else:
+        _resumos_finais(saida, rep, pontos, diag, sorteios_df)
+    _manifesto(saida, t0, args, grupos, extra={"replicas_inicio": args.inicio, "replicas_fim_exclusivo": fim})
     print(f"Concluído em {(time.time() - t0) / 60:.1f} min. Saída: {saida}")
     return saida
 
