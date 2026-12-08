@@ -1,0 +1,80 @@
+{
+  "analise": "H10 bootstrap pareado por UF com referência nacional fixa",
+  "inicio_utc": "2026-12-08T11:35:41.426616+00:00",
+  "duracao_min": 0.12,
+  "B": 2000,
+  "semente": 20261205,
+  "processos": 6,
+  "estimando": {
+    "idade_inicial": 1,
+    "agrupamento": "violencia_detalhada",
+    "versao_causas": "v2",
+    "fracao_indeterminada_agressao": 0.0,
+    "pesos": "iguais",
+    "variancia": "ddof=0",
+    "grupos": [
+      "agressoes_intervencao_legal",
+      "intencao_indeterminada",
+      "suicidio",
+      "transporte",
+      "externas_demais",
+      "covid19",
+      "infecciosas_sem_covid",
+      "neoplasias",
+      "circulatorias",
+      "respiratorias",
+      "mal_definidas_sem_causa",
+      "demais_doencas"
+    ],
+    "periodos": [
+      "2000-2004",
+      "2005-2009",
+      "2010-2014",
+      "2015-2019",
+      "2020-2021 pandemia",
+      "2022-2024"
+    ]
+  },
+  "referencias": [
+    "completa"
+  ],
+  "referencia_principal": "completa",
+  "git_commit": "5fd1f69e1a67fe5a80e43ac7e0c622b6be1e3357",
+  "codigo_com_alteracoes_nao_commitadas": false,
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.4.3",
+  "pandas": "3.0.1",
+  "plataforma": "Windows-11-10.0.26300-SP0",
+  "sha256_entradas": {
+    "BRASIL_taxas_por_idade.csv": "98b3a2bd6a1659694f9b5d69e6eda579b1084c68b1fde3d53700d98a1ee2f15b",
+    "CAUSAS_OBITOS_2015_2019_V2.csv": "2a6e69cc59af77e2de24856be2da0b31369d78bb0e65667b11947b21c079f6b7",
+    "CAUSAS_OBITOS_OUTROS_PERIODOS_V2.csv": "0850b7a72ed327bbd40359dfe98c2a8e2ad31d824ca4a00c6e0b59b057bae994",
+    "h10_shapley.py": "05f98e91ad8ba85c746c905fd8f6852d6ce9104305e2bd43290722e06a3904a2",
+    "divergencia_modelo.py": "a51ddf1c227168b8ead0ab6e8ebb3b73128e6913d3d76676b1c251bcceff1f0d"
+  },
+  "sha256_codigo": {
+    "bootstrap_ref_fixa.py": "c9258a06dcad88aac73e491ecef1e1a4b0e0a8ab01a339240b3ed3015b009b77",
+    "parametros.py": "edf88e38cd1c441fae0a3ec9b09d9a7f2012a523d5ba770f503351d847b9177e"
+  },
+  "sha256_codigo_lf": {
+    "bootstrap_ref_fixa.py": "c9258a06dcad88aac73e491ecef1e1a4b0e0a8ab01a339240b3ed3015b009b77",
+    "parametros.py": "edf88e38cd1c441fae0a3ec9b09d9a7f2012a523d5ba770f503351d847b9177e"
+  },
+  "consolidado_de": "analises_h10\\bootstrap_referencia_fixa\\resultados\\segmentos_B10000_semente20261205",
+  "B_da_execucao_segmentada": 10000,
+  "segmentos": [
+    "segmento_00000_02000"
+  ],
+  "commits_dos_segmentos": [
+    "365725367bba23dfc3b1c670e96af3160b9b6b45"
+  ],
+  "duracao_total_segmentos_min": 66.09,
+  "sha256_saidas": {
+    "CONTRASTES.csv": "35aad1fc092fc84455acfc15667d8b78cb86b6623f7d76f2fcffb163b13c3632",
+    "DIAGNOSTICOS.csv": "6ac464a2bd53f7da6c00cd9c6945231791051e1ec7cab9ba8f01ed4d28dd0883",
+    "IC95.csv": "a8f8604a0abbc6ee4db3cee9e7fd9d6c33e63afdbdb9416dc5287df4ba2aa94b",
+    "PONTOS.csv": "6c23161c69808950939eb29c664eac6963cf2f69ac97ffefb485e9d2572f69ec",
+    "REPLICAS.csv.gz": "7546d7b86d2eb101345d9efca8915e8fa57367390a5abf643b5d3028e6851d20",
+    "SORTEIOS.csv": "e1a6969b1aa84323340726a3357ef9f4d8903ed59eccec62547566e7fe511782"
+  }
+}

@@ -162,7 +162,9 @@ def principal():
         conf = pd.DataFrame([{"linhas_B200": len(rep200), "linhas_pareadas": len(x),
                               "max_abs_dif_phi": float((x.phi_iso - x.phi_final).abs().max()),
                               "max_abs_dif_V": float((x.V_iso - x.V_final).abs().max()),
-                              "pontos_identicos": bool(np.allclose(pontos.phi, pontosF.phi, atol=0, rtol=0))}])
+                              "pontos_identicos": bool(pontos[pontos.referencia.isin(pontosF.referencia.unique())]
+                                                       .reset_index(drop=True)[["phi", "V"]]
+                                                       .equals(pontosF[["phi", "V"]]))}])
         se = Path(args.saida_estabilidade)
         se.mkdir(parents=True, exist_ok=True)
         conf.to_csv(se / "CONFERENCIA_PREFIXO.csv", sep=";", index=False)
