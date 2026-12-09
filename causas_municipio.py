@@ -13,6 +13,7 @@ Faixas de idade: 0 | 1-14 | 15-29 | 30-59 | 60-69 | 70-79 | 80+
 Causas (CAUSABAS, CID-10), mutuamente exclusivas:
   agressao_arma_fogo X93-X95 | agressao_arma_branca X99 | agressao_outros (demais X85-Y09) | intervencao_legal Y35-Y36
   indeterminada_arma_fogo Y22-Y24 | indeterminada_outros (demais Y10-Y34)
+  (mapeamento da versao v2, a padrao; a versao v3 esta descrita na docstring de causa())
   suicidio_enforcamento X70 | suicidio_arma_fogo X72-X74 | suicidio_envenenamento X60-X69 | suicidio_outros (demais X60-X84)
   transito_pedestre V01-V09 | transito_ciclista V10-V19 | transito_moto V20-V29 | transito_automovel V40-V49
   transito_pesado V60-V79 | transito_outros (demais V01-V99)
@@ -46,6 +47,7 @@ import inventario_sim_ac as inv
 
 PASTA = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(tempfile.gettempdir(), "expvida_municipio_cache_v3")
+VERSOES_CAUSAS = ("v2", "v3")
 PERIODOS = be.PERIODOS
 ANO_PER = {a: p for p, anos in PERIODOS.items() for a in anos}
 UFS = be.UFS
@@ -74,8 +76,34 @@ AMPLA["diabetes"] = "diabetes"
 AMPLA["covid"] = "covid"
 
 
-def causa(cb, linhas_do_atestado=()):
-    """CAUSABAS (bytes, ex.: b'X954') -> causa detalhada (mutuamente exclusiva)."""
+def validar_versao_causas(versao_causas):
+    if versao_causas not in VERSOES_CAUSAS:
+        raise ValueError("Versao de causas desconhecida: %r (aceitas: %s)" % (versao_causas, ", ".join(VERSOES_CAUSAS)))
+
+
+def pasta_cache(versao_causas="v2"):
+    """Cache da v2 = CACHE original; a v3 usa pasta propria para nunca misturar contagens."""
+    return CACHE if versao_causas == "v2" else CACHE + "_" + versao_causas
+
+
+def sufixo_arquivo(versao_causas="v2"):
+    """v2 mantem os nomes originais (sem sufixo); v3 grava arquivos *_V3.csv."""
+    return "" if versao_causas == "v2" else "_" + versao_causas.upper()
+
+
+def causa(cb, linhas_do_atestado=(), versao_causas="v2"):
+    """CAUSABAS (bytes, ex.: b'X954') -> causa detalhada (mutuamente exclusiva).
+
+    versao_causas="v2" (padrao): comportamento original, inalterado.
+      Y35-Y36 -> intervencao_legal | Y22-Y24 -> indeterminada_arma_fogo | demais Y10-Y34 -> indeterminada_outros.
+    versao_causas="v3": mesmos grupos detalhados da v2 (mesmo numero de causas); so muda Y36.
+      X85-Y09 -> agressao_* (inalterado)
+      Y22-Y24 -> indeterminada_arma_fogo (grupo proprio, igual a v2; coerente com causas_sim.py v3)
+      Y10-Y21 e Y25-Y34 -> indeterminada_outros (inalterado)
+      Y35 -> intervencao_legal
+      Y36 -> externas_outras (deixa de ficar em intervencao_legal)
+    """
+    validar_versao_causas(versao_causas)
     s = cb.decode("latin-1").strip().upper()
     if len(s) < 3 or not s[0].isalpha() or not s[1:3].isdigit():
         return "sem_causa"
@@ -95,6 +123,8 @@ def causa(cb, linhas_do_atestado=()):
         return "agressao_arma_branca"
     if (L == "X" and n >= 85) or (L == "Y" and n <= 9):
         return "agressao_outros"
+    if versao_causas == "v3" and L == "Y" and n == 36:
+        return "externas_outras"
     if L == "Y" and 35 <= n <= 36:
         return "intervencao_legal"
     if L == "Y" and 22 <= n <= 24:
@@ -175,7 +205,8 @@ def _cat(valor, validos):
     return v if v in validos else "ignorado"
 
 
-def contar(dbf):
+def contar(dbf, versao_causas="v2"):
+    validar_versao_causas(versao_causas)
     n_reg, tam_cab, tam_reg, cols = inv.ler_dbf(dbf)
     pos = {nome: (a, b) for nome, a, b in cols}
     for nome in ("SEXO", "IDADE", "CODMUNRES", "CAUSABAS"):
@@ -224,7 +255,7 @@ def contar(dbf):
                     chave = (cb, tem_marcador)
                     c = gc.get(chave)
                     if c is None:
-                        c = gc[chave] = causa(cb, tem_marcador)
+                        c = gc[chave] = causa(cb, tem_marcador, versao_causas)
                     if c == "sem_causa":
                         q["sem_causa"] += 1
                     sxs = sx.decode("latin-1")
@@ -242,10 +273,10 @@ def contar(dbf):
     return {"cont": dict(cont), "rac": dict(rac), "q": q}
 
 
-def tarefa(tipo, uf, ano):
+def tarefa(tipo, uf, ano, versao_causas="v2"):
     t0 = time.time()
     if tipo == "pop":
-        arq = os.path.join(CACHE, "pop_%d.pkl" % ano)
+        arq = os.path.join(pasta_cache(versao_causas), "pop_%d.pkl" % ano)
         if os.path.exists(arq):
             return (tipo, uf, ano, 0.0, "cache")
         bruto = be._baixar(be.CAMINHO_POP % (ano % 100))
@@ -253,7 +284,7 @@ def tarefa(tipo, uf, ano):
             raise RuntimeError("populacao %d nao encontrada" % ano)
         be._gravar_pickle(arq, be.ler_pop_zip(bruto))
     else:
-        arq = os.path.join(CACHE, "sim_%s_%d.pkl" % (uf, ano))
+        arq = os.path.join(pasta_cache(versao_causas), "sim_%s_%d.pkl" % (uf, ano))
         if os.path.exists(arq):
             return (tipo, uf, ano, 0.0, "cache")
         bruto = be._baixar(be.CAMINHO_SIM % (uf, ano))
@@ -261,7 +292,7 @@ def tarefa(tipo, uf, ano):
             raise RuntimeError("obitos %s %d nao encontrados" % (uf, ano))
         dbf = inv.dbc_para_dbf(bruto)
         del bruto
-        be._gravar_pickle(arq, contar(dbf))
+        be._gravar_pickle(arq, contar(dbf, versao_causas))
     return (tipo, uf, ano, time.time() - t0, "ok")
 
 
@@ -273,14 +304,16 @@ def carregar_mapa():
     return mapa
 
 
-def principal():
-    os.makedirs(CACHE, exist_ok=True)
+def principal(versao_causas="v2"):
+    validar_versao_causas(versao_causas)
+    sfx = sufixo_arquivo(versao_causas)
+    os.makedirs(pasta_cache(versao_causas), exist_ok=True)
     mapa = carregar_mapa()
     anos = sorted(ANO_PER)
     lista = [("pop", "", a) for a in anos] + [("sim", uf, a) for a in anos for uf in UFS]
     falhas, feitos, t0 = [], 0, time.time()
     with concurrent.futures.ProcessPoolExecutor(max_workers=PROCESSOS) as ex:
-        fut = {ex.submit(tarefa, t, uf, a): (t, uf, a) for t, uf, a in lista}
+        fut = {ex.submit(tarefa, t, uf, a, versao_causas): (t, uf, a) for t, uf, a in lista}
         for f in concurrent.futures.as_completed(fut):
             feitos += 1
             t, uf, a = fut[f]
@@ -299,40 +332,43 @@ def principal():
     soma, rac, pop, qual = defaultdict(int), defaultdict(int), defaultdict(float), []
     for a in anos:
         per = ANO_PER[a]
-        for (mun, sx), v in be._ler_pickle(os.path.join(CACHE, "pop_%d.pkl" % a)).items():
+        for (mun, sx), v in be._ler_pickle(os.path.join(pasta_cache(versao_causas), "pop_%d.pkl" % a)).items():
             for g, val in enumerate(v):
                 pop[(per, mun, sx, G2F[g])] += val
         for uf in UFS:
-            r = be._ler_pickle(os.path.join(CACHE, "sim_%s_%d.pkl" % (uf, a)))
+            r = be._ler_pickle(os.path.join(pasta_cache(versao_causas), "sim_%s_%d.pkl" % (uf, a)))
             for (mun, sx, fx, c), n in r["cont"].items():
                 soma[(per, mun, sx, fx, c)] += n
             for (mun, sx, fx, ca, var, cat), n in r["rac"].items():
                 rac[(per, mapa.get(mun, "ignorado"), sx, fx, ca, var, cat)] += n
             qq = r["q"]
             qual.append([uf, a] + [qq[k] for k in ("total", "sexo_ign", "idade_ign", "sem_causa", "racacor_ign", "esc_ign", "sem_colunas_linhas", "b342_com_u07", "b342_sem_u07", "u07_basica")])
-    with open(os.path.join(PASTA, "CAUSAS_MUNICIPIO.csv"), "w", encoding="utf-8", newline="") as f:
+    with open(os.path.join(PASTA, "CAUSAS_MUNICIPIO%s.csv" % sfx), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter=";")
         w.writerow(["periodo", "municipio", "sexo", "faixa", "causa", "obitos"])
         for (per, mun, sx, fx, c), n in sorted(soma.items()):
             w.writerow([per, mun, sx, FAIXAS[fx], c, n])
-    with open(os.path.join(PASTA, "POP_MUNICIPIO.csv"), "w", encoding="utf-8", newline="") as f:
+    with open(os.path.join(PASTA, "POP_MUNICIPIO%s.csv" % sfx), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter=";")
         w.writerow(["periodo", "municipio", "sexo", "faixa", "pessoas_ano"])
         for (per, mun, sx, fx), v in sorted(pop.items()):
             w.writerow([per, mun, sx, FAIXAS[fx], "%.1f" % v])
-    with open(os.path.join(PASTA, "CAUSAS_RACA_ESCOLARIDADE.csv"), "w", encoding="utf-8", newline="") as f:
+    with open(os.path.join(PASTA, "CAUSAS_RACA_ESCOLARIDADE%s.csv" % sfx), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter=";")
         w.writerow(["periodo", "microrregiao", "sexo", "faixa", "causa_ampla", "variavel", "categoria", "obitos"])
         for (per, mic, sx, fx, ca, var, cat), n in sorted(rac.items()):
             w.writerow([per, mic, sx, FAIXAS[fx], ca, var, cat, n])
-    with open(os.path.join(PASTA, "CAUSAS_MUNICIPIO_QUALIDADE.csv"), "w", encoding="utf-8", newline="") as f:
+    with open(os.path.join(PASTA, "CAUSAS_MUNICIPIO_QUALIDADE%s.csv" % sfx), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter=";")
         w.writerow(["uf", "ano", "obitos_lidos", "sexo_ign", "idade_ign", "sem_causa", "racacor_ign", "esc_ign", "sem_colunas_linhas", "b342_com_u07", "b342_sem_u07", "u07_basica"])
         w.writerows(qual)
-    shutil.rmtree(CACHE, ignore_errors=True)
-    print("\nPronto (%.0f min). Gravados CAUSAS_MUNICIPIO.csv, POP_MUNICIPIO.csv, CAUSAS_RACA_ESCOLARIDADE.csv e "
-          "CAUSAS_MUNICIPIO_QUALIDADE.csv. Pode fechar." % ((time.time() - t0) / 60))
+    shutil.rmtree(pasta_cache(versao_causas), ignore_errors=True)
+    print("\nPronto (%.0f min). Gravados CAUSAS_MUNICIPIO%s.csv, POP_MUNICIPIO%s.csv, CAUSAS_RACA_ESCOLARIDADE%s.csv e "
+          "CAUSAS_MUNICIPIO_QUALIDADE%s.csv. Pode fechar." % ((time.time() - t0) / 60, sfx, sfx, sfx, sfx))
 
 
 if __name__ == "__main__":
-    principal()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--versao-causas", default="v2", choices=VERSOES_CAUSAS)
+    principal(ap.parse_args().versao_causas)
