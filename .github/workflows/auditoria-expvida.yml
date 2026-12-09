@@ -32,3 +32,19 @@ jobs:
         run: python -m unittest -v test_classificacao_causas test_h10_shapley test_causas_tau_periodos
       - name: Executar testes do bootstrap H10 com referencia fixa
         run: python -m unittest discover -s analises_h10/bootstrap_referencia_fixa -p "test_*.py" -v
+      - name: Executar bateria completa das hipoteses H1, H2 e H3
+        run: python testes_hipoteses.py
+      - name: Executar convergencia por causa com base 2015-2019
+        run: python analises_recuperacao/convergencia_por_causa.py 2015-2019
+      - name: Executar sensibilidade da convergencia por causa com base 2010-2014
+        run: python analises_recuperacao/convergencia_por_causa.py 2010-2014
+      - name: Preservar resultados analiticos da auditoria
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-auditoria-cientifica-expvida
+          path: |
+            TESTES_HIPOTESES.csv
+            TESTES_HIPOTESES_TAU_FAIXAS.csv
+            TESTES_H1_PARTICIPACAO_E0_80.csv
+            analises_recuperacao/saida/convergencia_por_causa_2015-2019.csv
+            analises_recuperacao/saida/convergencia_por_causa_2010-2014.csv
