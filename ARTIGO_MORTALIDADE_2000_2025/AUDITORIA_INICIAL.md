@@ -125,3 +125,32 @@ Ainda não concluído:
 - redação do manuscrito final.
 
 Nenhum resultado de 2025 foi calculado nesta etapa. Nenhum teste estatístico novo foi declarado como executado.
+
+## 10. Auditoria adicional dos classificadores de causas
+
+A inspeção dos scripts `causas_municipio.py`, `causas_sim.py` e `causas_sim_periodos.py` identificou duas rotas de classificação distintas:
+
+- `causas_municipio.py`: classificação detalhada municipal em aproximadamente 39 grupos, com sete faixas etárias largas (0, 1–14, 15–29, 30–59, 60–69, 70–79, 80+). Usa causa básica e, para identificar COVID em alguns registros B34.2, consulta marcador U07 nas linhas do atestado.
+- `causas_sim.py` + `causas_sim_periodos.py`: classificação por microrregião, sexo e 18 faixas etárias, com 19 grupos mutuamente exclusivos descritos no cabeçalho do script. O pipeline cobre 2015–2019 e os demais períodos até 2024.
+
+Essas duas rotas não podem ser concatenadas sem reconciliação: diferem em granularidade territorial, faixas etárias, nomenclatura e regras de classificação. O artigo precisa eleger um painel principal e usar o outro como validação/agregação complementar.
+
+A classificação de causas municipais inclui categorias como agressões, intervenção legal, intenção indeterminada, suicídios por mecanismo, transporte por tipo, quedas, afogamentos, COVID, doenças cardiovasculares, neoplasias, doenças respiratórias, demências, renais, perinatais, congênitas, mal definidas e outras. A rota microrregional agrupa causas em categorias mais amplas. A classificação de 39 grupos deve ser validada por fechamento, e a classificação microrregional deve ser comparada com ela após agregação para grupos comuns.
+
+**Ponto de atenção:** a documentação de `LEIAME.md` menciona 586 microrregiões em um trecho, enquanto outras especificações e produtos do projeto usam 558. Isso precisa ser resolvido diretamente a partir do cadastro territorial efetivamente usado e dos códigos únicos, não por suposição. A análise longitudinal deve congelar uma geografia harmonizada e documentar exclusões/agrupamentos.
+
+## 11. Ajustes necessários na definição de 2025
+
+A página oficial do SIM lista 2025 como preliminar, mas os scripts de extração de causas e violência atualmente encerram em 2024:
+- `causas_municipio.py` documenta extração 2000–2024;
+- `causas_sim_periodos.py` define períodos até 2024;
+- `analise_violencia.py` define períodos até 2024;
+- `inventario_sim_ac.py` usa `range(2000, 2025)`, portanto não inspeciona 2025.
+
+A extensão a 2025 exige confirmar o formato e layout do recurso oficial preliminar e compatibilidade com o leitor DBC/DBF existente. Não basta acrescentar 2025 a uma lista de anos.
+
+## 12. Prioridade metodológica atualizada
+
+A primeira análise principal deve ser construída a partir do painel microrregional com 18 faixas etárias e causas, se o arquivo e os denominadores forem consistentes. O painel municipal de 39 grupos permite detalhamento etiológico, mas suas faixas etárias largas limitam decomposições finas por idade. A reconciliação dos dois painéis deve ocorrer antes de decidir a estrutura final de tabelas.
+
+A análise de todas as causas não deve reproduzir automaticamente o H10 já incorporado à main. O novo manuscrito precisa responder a uma pergunta substantiva distinta e demonstrar a contribuição incremental em relação ao H10 e à literatura existente.
