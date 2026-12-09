@@ -154,3 +154,28 @@ A extensão a 2025 exige confirmar o formato e layout do recurso oficial prelimi
 A primeira análise principal deve ser construída a partir do painel microrregional com 18 faixas etárias e causas, se o arquivo e os denominadores forem consistentes. O painel municipal de 39 grupos permite detalhamento etiológico, mas suas faixas etárias largas limitam decomposições finas por idade. A reconciliação dos dois painéis deve ocorrer antes de decidir a estrutura final de tabelas.
 
 A análise de todas as causas não deve reproduzir automaticamente o H10 já incorporado à main. O novo manuscrito precisa responder a uma pergunta substantiva distinta e demonstrar a contribuição incremental em relação ao H10 e à literatura existente.
+
+## 13. Reconciliação efetiva dos CSVs causa-específicos já versionados
+
+Foi feita leitura programática dos três CSVs versionados, somando os óbitos por período e sexo e comparando-os com os totais nacionais do `BRASIL_taxas_por_idade.csv`.
+
+A classificação por causa apresenta diferença pequena, mas não nula, em relação ao total nacional:
+
+| Período | Sexo masculino: diferença | Sexo feminino: diferença |
+|---|---:|---:|
+| 2000–2004 | 1 | 2 |
+| 2005–2009 | 14 | 5 |
+| 2010–2014 | 351 | 219 |
+| 2015–2019 | 1.060 | 693 |
+| 2020–2021 | 592 | 393 |
+| 2022–2024 | 795 | 569 |
+
+As diferenças variam de praticamente zero a aproximadamente 0,03% do total nacional do respectivo sexo/período. Isso é um bom sinal de fechamento agregado, mas **não substitui** o teste de fechamento por microrregião × sexo × idade, nem identifica por si só a causa das diferenças. A reconciliação detalhada deve separar registros sem município, sexo/idade inválidos, causas sem classificação e diferenças de extração.
+
+A contagem de códigos territoriais dos CSVs de causas é superior a 558 porque os arquivos incluem, além das 558 microrregiões presentes no painel geral, códigos terminados em `000` que representam agregados estaduais de registros sem microrregião atribuída. Eles não devem ser tratados como microrregiões adicionais nem misturados ao painel principal de 558. Devem ser preservados apenas para reconciliar totais estaduais/nacionais. O número desses códigos varia entre os arquivos/períodos; a tabela de correspondência precisa formalizar a regra.
+
+A base `CAUSAS_OBITOS_2015_2019_V2.csv` não possui coluna `periodo`, ao contrário de `CAUSAS_OBITOS_OUTROS_PERIODOS_V2.csv`. O pipeline de consolidação deve atribuir explicitamente 2015–2019 ao primeiro arquivo, sem inferir silenciosamente a partir da ordem das linhas.
+
+A classificação por causa de 2015–2019 contém 17 grupos; os demais períodos incluem `covid19`, totalizando 18 categorias listadas no arquivo. Essa diferença de rótulos é esperada em parte porque COVID-19 não existia como categoria etiológica naquele período, mas deve ser harmonizada na tabela de classificação (com categoria estrutural e regra temporal explícitas).
+
+**Resultado desta checagem:** os arquivos causa-específicos já existentes são uma base real e utilizável para avançar na análise, não apenas uma proposta. A principal tarefa agora é fechar a reconciliação célula a célula e incorporar 2025, não refazer cegamente toda a série.
