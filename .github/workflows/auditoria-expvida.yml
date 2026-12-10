@@ -34,3 +34,5 @@ jobs:
         run: python analises_reordenacao/bootstrap_painel_comum_554.py BRASIL_microrregioes.csv MICRORREGIOES_VIZINHAS.csv --out analises_reordenacao --B 5000
       - name: Testar sensibilidade ao limite minimo de obitos
         run: python analises_reordenacao/sensibilidade_limite_obitos.py BRASIL_microrregioes.csv --out analises_reordenacao
+      - name: Reproduzir sensibilidade a particoes BFS alternativas
+        run: python analises_reordenacao/bootstrap_spearman_partition_sensitivity.py BRASIL_microrregioes.csv MICRORREGIOES_VIZINHAS.csv --out analises_reordenacao --B 1000 --partitions 5
