@@ -62,3 +62,8 @@ The recalculated dispersion and rank summaries support coexistence of declining 
 ## Status update — 10/12/2026
 
 The graph-contiguous spatial-block bootstrap listed above as pending has now been completed for 20, 40 and 60 blocks, with 5,000 replications per configuration. See `RELATORIO_BOOTSTRAP_BLOCOS_ESPACIAIS_2026-12-10.md`. The report also documents two units absent from the adjacency edge list and the corrected paired sex contrasts. The remaining work is editorial and methodological review described in the current manuscript, not the execution of the first spatial-block bootstrap.
+
+
+## Subsequent fixed-panel update — 10/12/2026
+
+The primary manuscript analysis was subsequently standardized to a fixed six-period panel (557 male and 554 female microregions stable in all six periods). This fixed-panel analysis supersedes available-case P90–P10 and pairwise Spearman estimates for the main manuscript. See `P90_P10_painel_fixo.csv`, `spearman_bootstrap_blocos_espaciais.csv`, `diferenca_sexos_bootstrap_blocos_espaciais.csv`, and `RELATORIO_BOOTSTRAP_BLOCOS_ESPACIAIS_2026-12-10.md`. The earlier available-case estimates remain archived as sensitivity material.
