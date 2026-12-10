@@ -22,6 +22,21 @@ def paired_common(df, sex, p1, p2, common):
         raise ValueError(f"Expected {len(common)} common territories, got {len(z)} for sex={sex}, {p1}/{p2}")
     return z
 
+class XorShift32:
+    """Small deterministic PRNG matching the analysis runner's xorshift32 stream."""
+    def __init__(self, seed):
+        self.state = seed & 0xffffffff
+    def random(self):
+        x = self.state
+        x ^= (x << 13) & 0xffffffff
+        x ^= x >> 17
+        x ^= (x << 5) & 0xffffffff
+        self.state = x & 0xffffffff
+        return self.state / 4294967296.0
+    def integers(self, low, high, size):
+        return np.fromiter((low + int(self.random() * (high-low)) for _ in range(size)),
+                           dtype=np.int64, count=size)
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("survival_csv"); ap.add_argument("adjacency_csv")
@@ -43,15 +58,14 @@ def main():
     rows=[]
     for k,seed in ((20,20261230),(40,20261250),(60,20261270)):
         blocks=make_partition(graph,common,k)
-        bm=block_indices(pd.DataFrame({"codigo":sorted(common)}),blocks)
-        bf=bm
+        bf=block_indices(pd.DataFrame({"codigo":sorted(common)}),blocks)
         for p1,p2 in PAIRS:
             zm=paired_common(df,1,p1,p2,common)
             zf=paired_common(df,2,p1,p2,common)
             # Align block indices to the sorted common-code order used by partition.
             lookup={code:i for i,code in enumerate(sorted(common))}
             bidx=[np.array([lookup[x] for x in sorted(b)]) for b in blocks]
-            rng=np.random.default_rng(seed)
+            rng=XorShift32(seed)
             vals=bootstrap_difference(zm,zf,bidx,bidx,rng,args.B)
             lo,med,hi=np.quantile(vals,[.025,.5,.975])
             delta=spearmanr(zm.x,zm.y).statistic-spearmanr(zf.x,zf.y).statistic
