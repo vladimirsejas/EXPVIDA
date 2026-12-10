@@ -53,3 +53,8 @@ A ordenação territorial da sobrevivência apresenta persistência moderada a b
 - diferenca_spearman_sexo_bootstrap_UF.csv
 - script_reproducao_bootstrap_spearman_UF.py
 - Este relatório
+
+
+## Status update — 10/12/2026
+
+The graph-contiguous spatial-block bootstrap was subsequently completed for 20, 40 and 60 blocks, with 5,000 replications per configuration. See `RELATORIO_BOOTSTRAP_BLOCOS_ESPACIAIS_2026-12-10.md` and the spatial-block CSV outputs. This later analysis supersedes the earlier statement above that contiguous-block inference remained pending. The earlier UF-bootstrap report also contained a point-contrast reporting error: it printed bootstrap medians in place of observed differences between sample Spearman coefficients. Correct observed contrasts are -0.260088, -0.335087 and 0.019228 for the three comparisons; the spatial-block report and manuscript v0.4 use the corrected contrasts.
