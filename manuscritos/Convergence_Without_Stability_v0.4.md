@@ -6,17 +6,17 @@
 
 ## Abstract
 
-**Background:** Territorial inequality in survival can decline while the relative positions of areas change. Dispersion and rank stability are distinct dimensions of territorial change.
+**Background:** Territorial dispersion can decline even as the relative positions of areas change. These dimensions of territorial inequality should be examined separately.
 
-**Objective:** To examine whether changes in the dispersion of temporary life expectancy coexist with territorial reordering across Brazilian microregions from 2000 to 2024, and whether the pattern differs between men and women.
+**Objective:** To assess whether the narrowing of temporary life expectancy differences across Brazilian microregions between 2000 and 2024 coincided with stable territorial rankings, and whether patterns differed by sex.
 
-**Data and methods:** We use the EXPVIDA microregional file, containing life-table indicators for 558 panel microregions across six periods. The primary outcome is temporary life expectancy from birth to age 80 (e0–80). Dispersion is summarized by the P90–P10 gap. Rank persistence is measured by Spearman correlations between paired microregional e0–80 values across periods. Uncertainty is assessed with 5,000 spatial-block bootstrap replications for graph-contiguous partitions of 20, 40 and 60 blocks, constructed from the microregion adjacency graph. Sex contrasts use paired resampling of the same spatial blocks for both sexes.
+**Methods:** We analyzed e0–80 in 558 panel microregions across six periods. Distributional change was measured by the P90–P10 gap. Rank persistence was measured by Spearman correlations between paired microregional values. Uncertainty was estimated using 5,000 spatial-block bootstrap replications for graph-contiguous partitions of 20, 40 and 60 blocks. Sex contrasts used paired resampling of the same blocks.
 
-**Results:** The P90–P10 gap declined from 5.1 to 2.9 years among men and from 2.8 to 1.6 years among women between 2000–04 and 2022–24. Yet rank persistence over the same interval was lower among men (Spearman rho=0.218; 95% spatial-block interval 0.095–0.348 using 40 blocks) than among women (rho=0.553; 0.465–0.640). The paired difference (men minus women) was −0.335 (95% interval −0.445 to −0.214). These conclusions were directionally consistent across 20- and 60-block partitions. Between 2015–19 and 2022–24, rank persistence was high in both sexes (men 0.788; women 0.769), and the sex difference was not distinguishable from zero.
+**Results:** Between 2000–04 and 2022–24, the P90–P10 gap declined from 5.08 to 2.91 years among men and from 2.76 to 1.60 among women. Over the same interval, rank persistence was lower among men (rho=0.218; 95% interval 0.095–0.348 using 40 blocks) than women (rho=0.553; 0.465–0.640). The paired difference was −0.335 (−0.445 to −0.214), consistent across all three block resolutions. Between 2015–19 and 2022–24, rank persistence was high in both sexes and their difference was not distinguishable from zero.
 
-**Conclusion:** Declining territorial dispersion coexisted with substantial long-term reordering, particularly among men. The recent post-pandemic transition showed much greater rank persistence in both sexes. These results describe territorial rankings and dispersion; they do not identify causal mechanisms.
+**Conclusion:** Distributional narrowing coexisted with long-term territorial reordering, more pronounced among men. Recent rankings were more stable in both sexes. The analysis is descriptive and does not identify causal mechanisms.
 
-**Keywords:** temporary life expectancy; territorial inequality; rank stability; sigma convergence; microregions; Brazil; spatial demography.
+**Keywords:** temporary life expectancy; mortality inequalities; rank persistence; spatial demography; microregions; Brazil.
 
 ## 1. Introduction
 
