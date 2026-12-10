@@ -38,6 +38,7 @@ class TestH10Shapley(unittest.TestCase):
     def test_nomes_dos_arquivos_por_versao(self):
         self.assertEqual(ARQUIVOS_CAUSAS["v1"], ("CAUSAS_OBITOS_2015_2019.csv", "CAUSAS_OBITOS_OUTROS_PERIODOS.csv"))
         self.assertEqual(ARQUIVOS_CAUSAS["v2"], ("CAUSAS_OBITOS_2015_2019_V2.csv", "CAUSAS_OBITOS_OUTROS_PERIODOS_V2.csv"))
+        self.assertEqual(arquivos_causas("v3"), ("CAUSAS_OBITOS_2015_2019_V3.csv", "CAUSAS_OBITOS_OUTROS_PERIODOS_V3.csv"))
 
     def test_load_period_sex_rejeita_versao_inexistente(self):
         with self.assertRaises(ValueError):
@@ -45,12 +46,13 @@ class TestH10Shapley(unittest.TestCase):
 
     def test_agrupamentos_preservam_categorias_obitos_e_fechamento(self):
         categorias = list(next(iter(CAUSE_GROUPINGS.values())))
-        self.assertEqual(len(categorias), 19)
+        self.assertEqual(len(categorias), 20)
         self.assertEqual(CAUSE_GROUPINGS["atual"], CAUSE_GROUP)
-        self.assertEqual(len(CAUSE_GROUPS_BY_NAME["violencia_detalhada"]), 12)
+        self.assertEqual(len(CAUSE_GROUPS_BY_NAME["violencia_detalhada"]), 13)
         esperado_detalhado = {
             "agressoes_intervencao_legal": {"agressoes", "intervencao_legal"},
             "intencao_indeterminada": {"intencao_indeterminada"},
+            "intencao_indeterminada_arma_fogo": {"indeterminada_arma_fogo"},
             "suicidio": {"suicidio"},
             "transporte": {"transporte"},
             "externas_demais": {"acidentes_outros", "externas_outras"},
