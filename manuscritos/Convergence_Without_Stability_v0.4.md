@@ -50,7 +50,7 @@ Between 2000–04 and 2022–24, the P90–P10 gap declined from 5.0812 to 2.906
 
 For each sex, Spearman's rank correlation (Spearman, 1904) was calculated between paired microregional e0–80 values in two periods, using the fixed sex-specific panel stable in all six periods. The primary long-term comparisons are 2000–04 versus 2015–19 and 2000–04 versus 2022–24. The recent comparison is 2015–19 versus 2022–24. Available-case pairwise samples are analyzed separately as a sensitivity check.
 
-A lower positive correlation indicates weaker persistence in relative territorial ordering and therefore greater rank reordering. It does not by itself indicate a change in dispersion, absolute improvement, or deterioration.
+A lower positive correlation indicates weaker persistence in relative territorial ordering and therefore greater rank reordering. It does not by itself indicate a change in dispersion, absolute improvement, or deterioration. As an available-case sensitivity analysis, each pairwise comparison also uses all microregions with stable observations in both periods; its sample size can therefore differ across comparisons and sexes. These available-case correlations are descriptive and are not assigned the fixed-panel spatial-bootstrap intervals.
 
 ### 2.5 Graph-contiguous spatial-block bootstrap and sex comparison
 
@@ -139,6 +139,21 @@ Between 2015–19 and 2022–24, same-quintile retention increased to 47.40% amo
 | Women | 2000–04 vs 2022–24 | 35.02 | 25.27 |
 | Men | 2015–19 vs 2022–24 | 47.40 | 13.11 |
 | Women | 2015–19 vs 2022–24 | 50.90 | 11.91 |
+
+### 3.5 Absolute changes in temporary life expectancy
+
+Rank mobility describes relative position, so it does not establish whether microregions gained or lost years of temporary life expectancy. We therefore calculated the paired change in e0–80 between 2000–04 and 2022–24 for every microregion in the fixed sex-specific panels. These are unweighted territorial summaries: each microregion contributes once, irrespective of population size. The empirical 10th and 90th percentiles are order-statistic summaries; no additional uncertainty interval is attached to these descriptive changes.
+
+**Table 5. Absolute change in e0–80 between 2000–04 and 2022–24**
+
+| Sex | n | Mean change (years) | Median change (years) | P10 (years) | P90 (years) | Microregions with increase | Microregions with decrease |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Men | 557 | 0.755 | 1.014 | −2.047 | 3.210 | 358 (64.3%) | 199 (35.7%) |
+| Women | 554 | 0.950 | 1.039 | −0.327 | 2.040 | 466 (84.1%) | 88 (15.9%) |
+
+The mean change was positive in both sex-specific panels, but the distribution was heterogeneous: 199 male and 88 female microregions had lower e0–80 in 2022–24 than in 2000–04. The wider lower tail among men indicates that the stronger male rank reordering coexisted with a more dispersed pattern of absolute territorial changes. These summaries are not population-weighted and do not identify causes of local change.
+
+**Available-case rank sensitivity.** Pairwise Spearman correlations using all stable observations available in both periods were: men, 0.3668 (n=557), 0.2180 (n=557), and 0.7883 (n=557); women, 0.6269 (n=554), 0.5531 (n=554), and 0.7690 (n=556), for 2000–04 versus 2015–19, 2000–04 versus 2022–24, and 2015–19 versus 2022–24, respectively. The first two comparisons reproduce the fixed-panel estimates because their available-case samples equal the fixed panels. In the recent female comparison, two additional microregions are available under pairwise inclusion, and the correlation is 0.7690 rather than 0.7758 in the 554-unit fixed panel. These are descriptive sensitivity estimates without separate spatial-bootstrap intervals.
 
 ## 4. Discussion
 
