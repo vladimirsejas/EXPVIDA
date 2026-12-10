@@ -32,3 +32,5 @@ jobs:
         run: python -m unittest -v test_classificacao_causas test_h10_shapley test_causas_tau_periodos
       - name: Reproduzir bootstrap pareado do painel comum de 554 microrregioes
         run: python analises_reordenacao/bootstrap_painel_comum_554.py BRASIL_microrregioes.csv MICRORREGIOES_VIZINHAS.csv --out analises_reordenacao --B 5000
+      - name: Testar sensibilidade ao limite minimo de obitos
+        run: python analises_reordenacao/sensibilidade_limite_obitos.py BRASIL_microrregioes.csv --out analises_reordenacao
