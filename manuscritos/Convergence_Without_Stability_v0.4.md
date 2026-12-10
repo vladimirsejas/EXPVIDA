@@ -44,11 +44,11 @@ The principal outcome is temporary life expectancy from birth to age 80 (e0–80
 
 For each sex and period, territorial dispersion is summarized by the difference between the 90th and 10th percentiles of the microregional e0–80 distribution (P90–P10). A decline in this percentile gap indicates a narrowing of the central 80% of the observed territorial distribution. We use the term distributional narrowing rather than treating P90–P10 as interchangeable with the conventional standard deviation used in some sigma-convergence studies. The measure does not imply that all territories improved at the same rate or that territorial ranks remained unchanged.
 
-Between 2000–04 and 2022–24, the P90–P10 gap declined from 5.1 to 2.9 years among men and from 2.8 to 1.6 years among women. These descriptive estimates are drawn from the EXPVIDA versioned analytical summary and must be regenerated from the frozen input before journal submission.
+Between 2000–04 and 2022–24, the P90–P10 gap declined from 5.0812 to 2.9068 years among men and from 2.7590 to 1.6012 years among women. All period-specific values were recalculated directly from the frozen analytical file and are archived in `analises_reordenacao/P90_P10_recalculado.csv`.
 
 ### 2.4 Rank persistence and reordering
 
-For each sex, Spearman's rank correlation was calculated between paired microregional e0–80 values in two periods. The primary long-term comparisons are 2000–04 versus 2015–19 and 2000–04 versus 2022–24. The recent comparison is 2015–19 versus 2022–24. Pairwise samples include territories present in both periods and flagged stable in the source file.
+For each sex, Spearman's rank correlation (Spearman, 1904) was calculated between paired microregional e0–80 values in two periods. The primary long-term comparisons are 2000–04 versus 2015–19 and 2000–04 versus 2022–24. The recent comparison is 2015–19 versus 2022–24. Pairwise samples include territories present in both periods and flagged stable in the source file.
 
 A lower positive correlation indicates weaker persistence in relative territorial ordering and therefore greater rank reordering. It does not by itself indicate a change in dispersion, absolute improvement, or deterioration.
 
@@ -73,15 +73,47 @@ An LLM (ChatGPT) was used during preparation to assist with coding and statistic
 
 ### 3.1 Declining dispersion
 
-The P90–P10 gap narrowed between 2000–04 and 2022–24 in both sexes: from 5.0812 to 2.9068 years among men and from 2.7590 to 1.6012 years among women. This is consistent with a narrowing of the distribution of e0–80. It does not establish that territorial trajectories were parallel.
+The P90–P10 gap narrowed between 2000–04 and 2022–24 in both sexes. Table 1 reports the recalculated values for all six periods. The pandemic period interrupted the decline in dispersion, followed by a lower gap in 2022–24. This is consistent with a narrowing of the distribution of e0–80 over the full observation window, but it does not establish that territorial trajectories were parallel.
+
+**Table 1. P90–P10 gap in temporary life expectancy (e0–80), by sex and period**
+
+| Period | Men (n) | Men P90–P10 (years) | Women (n) | Women P90–P10 (years) |
+|---|---:|---:|---:|---:|
+| 2000–04 | 557 | 5.0812 | 554 | 2.7590 |
+| 2005–09 | 557 | 3.9643 | 555 | 2.3352 |
+| 2010–14 | 557 | 3.1182 | 556 | 1.8448 |
+| 2015–19 | 557 | 3.0479 | 556 | 1.6321 |
+| 2020–21 (pandemic) | 557 | 3.3805 | 554 | 2.0654 |
+| 2022–24 | 557 | 2.9068 | 556 | 1.6012 |
+
+Note: n is the number of stable microregions included in each sex-period distribution (instavel=0).
 
 ### 3.2 Long-term rank reordering
 
-Among men, Spearman's correlation was 0.3668 (n=557; 95% spatial-block interval 0.2533–0.4916 using 40 blocks) between 2000–04 and 2015–19, and 0.2180 (n=557; 0.0945–0.3480) between 2000–04 and 2022–24.
+Table 2 summarizes rank persistence for all three comparisons using the 40-block partition as the primary spatial resolution. Among men, Spearman's correlation was 0.3668 (n=557; 95% interval 0.2533–0.4916) between 2000–04 and 2015–19, and 0.2180 (n=557; 0.0945–0.3480) between 2000–04 and 2022–24. Among women, the corresponding correlations were higher: 0.6269 (n=554; 0.5399–0.7034) and 0.5531 (n=554; 0.4650–0.6400), respectively. Thus, territorial rank persistence over the long term was lower among men.
 
-Among women, the corresponding correlations were higher: 0.6269 (n=554; 0.5399–0.7034) and 0.5531 (n=554; 0.4650–0.6400), respectively. Thus, territorial rank persistence over the long term was lower among men.
+**Table 2. Spearman rank persistence and 95% spatial-block bootstrap intervals (40 blocks)**
 
-With 40 contiguous blocks, the paired difference in correlations (men minus women) was −0.2601 (95% interval −0.3749 to −0.1295) for 2000–04 versus 2015–19, and −0.3351 (−0.4453 to −0.2143) for 2000–04 versus 2022–24. Both intervals excluded zero. The corresponding estimates remained negative for 20 and 60 blocks. Across five alternative BFS spanning-tree realizations per resolution, the long-term sex contrast remained below zero and the recent contrast continued to include zero.
+| Sex | Comparison | n | Spearman rho | 95% interval |
+|---|---|---:|---:|---:|
+| Men | 2000–04 vs 2015–19 | 557 | 0.3668 | 0.2533–0.4916 |
+| Men | 2000–04 vs 2022–24 | 557 | 0.2180 | 0.0945–0.3480 |
+| Men | 2015–19 vs 2022–24 | 557 | 0.7883 | 0.7186–0.8408 |
+| Women | 2000–04 vs 2015–19 | 554 | 0.6269 | 0.5399–0.7034 |
+| Women | 2000–04 vs 2022–24 | 554 | 0.5531 | 0.4650–0.6400 |
+| Women | 2015–19 vs 2022–24 | 556 | 0.7690 | 0.7128–0.8140 |
+
+The direct sex contrasts are shown in Table 3. With 40 contiguous blocks, the paired difference in correlations (men minus women) was −0.2601 (95% interval −0.3749 to −0.1295) for 2000–04 versus 2015–19, and −0.3351 (−0.4453 to −0.2143) for 2000–04 versus 2022–24. Both intervals excluded zero. The corresponding estimates remained negative for 20 and 60 blocks. Across five alternative BFS spanning-tree realizations per resolution, the long-term sex contrast remained below zero and the recent contrast continued to include zero.
+
+**Table 3. Paired difference in Spearman correlations (men minus women), spatial-block bootstrap**
+
+| Comparison | Difference | 20 blocks: 95% interval | 40 blocks: 95% interval | 60 blocks: 95% interval |
+|---|---:|---:|---:|---:|
+| 2000–04 vs 2015–19 | −0.2601 | −0.4035 to −0.0793 | −0.3749 to −0.1295 | −0.3621 to −0.1489 |
+| 2000–04 vs 2022–24 | −0.3351 | −0.4764 to −0.1523 | −0.4453 to −0.2143 | −0.4402 to −0.2199 |
+| 2015–19 vs 2022–24 | 0.0192 | −0.0483 to 0.0752 | −0.0424 to 0.0774 | −0.0348 to 0.0720 |
+
+Note: The same sampled geographic blocks were used for men and women within each bootstrap replication.
 
 ### 3.3 Recent rank persistence
 
@@ -91,9 +123,20 @@ The contrast between long-term and recent comparisons indicates that the greates
 
 ### 3.4 Quintile mobility
 
-Between 2000–04 and 2022–24, 21.9% of male microregions remained in the same e0–80 quintile, while 44.7% moved by at least two quintiles. Among women, 35.0% remained in the same quintile and 25.3% moved by at least two quintiles. These descriptive transitions are consistent with greater long-term rank mobility among men.
+Table 4 presents the percentage of microregions remaining in the same e0–80 quintile and moving by at least two quintiles. Between 2000–04 and 2022–24, 21.90% of male microregions remained in the same quintile, while 44.70% moved by at least two quintiles. Among women, 35.02% remained in the same quintile and 25.27% moved by at least two quintiles. These descriptive transitions are consistent with greater long-term rank mobility among men.
 
 Between 2015–19 and 2022–24, same-quintile retention increased to 47.40% among men and 50.00% among women; the share moving by at least two quintiles fell to 13.11% and 11.87%, respectively.
+
+**Table 4. Quintile transition summaries**
+
+| Sex | Comparison | Same quintile (%) | Moved at least two quintiles (%) |
+|---|---|---:|---:|
+| Men | 2000–04 vs 2015–19 | 25.13 | 38.78 |
+| Women | 2000–04 vs 2015–19 | 40.07 | 21.66 |
+| Men | 2000–04 vs 2022–24 | 21.90 | 44.70 |
+| Women | 2000–04 vs 2022–24 | 35.02 | 25.27 |
+| Men | 2015–19 vs 2022–24 | 47.40 | 13.11 |
+| Women | 2015–19 vs 2022–24 | 50.00 | 11.87 |
 
 ## 4. Discussion
 
@@ -107,7 +150,7 @@ The results do not identify why territories changed positions. Possible explanat
 
 ## 5. Limitations
 
-First, e0–80 is an aggregate period life-table measure and depends on the quality of mortality and population exposure data. Second, the analysis is ecological and cannot support individual-level inference. Third, the graph-block bootstrap uses one deterministic breadth-first spanning-tree partition for each requested block count; alternative graph partition algorithms and repeated partition realizations should be examined in future sensitivity work. The separate UF-cluster bootstrap is a robustness analysis, not a substitute for the graph-block procedure. Fourth, P90–P10 was recalculated from the frozen source file and archived with the analysis outputs. Finally, two eligible units were absent from the adjacency edge list and treated as singleton blocks; this limitation should be considered when interpreting spatial-block uncertainty.
+First, e0–80 is an aggregate period life-table measure and depends on the quality of mortality and population exposure data. Second, the analysis is ecological and cannot support individual-level inference. Third, the graph-block bootstrap uses a breadth-first spanning-tree partition heuristic. Five alternative tree realizations per block count were tested, but fundamentally different graph-partition algorithms (for example, spectral or multilevel methods) remain a useful sensitivity analysis. The separate UF-cluster bootstrap is a robustness analysis, not a substitute for the graph-block procedure. Fourth, P90–P10 was recalculated from the frozen source file and archived with the analysis outputs. Finally, two eligible units were absent from the adjacency edge list and treated as singleton blocks; this limitation should be considered when interpreting spatial-block uncertainty.
 
 ## 6. Conclusion
 
