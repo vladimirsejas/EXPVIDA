@@ -191,7 +191,7 @@ Funding, competing interests, author contributions, author names, affiliations, 
 
 ## References
 
-Almeida Calazans, J., Guimarães, R., & Nepomuceno, M. R. (2023).Almeida Calazans, J., Guimarães, R., & Nepomuceno, M. R. (2023). Diferenciais regionais da mortalidade no Brasil: contribuição dos grupos etários e de causas de óbito sobre a variação da esperança de vida e da dispersão da idade à morte entre 2008 e 2018. *Revista Brasileira de Estudos de População, 40*, e0244. https://doi.org/10.20947/S0102-3098a0244
+Almeida Calazans, J., Guimarães, R., & Nepomuceno, M. R. (2023). Diferenciais regionais da mortalidade no Brasil: contribuição dos grupos etários e de causas de óbito sobre a variação da esperança de vida e da dispersão da idade à morte entre 2008 e 2018. *Revista Brasileira de Estudos de População, 40*, e0244. https://doi.org/10.20947/S0102-3098a0244
 
 Boing, A. F., Boing, A. C., Wagner, K. J. P., & Subramanian, S. V. (2020). Narrowing geographic inequality in life expectancy in Brazil: A multilevel analysis between 1991 and 2010. *Public Health, 180*, 102–108. https://doi.org/10.1016/j.puhe.2019.11.015
 
@@ -202,6 +202,8 @@ Borges, G. M. (2018). Teorías y medidas de convergencia demográfica: una aplic
 Boyle, G. E., & McCarthy, T. G. (1999). Simple measures of convergence in per capita GDP: A note on some further international evidence. *Applied Economics Letters, 6*(6), 343–347. https://doi.org/10.1080/135048599353041
 
 DATASUS. (n.d.). *Sistema de Informação sobre Mortalidade (SIM): bancos de dados de disseminação de mortalidade*. Ministério da Saúde. https://dadosabertos.saude.gov.br/dataset/sim
+
+Gonzaga, M. R., Queiroz, B. L., Freire, F. H. M. A., Monteiro-da-Silva, J. H. C., Lima, E. E. C., Silva-Júnior, W. P., Diógenes, V. H. D., Flores-Ortiz, R., da Costa, L. C. C., Pinto-Junior, E. P., Ichihara, M. Y., Teixeira, C. S. S., Alves, F. J. O., Rocha, A. S., Ferreira, A. J. F., Barreto, M. L., Katikireddi, S. V., Dundas, R., & Leyland, A. H. (2024). Estimation and probabilistic projection of age- and sex-specific mortality rates across Brazilian municipalities between 2010 and 2030. *Population Health Metrics, 22*, Article 9. https://doi.org/10.1186/s12963-024-00329-x
 
 Instituto Brasileiro de Geografia e Estatística. (1990). *Divisão regional do Brasil em mesorregiões e microrregiões geográficas*. IBGE. https://www.ibge.gov.br/biblioteca/visualizacao/monografias/GEBIS%20-%20RJ/DRB/Divisao%20regional_v01.pdf
 
@@ -216,7 +218,5 @@ Preston, S. H., Heuveline, P., & Guillot, M. (2001). *Demography: Measuring and 
 Queiroz, B. L., Lima, E. E. C., Freire, F. H. M. A., Gonzaga, M. R., et al. (2020). Temporal and spatial trends of adult mortality in small areas of Brazil, 1980–2010. *Genus, 76*, Article 36. https://doi.org/10.1186/s41118-020-00105-3
 
 Schmertmann, C. P., & Gonzaga, M. R. (2018). Bayesian estimation of age-specific mortality and life expectancy for small areas with defective vital records. *Demography, 55*(4), 1363–1388. https://doi.org/10.1007/s13524-018-0695-2
-
-Gonzaga, M. R., Queiroz, B. L., Freire, F. H. M. A., Monteiro-da-Silva, J. H. C., Lima, E. E. C., Silva-Júnior, W. P., Diógenes, V. H. D., Flores-Ortiz, R., da Costa, L. C. C., Pinto-Junior, E. P., Ichihara, M. Y., Teixeira, C. S. S., Alves, F. J. O., Rocha, A. S., Ferreira, A. J. F., Barreto, M. L., Katikireddi, S. V., Dundas, R., & Leyland, A. H. (2024). Estimation and probabilistic projection of age- and sex-specific mortality rates across Brazilian municipalities between 2010 and 2030. *Population Health Metrics, 22*, Article 9. https://doi.org/10.1186/s12963-024-00329-x
 
 Spearman, C. (1904). The proof and measurement of association between two things. *The American Journal of Psychology, 15*(1), 72–101. https://doi.org/10.2307/1412159
