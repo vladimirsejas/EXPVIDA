@@ -34,7 +34,7 @@ Our central question is: **Did the narrowing of the territorial distribution of 
 
 ### 2.1 Study area, units and periods
 
-The unit of analysis is the Brazilian microregion as represented in the EXPVIDA analytical file. The territorial crosswalk contains 586 codes, but this total is not the number of analytical microregions: 558 codes correspond to microregions included in the panel; 26 are special municipality codes for an unidentified municipality within a state (xx000), one is the code 00000 (unknown or outside Brazil), and one is the special code 52998 outside the analytical panel. A code-count summary is archived as `analises_reordenacao/reconciliacao_universo_territorial_558_586.csv`; the full code-level reconciliation is available in `ENTREGA_H10/TABELAS_FIGURAS/T_A8_reconciliacao_558_586.csv`. The 26 unidentified-municipality codes have no assignable microregion and are excluded from territorial rankings. The 558 panel microregions are retained in the source file; observations flagged as unstable (instavel=1) are excluded. To ensure comparability across the full time series, the primary analysis uses a fixed sex-specific panel containing only microregions stable in all six periods: 557 for men and 554 for women. Pairwise available-case estimates are retained as a sensitivity analysis. The six periods are 2000–04, 2005–09, 2010–14, 2015–19, 2020–21 (pandemic), and 2022–24.
+The study uses deaths by municipality of residence from Brazil's Mortality Information System (SIM), 2000–2024, and municipal population estimates by sex and age from the Ministry of Health/DATASUS population series (IBGE/POPSVS). Municipalities are aggregated to the 558 geographic microregions defined in the IBGE 1990 regional division. The unit of analysis is the Brazilian microregion as represented in the EXPVIDA analytical file. The territorial crosswalk contains 586 codes, but this total is not the number of analytical microregions: 558 codes correspond to microregions included in the panel; 26 are special municipality codes for an unidentified municipality within a state (xx000), one is the code 00000 (unknown or outside Brazil), and one is the special code 52998 outside the analytical panel. A code-count summary is archived as `analises_reordenacao/reconciliacao_universo_territorial_558_586.csv`; the full code-level reconciliation is available in `ENTREGA_H10/TABELAS_FIGURAS/T_A8_reconciliacao_558_586.csv`. The 26 unidentified-municipality codes have no assignable microregion and are excluded from territorial rankings. The microregional classification is the 1990 IBGE microregion geography, not the immediate/intermediate regional geography introduced in 2017. The 558 panel microregions are retained in the source file; observations flagged as unstable (instavel=1) are excluded. To ensure comparability across the full time series, the primary analysis uses a fixed sex-specific panel containing only microregions stable in all six periods: 557 for men and 554 for women. Pairwise available-case estimates are retained as a sensitivity analysis. The six periods are 2000–04, 2005–09, 2010–14, 2015–19, 2020–21 (pandemic), and 2022–24.
 
 ### 2.2 Outcome
 
@@ -158,7 +158,7 @@ Brazilian microregions experienced a narrowing of the territorial distribution o
 
 ## Data and code availability
 
-The mortality and population inputs are derived from publicly available SIM/DATASUS and population-estimate sources. The derived microregional analytical file, fixed-panel P90–P10 estimates, fixed-panel quintile transition matrices, adjacency data, territorial crosswalk reconciliation, statistical scripts, and outputs are archived in the EXPVIDA repository. For double-anonymous peer review, an anonymized repository link should be supplied at submission; the identifying repository link and branch should be disclosed after the review process. The versioned working copy for this manuscript is maintained in the `analise-spearman-espacial-2026-12` branch.
+The mortality inputs are publicly available from the Ministry of Health's SIM open-data portal (https://dadosabertos.saude.gov.br/dataset/sim). Municipal population-by-age-and-sex estimates are provided through the Ministry of Health/DATASUS population data portal (https://www.gov.br/saude/pt-br/composicao/seidigi/demas/dados-populacionais/dados-populacionais). The territorial framework is documented by IBGE's regional-division materials (https://www.ibge.gov.br/geociencias/organizacao-do-territorio/estrutura-territorial/15778-divisoes-regionais.html). The derived microregional analytical file, fixed-panel P90–P10 estimates, fixed-panel quintile transition matrices, adjacency data, territorial crosswalk reconciliation, statistical scripts, and outputs are archived in the EXPVIDA repository. For double-anonymous peer review, an anonymized repository link should be supplied at submission; the identifying repository link and branch should be disclosed after the review process. The versioned working copy for this manuscript is maintained in the `analise-spearman-espacial-2026-12` branch.
 
 ## Ethics statement
 
@@ -170,6 +170,10 @@ Funding, competing interests, author contributions, author names, affiliations, 
 
 ## References
 
+Brasil. Ministério da Saúde. Departamento de Informática do Sistema Único de Saúde (DATASUS). (n.d.). *Sistema de Informação sobre Mortalidade (SIM): bancos de dados de disseminação de mortalidade*. https://dadosabertos.saude.gov.br/dataset/sim
+
+Brasil. Ministério da Saúde. Departamento de Monitoramento, Avaliação e Disseminação de Informações Estratégicas em Saúde. (2025). *Estudo de estimativas populacionais por município, idade e sexo: 2000–2024*. https://www.gov.br/saude/pt-br/composicao/seidigi/demas/dados-populacionais/dados-populacionais
+
 Almeida Calazans, J., Guimarães, R., & Nepomuceno, M. R. (2023). Diferenciais regionais da mortalidade no Brasil: contribuição dos grupos etários e de causas de óbito sobre a variação da esperança de vida e da dispersão da idade à morte entre 2008 e 2018. *Revista Brasileira de Estudos de População, 40*, e0244. https://doi.org/10.20947/S0102-3098a0244
 
 Boing, A. F., Boing, A. C., Wagner, K. J. P., & Subramanian, S. V. (2020). Narrowing geographic inequality in life expectancy in Brazil: A multilevel analysis between 1991 and 2010. *Public Health, 180*, 102–108. https://doi.org/10.1016/j.puhe.2019.11.015
@@ -179,6 +183,8 @@ Borges, G. M. (2017). Health transition in Brazil: Regional variations and diver
 Borges, G. M. (2018). Teorías y medidas de convergencia demográfica: una aplicación a nivel subnacional en América Latina. *Notas de Población, 106*, 37–64.
 
 Boyle, G. E., & McCarthy, T. G. (1999). Simple measures of convergence in per capita GDP: A note on some further international evidence. *Applied Economics Letters, 6*(6), 343–347. https://doi.org/10.1080/135048599353041
+
+Instituto Brasileiro de Geografia e Estatística. (1990). *Divisão regional do Brasil em mesorregiões e microrregiões geográficas*. IBGE. https://www.ibge.gov.br/geociencias/organizacao-do-territorio/estrutura-territorial/15778-divisoes-regionais.html
 
 Janssen, F., van den Hende, A., de Beer, J. A. A., & van Wissen, L. J. G. (2016). Sigma and beta convergence in regional mortality: A case study of the Netherlands. *Demographic Research, 35*, 81–116. https://doi.org/10.4054/DemRes.2016.35.4
 
