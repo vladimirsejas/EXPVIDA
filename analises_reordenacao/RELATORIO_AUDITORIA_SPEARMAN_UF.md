@@ -58,3 +58,8 @@ A ordenação territorial da sobrevivência apresenta persistência moderada a b
 ## Status update — 10/12/2026
 
 The graph-contiguous spatial-block bootstrap was subsequently completed for 20, 40 and 60 blocks, with 5,000 replications per configuration. See `RELATORIO_BOOTSTRAP_BLOCOS_ESPACIAIS_2026-12-10.md` and the spatial-block CSV outputs. This later analysis supersedes the earlier statement above that contiguous-block inference remained pending. The earlier UF-bootstrap report also contained a point-contrast reporting error: it printed bootstrap medians in place of observed differences between sample Spearman coefficients. Correct observed contrasts are -0.260088, -0.335087 and 0.019228 for the three comparisons; the spatial-block report and manuscript v0.4 use the corrected contrasts.
+
+
+## Subsequent fixed-panel update — 10/12/2026
+
+The primary manuscript analysis was subsequently standardized to a fixed six-period panel (557 male and 554 female microregions stable in all six periods). This fixed-panel analysis supersedes available-case P90–P10 and pairwise Spearman estimates for the main manuscript. See `P90_P10_painel_fixo.csv`, `spearman_bootstrap_blocos_espaciais.csv`, `diferenca_sexos_bootstrap_blocos_espaciais.csv`, and `RELATORIO_BOOTSTRAP_BLOCOS_ESPACIAIS_2026-12-10.md`. The earlier available-case estimates remain archived as sensitivity material.
