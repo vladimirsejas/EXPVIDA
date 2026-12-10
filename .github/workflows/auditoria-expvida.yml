@@ -6,6 +6,7 @@ on:
       - auditoria-chatgpt-2026-11-27
       - codex-preparo-h10
       - chatgpt-tau-periodos
+      - revisao-artigo-v0.4-2026-12
   pull_request:
     branches:
       - main
