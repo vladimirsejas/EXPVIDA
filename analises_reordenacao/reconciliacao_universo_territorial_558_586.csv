@@ -1,0 +1,6 @@
+category,n,description
+Analytical microregion codes,558,Valid microregion codes included in the EXPVIDA panel and territorial analysis crosswalk
+Unidentified municipality codes (xx000),26,State-level unknown municipality codes without an assignable microregion; excluded from territorial rankings
+Unknown or outside Brazil code (00000),1,Special code not representing an analytical microregion
+Special code outside the panel (52998),1,Special territorial code not included in the analytical microregion panel
+Total crosswalk codes,586,Sum of the four categories above
