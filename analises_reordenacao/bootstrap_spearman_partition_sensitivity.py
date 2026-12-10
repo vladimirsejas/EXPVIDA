@@ -19,6 +19,8 @@ PAIRS=[("2000-2004","2022-2024"),("2015-2019","2022-2024")]
 def random_bfs_partition(graph, eligible, k, seed):
     rng=random.Random(seed)
     H=graph.subgraph(eligible).copy()
+    # Preserve eligible territories missing from the adjacency edge list as isolates.
+    H.add_nodes_from(eligible)
     components=sorted(nx.connected_components(H),key=lambda c:(-len(c),min(c)))
     isolates=[next(iter(c)) for c in components if len(c)==1]
     main=set().union(*(c for c in components if len(c)>1))
