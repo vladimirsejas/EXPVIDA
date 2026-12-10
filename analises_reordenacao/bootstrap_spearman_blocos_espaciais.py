@@ -31,55 +31,78 @@ def paired_data(df,sex,p1,p2):
     return a.merge(b,on="codigo").dropna().sort_values("codigo").reset_index(drop=True)
 
 def make_partition(graph,eligible,k):
+    """Partition only eligible nodes, supporting multiple induced components."""
     H=graph.subgraph(eligible).copy()
     components=sorted(nx.connected_components(H),key=lambda c:(-len(c),min(c)))
-    isolates=[next(iter(c)) for c in components if len(c)==1]
-    main=set().union(*(c for c in components if len(c)>1))
-    km=k-len(isolates); sub=H.subgraph(main)
-    root=max(main,key=lambda n:(sub.degree[n],-n))
-    tree=nx.bfs_tree(sub,root).to_undirected()
-    parent={root:None}; order=[root]
-    for u in order:
-        for v in tree.neighbors(u):
-            if v not in parent:
-                parent[v]=u; order.append(v)
-    children={u:[] for u in main}
-    for v,p in parent.items():
-        if p is not None: children[p].append(v)
-    target=math.ceil(len(main)/km); residual={}; parts=[]
-    for u in reversed(order):
-        piece={u}
-        for child in children[u]: piece |= residual[child]
-        if len(piece)>=target and u!=root:
-            parts.append(piece); residual[u]=set()
-        else: residual[u]=piece
-    if residual[root]: parts.append(residual[root])
-    while len(parts)>km:
-        compid={v:i for i,piece in enumerate(parts) for v in piece}
-        candidates=[]
-        for i,piece in enumerate(parts):
-            for u in piece:
-                for v in sub.neighbors(u):
-                    j=compid[v]
-                    if i<j: candidates.append((len(piece)+len(parts[j]),abs(len(piece)-len(parts[j])),i,j))
-        if not candidates: raise RuntimeError("No adjacent parts available for merge")
-        _,_,i,j=min(candidates); parts[i] |= parts[j]; parts.pop(j)
-    while len(parts)<km:
-        idx=max(range(len(parts)),key=lambda i:len(parts[i]))
-        piece=parts.pop(idx); tp=tree.subgraph(piece); best=None
-        for u,v in tp.edges:
-            tmp=tp.copy(); tmp.remove_edge(u,v); cc=list(nx.connected_components(tmp))
-            if len(cc)==2:
-                score=abs(len(cc[0])-len(cc[1]))
-                if best is None or score<best[0]: best=(score,cc)
-        if best is None: raise RuntimeError("Could not split a tree component")
-        parts.extend([set(best[1][0]),set(best[1][1])])
-    parts.extend([{x} for x in isolates]); parts=sorted(parts,key=lambda p:min(p))
-    if len(parts)!=k or set().union(*parts)!=set(eligible):
+    if len(components)>k:
+        raise RuntimeError("Requested fewer blocks than connected components")
+
+    # Give every component at least one block; allocate remaining blocks
+    # iteratively to the component with the largest current units-per-block.
+    allocation=[1 for _ in components]
+    while sum(allocation)<k:
+        candidates=[i for i,c in enumerate(components) if allocation[i]<len(c)]
+        if not candidates:
+            raise RuntimeError("Cannot allocate requested number of blocks")
+        i=max(candidates,key=lambda j:(len(components[j])/allocation[j],len(components[j]),-min(components[j])))
+        allocation[i]+=1
+
+    all_parts=[]
+    for component,n_blocks in zip(components,allocation):
+        comp=set(component)
+        if n_blocks==1:
+            all_parts.append(comp)
+            continue
+        sub=H.subgraph(comp)
+        root=max(comp,key=lambda n:(sub.degree[n],-n))
+        tree=nx.bfs_tree(sub,root).to_undirected()
+        parent={root:None}; order=[root]
+        for u in order:
+            for v in tree.neighbors(u):
+                if v not in parent:
+                    parent[v]=u; order.append(v)
+        children={u:[] for u in comp}
+        for v,p in parent.items():
+            if p is not None: children[p].append(v)
+        target=math.ceil(len(comp)/n_blocks); residual={}; parts=[]
+        for u in reversed(order):
+            piece={u}
+            for child in children[u]: piece |= residual[child]
+            if len(piece)>=target and u!=root:
+                parts.append(piece); residual[u]=set()
+            else:
+                residual[u]=piece
+        if residual[root]: parts.append(residual[root])
+        while len(parts)>n_blocks:
+            compid={v:i for i,piece in enumerate(parts) for v in piece}
+            candidates=[]
+            for i,piece in enumerate(parts):
+                for u in piece:
+                    for v in sub.neighbors(u):
+                        j=compid[v]
+                        if i<j: candidates.append((len(piece)+len(parts[j]),abs(len(piece)-len(parts[j])),i,j))
+            if not candidates: raise RuntimeError("No adjacent parts available for merge")
+            _,_,i,j=min(candidates); parts[i] |= parts[j]; parts.pop(j)
+        while len(parts)<n_blocks:
+            idx=max(range(len(parts)),key=lambda i:len(parts[i]))
+            piece=parts.pop(idx); tp=tree.subgraph(piece); best=None
+            for u,v in tp.edges:
+                tmp=tp.copy(); tmp.remove_edge(u,v); cc=list(nx.connected_components(tmp))
+                if len(cc)==2:
+                    score=abs(len(cc[0])-len(cc[1]))
+                    if best is None or score<best[0]: best=(score,cc)
+            if best is None: raise RuntimeError("Could not split a tree component")
+            parts.extend([set(best[1][0]),set(best[1][1])])
+        if len(parts)!=n_blocks or set().union(*parts)!=comp:
+            raise RuntimeError("Component partition does not cover its eligible universe")
+        if not all(nx.is_connected(H.subgraph(piece)) for piece in parts if len(piece)>1):
+            raise RuntimeError("Non-contiguous block generated")
+        all_parts.extend(parts)
+
+    all_parts=sorted(all_parts,key=lambda piece:min(piece))
+    if len(all_parts)!=k or set().union(*all_parts)!=set(eligible):
         raise RuntimeError("Partition does not cover eligible universe exactly")
-    if not all(nx.is_connected(H.subgraph(p)) for p in parts if len(p)>1):
-        raise RuntimeError("Non-contiguous block generated")
-    return parts
+    return all_parts
 
 def block_indices(z,blocks):
     lookup={int(code):i for i,code in enumerate(z.codigo)}
