@@ -10,9 +10,9 @@
 
 **Objective:** To assess whether the narrowing of temporary life expectancy differences across Brazilian microregions between 2000 and 2024 coincided with stable territorial rankings, and whether patterns differed by sex.
 
-**Methods:** We analyzed e0–80 in 558 panel microregions across six periods. Distributional change was measured by the P90–P10 gap. Rank persistence was measured by Spearman correlations between paired microregional values. Uncertainty was estimated using 5,000 spatial-block bootstrap replications for graph-contiguous partitions of 20, 40 and 60 blocks. Sex contrasts used paired resampling of the same blocks.
+**Methods:** We analyzed e0–80 using fixed balanced panels of 557 male and 554 female microregions observed as stable across all six periods. Distributional change was measured by the P90–P10 gap. Rank persistence was measured by Spearman correlations between paired microregional values. Uncertainty was estimated using 5,000 spatial-block bootstrap replications for graph-contiguous partitions of 20, 40 and 60 blocks. Sex contrasts used paired resampling of the same blocks.
 
-**Results:** Between 2000–04 and 2022–24, the P90–P10 gap declined from 5.08 to 2.91 years among men and from 2.76 to 1.60 among women. Over the same interval, rank persistence was lower among men (rho=0.218; 95% interval 0.095–0.348 using 40 blocks) than women (rho=0.553; 0.465–0.640). The paired difference was −0.335 (−0.445 to −0.214), consistent across all three block resolutions. Between 2015–19 and 2022–24, rank persistence was high in both sexes and their difference was not distinguishable from zero.
+**Results:** Between 2000–04 and 2022–24, the P90–P10 gap declined from 5.08 to 2.91 years among men and from 2.76 to 1.60 among women. Over the same interval, rank persistence was lower among men (rho=0.218; 95% interval 0.095–0.348 using 40 blocks) than women (rho=0.553; 0.465–0.640). The paired difference was −0.335 (−0.449 to −0.206), consistent across all three block resolutions. Between 2015–19 and 2022–24, rank persistence was high in both sexes and their difference was not distinguishable from zero.
 
 **Conclusion:** Distributional narrowing coexisted with long-term territorial reordering, more pronounced among men. Recent rankings were more stable in both sexes. The analysis is descriptive and does not identify causal mechanisms.
 
@@ -34,7 +34,7 @@ Our central question is: **Did the narrowing of the territorial distribution of 
 
 ### 2.1 Study area, units and periods
 
-The unit of analysis is the Brazilian microregion as represented in the EXPVIDA analytical file. The territorial crosswalk contains 586 codes, but this total is not the number of analytical microregions: 558 codes correspond to microregions included in the panel; 26 are special municipality codes for an unidentified municipality within a state (xx000), one is the code 00000 (unknown or outside Brazil), and one is the special code 52998 outside the analytical panel. A code-count summary is archived as `analises_reordenacao/reconciliacao_universo_territorial_558_586.csv`; the full code-level reconciliation is available in `ENTREGA_H10/TABELAS_FIGURAS/T_A8_reconciliacao_558_586.csv`. The 26 unidentified-municipality codes have no assignable microregion and are excluded from territorial rankings. The 558 panel microregions are retained in the source file; observations flagged as unstable (instavel=1) are excluded from each period/sex comparison. Consequently, pairwise sample sizes vary by sex and comparison and are reported with each estimate. The six periods are 2000–04, 2005–09, 2010–14, 2015–19, 2020–21 (pandemic), and 2022–24.
+The unit of analysis is the Brazilian microregion as represented in the EXPVIDA analytical file. The territorial crosswalk contains 586 codes, but this total is not the number of analytical microregions: 558 codes correspond to microregions included in the panel; 26 are special municipality codes for an unidentified municipality within a state (xx000), one is the code 00000 (unknown or outside Brazil), and one is the special code 52998 outside the analytical panel. A code-count summary is archived as `analises_reordenacao/reconciliacao_universo_territorial_558_586.csv`; the full code-level reconciliation is available in `ENTREGA_H10/TABELAS_FIGURAS/T_A8_reconciliacao_558_586.csv`. The 26 unidentified-municipality codes have no assignable microregion and are excluded from territorial rankings. The 558 panel microregions are retained in the source file; observations flagged as unstable (instavel=1) are excluded. To ensure comparability across the full time series, the primary analysis uses a fixed sex-specific panel containing only microregions stable in all six periods: 557 for men and 554 for women. Pairwise available-case estimates are retained as a sensitivity analysis. The six periods are 2000–04, 2005–09, 2010–14, 2015–19, 2020–21 (pandemic), and 2022–24.
 
 ### 2.2 Outcome
 
@@ -44,11 +44,11 @@ The principal outcome is temporary life expectancy from birth to age 80 (e0–80
 
 For each sex and period, territorial dispersion is summarized by the difference between the 90th and 10th percentiles of the microregional e0–80 distribution (P90–P10). A decline in this percentile gap indicates a narrowing of the central 80% of the observed territorial distribution. We use the term distributional narrowing rather than treating P90–P10 as interchangeable with the conventional standard deviation used in some sigma-convergence studies. The measure does not imply that all territories improved at the same rate or that territorial ranks remained unchanged.
 
-Between 2000–04 and 2022–24, the P90–P10 gap declined from 5.0812 to 2.9068 years among men and from 2.7590 to 1.6012 years among women. All period-specific values were recalculated directly from the frozen analytical file and are archived in `analises_reordenacao/P90_P10_recalculado.csv`.
+Between 2000–04 and 2022–24, the P90–P10 gap declined from 5.0812 to 2.9068 years among men and from 2.7590 to 1.5992 years among women. All period-specific values were recalculated directly from the frozen analytical file on the fixed balanced panel and are archived in `analises_reordenacao/P90_P10_painel_fixo.csv`.
 
 ### 2.4 Rank persistence and reordering
 
-For each sex, Spearman's rank correlation (Spearman, 1904) was calculated between paired microregional e0–80 values in two periods. The primary long-term comparisons are 2000–04 versus 2015–19 and 2000–04 versus 2022–24. The recent comparison is 2015–19 versus 2022–24. Pairwise samples include territories present in both periods and flagged stable in the source file.
+For each sex, Spearman's rank correlation (Spearman, 1904) was calculated between paired microregional e0–80 values in two periods, using the fixed sex-specific panel stable in all six periods. The primary long-term comparisons are 2000–04 versus 2015–19 and 2000–04 versus 2022–24. The recent comparison is 2015–19 versus 2022–24. Available-case pairwise samples are analyzed separately as a sensitivity check.
 
 A lower positive correlation indicates weaker persistence in relative territorial ordering and therefore greater rank reordering. It does not by itself indicate a change in dispersion, absolute improvement, or deterioration.
 
@@ -58,7 +58,7 @@ Uncertainty was estimated with 5,000 bootstrap replications for each of three gr
 
 Sex differences were tested using a paired spatial-block bootstrap: the same sequence of sampled geographic blocks was used for men and women in each replication. The contrast is rho(men) minus rho(women), directly testing the difference between correlations rather than comparing separate confidence intervals.
 
-The 555 microregions represented in the adjacency edge list form one connected component. Two eligible microregions (33013 and 35054) have no edge in that file and were retained as singleton blocks. Among non-singleton blocks, sizes were 18–43 for 20 blocks, 8–22 for 40 blocks, and 5–14 for 60 blocks; each partition also contains the same two singleton units. The partition is a reproducible graph-contiguous heuristic, not a unique or optimal regionalization. To assess sensitivity to the chosen spanning tree, five additional partitions were generated at each resolution by randomizing the BFS root and neighbor traversal order, with 1,000 paired bootstrap replications per partition. The long-term sex contrast remained negative with intervals excluding zero across all alternative partitions; the recent sex contrast continued to include zero. The 27-UF cluster bootstrap is retained as a separate geographic-cluster robustness analysis.
+The 555 microregions represented in the adjacency edge list form one connected component. Two microregions in the broader eligible graph universe (33013 and 35054) have no edge in that file and were retained as singleton blocks. The fixed female panel contains 554 microregions and the fixed male panel 557; the same geographic block draws were applied to both sexes, with absent units contributing no observations. Among non-singleton blocks, sizes were 18–43 for 20 blocks, 8–22 for 40 blocks, and 5–14 for 60 blocks; each partition also contains the same two singleton units. The partition is a reproducible graph-contiguous heuristic, not a unique or optimal regionalization. To assess sensitivity to the chosen spanning tree, five additional partitions were generated at each resolution by randomizing the BFS root and neighbor traversal order, with 1,000 paired bootstrap replications per partition. The long-term sex contrast remained negative with intervals excluding zero across all alternative partitions; the recent sex contrast continued to include zero. The 27-UF cluster bootstrap is retained as a separate geographic-cluster robustness analysis.
 
 
 ### 2.6 Quintile transitions
@@ -80,13 +80,13 @@ The P90–P10 gap narrowed between 2000–04 and 2022–24 in both sexes. Table 
 | Period | Men (n) | Men P90–P10 (years) | Women (n) | Women P90–P10 (years) |
 |---|---:|---:|---:|---:|
 | 2000–04 | 557 | 5.0812 | 554 | 2.7590 |
-| 2005–09 | 557 | 3.9643 | 555 | 2.3352 |
-| 2010–14 | 557 | 3.1182 | 556 | 1.8448 |
-| 2015–19 | 557 | 3.0479 | 556 | 1.6321 |
+| 2005–09 | 557 | 3.9643 | 554 | 2.3320 |
+| 2010–14 | 557 | 3.1182 | 554 | 1.8410 |
+| 2015–19 | 557 | 3.0479 | 554 | 1.6288 |
 | 2020–21 (pandemic) | 557 | 3.3805 | 554 | 2.0654 |
-| 2022–24 | 557 | 2.9068 | 556 | 1.6012 |
+| 2022–24 | 557 | 2.9068 | 554 | 1.5992 |
 
-Note: n is the number of stable microregions included in each sex-period distribution (instavel=0).
+Note: n is the number of microregions in the fixed sex-specific panel stable in all six periods (instavel=0).
 
 ### 3.2 Long-term rank reordering
 
@@ -101,7 +101,7 @@ Table 2 summarizes rank persistence for all three comparisons using the 40-block
 | Men | 2015–19 vs 2022–24 | 557 | 0.7883 | 0.7186–0.8408 |
 | Women | 2000–04 vs 2015–19 | 554 | 0.6269 | 0.5399–0.7034 |
 | Women | 2000–04 vs 2022–24 | 554 | 0.5531 | 0.4650–0.6400 |
-| Women | 2015–19 vs 2022–24 | 556 | 0.7690 | 0.7128–0.8140 |
+| Women | 2015–19 vs 2022–24 | 554 | 0.7758 | 0.7216–0.8193 |
 
 The direct sex contrasts are shown in Table 3. With 40 contiguous blocks, the paired difference in correlations (men minus women) was −0.2601 (95% interval −0.3749 to −0.1295) for 2000–04 versus 2015–19, and −0.3351 (−0.4453 to −0.2143) for 2000–04 versus 2022–24. Both intervals excluded zero. The corresponding estimates remained negative for 20 and 60 blocks. Across five alternative BFS spanning-tree realizations per resolution, the long-term sex contrast remained below zero and the recent contrast continued to include zero.
 
@@ -111,13 +111,13 @@ The direct sex contrasts are shown in Table 3. With 40 contiguous blocks, the pa
 |---|---:|---:|---:|---:|
 | 2000–04 vs 2015–19 | −0.2601 | −0.4035 to −0.0793 | −0.3749 to −0.1295 | −0.3621 to −0.1489 |
 | 2000–04 vs 2022–24 | −0.3351 | −0.4764 to −0.1523 | −0.4453 to −0.2143 | −0.4402 to −0.2199 |
-| 2015–19 vs 2022–24 | 0.0192 | −0.0483 to 0.0752 | −0.0424 to 0.0774 | −0.0348 to 0.0720 |
+| 2015–19 vs 2022–24 | 0.0125 | −0.0526 to 0.0648 | −0.0478 to 0.0676 | −0.0397 to 0.0620 |
 
 Note: The same sampled geographic blocks were used for men and women within each bootstrap replication.
 
 ### 3.3 Recent rank persistence
 
-Between 2015–19 and 2022–24, rank persistence was high in both sexes: 0.7883 among men (n=557; 95% spatial-block interval 0.7186–0.8408 using 40 blocks) and 0.7690 among women (n=556; 0.7128–0.8140). With 40 contiguous blocks, the paired sex difference was 0.0192 (−0.0424 to 0.0774), which was not distinguishable from zero. The 20- and 60-block intervals likewise included zero.
+Between 2015–19 and 2022–24, rank persistence was high in both sexes: 0.7883 among men (n=557; 95% spatial-block interval 0.7186–0.8408 using 40 blocks) and 0.7758 among women (n=554; 0.7216–0.8193). With 40 contiguous blocks, the paired sex difference was 0.0125 (−0.0478 to 0.0676), which was not distinguishable from zero. The 20- and 60-block intervals likewise included zero.
 
 The contrast between long-term and recent comparisons indicates that the greatest reordering occurred over the longer interval beginning in 2000–04. The post-2015 ordering was considerably more stable in both sexes.
 
@@ -125,7 +125,7 @@ The contrast between long-term and recent comparisons indicates that the greates
 
 Table 4 presents the percentage of microregions remaining in the same e0–80 quintile and moving by at least two quintiles. Between 2000–04 and 2022–24, 21.90% of male microregions remained in the same quintile, while 44.70% moved by at least two quintiles. Among women, 35.02% remained in the same quintile and 25.27% moved by at least two quintiles. These descriptive transitions are consistent with greater long-term rank mobility among men.
 
-Between 2015–19 and 2022–24, same-quintile retention increased to 47.40% among men and 50.00% among women; the share moving by at least two quintiles fell to 13.11% and 11.87%, respectively.
+Between 2015–19 and 2022–24, same-quintile retention increased to 47.40% among men and 50.90% among women; the share moving by at least two quintiles fell to 13.11% and 11.91%, respectively.
 
 **Table 4. Quintile transition summaries**
 
@@ -136,7 +136,7 @@ Between 2015–19 and 2022–24, same-quintile retention increased to 47.40% amo
 | Men | 2000–04 vs 2022–24 | 21.90 | 44.70 |
 | Women | 2000–04 vs 2022–24 | 35.02 | 25.27 |
 | Men | 2015–19 vs 2022–24 | 47.40 | 13.11 |
-| Women | 2015–19 vs 2022–24 | 50.00 | 11.87 |
+| Women | 2015–19 vs 2022–24 | 50.90 | 11.91 |
 
 ## 4. Discussion
 
@@ -150,7 +150,7 @@ The results do not identify why territories changed positions. Possible explanat
 
 ## 5. Limitations
 
-First, e0–80 is an aggregate period life-table measure and depends on the quality of mortality and population exposure data. Second, the analysis is ecological and cannot support individual-level inference. Third, the graph-block bootstrap uses a breadth-first spanning-tree partition heuristic. Five alternative tree realizations per block count were tested, but fundamentally different graph-partition algorithms (for example, spectral or multilevel methods) remain a useful sensitivity analysis. The separate UF-cluster bootstrap is a robustness analysis, not a substitute for the graph-block procedure. Fourth, P90–P10 was recalculated from the frozen source file and archived with the analysis outputs. Finally, two eligible units were absent from the adjacency edge list and treated as singleton blocks; this limitation should be considered when interpreting spatial-block uncertainty.
+First, e0–80 is an aggregate period life-table measure and depends on the quality of mortality and population exposure data. Second, the analysis is ecological and cannot support individual-level inference. Third, the graph-block bootstrap uses a breadth-first spanning-tree partition heuristic. Five alternative tree realizations per block count were tested, but fundamentally different graph-partition algorithms (for example, spectral or multilevel methods) remain a useful sensitivity analysis. The separate UF-cluster bootstrap is a robustness analysis, not a substitute for the graph-block procedure. Fourth, the fixed balanced panel excludes microregions flagged as unstable in any of the six periods; results may therefore differ from available-case analyses that allow the territorial composition to vary. Finally, two eligible units were absent from the adjacency edge list and treated as singleton blocks; this limitation should be considered when interpreting spatial-block uncertainty.
 
 ## 6. Conclusion
 
@@ -158,7 +158,7 @@ Brazilian microregions experienced a narrowing of the territorial distribution o
 
 ## Data and code availability
 
-The mortality and population inputs are derived from publicly available SIM/DATASUS and population-estimate sources. The derived microregional analytical file, adjacency data, territorial crosswalk reconciliation, statistical scripts, and outputs are archived in the EXPVIDA repository. For double-anonymous peer review, an anonymized repository link should be supplied at submission; the identifying repository link and branch should be disclosed after the review process. The versioned working copy for this manuscript is maintained in the `analise-spearman-espacial-2026-12` branch.
+The mortality and population inputs are derived from publicly available SIM/DATASUS and population-estimate sources. The derived microregional analytical file, fixed-panel P90–P10 estimates, fixed-panel quintile transition matrices, adjacency data, territorial crosswalk reconciliation, statistical scripts, and outputs are archived in the EXPVIDA repository. For double-anonymous peer review, an anonymized repository link should be supplied at submission; the identifying repository link and branch should be disclosed after the review process. The versioned working copy for this manuscript is maintained in the `analise-spearman-espacial-2026-12` branch.
 
 ## Ethics statement
 
