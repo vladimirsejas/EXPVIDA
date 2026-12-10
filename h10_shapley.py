@@ -26,6 +26,7 @@ CAUSE_GROUP = {
     "suicidio": "causas_externas",
     "transporte": "causas_externas",
     "intencao_indeterminada": "causas_externas",
+    "indeterminada_arma_fogo": "causas_externas",
     "acidentes_outros": "causas_externas",
     "externas_outras": "causas_externas",
     "covid19": "covid19",
@@ -46,6 +47,7 @@ CAUSE_GROUP_VIOLENCIA_DETALHADA = {
     "agressoes": "agressoes_intervencao_legal",
     "intervencao_legal": "agressoes_intervencao_legal",
     "intencao_indeterminada": "intencao_indeterminada",
+    "indeterminada_arma_fogo": "intencao_indeterminada_arma_fogo",
     "suicidio": "suicidio",
     "transporte": "transporte",
     "acidentes_outros": "externas_demais",
@@ -74,6 +76,7 @@ CAUSE_GROUPS_BY_NAME = {
 ARQUIVOS_CAUSAS = {
     "v1": ("CAUSAS_OBITOS_2015_2019.csv", "CAUSAS_OBITOS_OUTROS_PERIODOS.csv"),
     "v2": ("CAUSAS_OBITOS_2015_2019_V2.csv", "CAUSAS_OBITOS_OUTROS_PERIODOS_V2.csv"),
+    "v3": ("CAUSAS_OBITOS_2015_2019_V3.csv", "CAUSAS_OBITOS_OUTROS_PERIODOS_V3.csv"),
 }
 AGE_WIDTHS = np.array([1, 4] + [5] * 15 + [None], dtype=object)
 
