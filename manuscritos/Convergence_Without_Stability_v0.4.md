@@ -127,6 +127,8 @@ Funding, competing interests, author contributions, author names, affiliations, 
 
 ## References
 
+Spearman, C. (1904). The proof and measurement of association between two things. *The American Journal of Psychology, 15*(1), 72–101. https://doi.org/10.2307/1412159
+
 Almeida Calazans, J., Guimarães, R., & Nepomuceno, M. R. (2023). Diferenciais regionais da mortalidade no Brasil: contribuição dos grupos etários e de causas de óbito sobre a variação da esperança de vida e da dispersão da idade à morte entre 2008 e 2018. *Revista Brasileira de Estudos de População, 40*, e0244. https://doi.org/10.20947/S0102-3098a0244
 
 Boing, A. F., Boing, A. C., Wagner, K. J. P., & Subramanian, S. V. (2020). Narrowing geographic inequality in life expectancy in Brazil: A multilevel analysis between 1991 and 2010. *Public Health, 180*, 102–108. https://doi.org/10.1016/j.puhe.2019.11.015
@@ -137,6 +139,6 @@ Borges, G. M. (2018). Teorías y medidas de convergencia demográfica: una aplic
 
 Boyle, G. E., & McCarthy, T. G. (1999). Simple measures of convergence in per capita GDP: A note on some further international evidence. *Applied Economics Letters, 6*(6), 343–347. https://doi.org/10.1080/135048599353041
 
-Janssen, F., van den Hende, A., de Beer, J., & van Wissen, L. (2016). Sigma and beta convergence in regional mortality: A case study of the Netherlands. *Demographic Research, 35*, 81–116. https://doi.org/10.4054/DemRes.2016.35.4
+Janssen, F., van den Hende, A., de Beer, J. A. A., & van Wissen, L. J. G. (2016). Sigma and beta convergence in regional mortality: A case study of the Netherlands. *Demographic Research, 35*, 81–116. https://doi.org/10.4054/DemRes.2016.35.4
 
 Martin, J., Camarda, C. G., & Riffe, T. (2025). Spatial trends in mortality convergence: The cases of France, Italy, and Spain, 1975–2019. *European Journal of Population, 41*, Article 21. https://doi.org/10.1007/s10680-025-09745-7
