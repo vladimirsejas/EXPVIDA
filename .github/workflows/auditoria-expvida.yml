@@ -27,6 +27,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Instalar dependencias dos testes
-        run: python -m pip install --upgrade pip numpy pandas scipy
+        run: python -m pip install --upgrade pip numpy pandas scipy networkx
       - name: Executar testes de classificacao, H10 e tau por periodo
         run: python -m unittest -v test_classificacao_causas test_h10_shapley test_causas_tau_periodos
+      - name: Reproduzir bootstrap pareado do painel comum de 554 microrregioes
+        run: python analises_reordenacao/bootstrap_painel_comum_554.py BRASIL_microrregioes.csv MICRORREGIOES_VIZINHAS.csv --out analises_reordenacao --B 5000
