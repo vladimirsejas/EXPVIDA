@@ -33,6 +33,9 @@ def paired_data(df,sex,p1,p2):
 def make_partition(graph,eligible,k):
     """Partition only eligible nodes, supporting multiple induced components."""
     H=graph.subgraph(eligible).copy()
+    # Eligible territories absent from the edge list must remain explicit
+    # singleton components; subgraph() alone silently drops them.
+    H.add_nodes_from(eligible)
     components=sorted(nx.connected_components(H),key=lambda c:(-len(c),min(c)))
     if len(components)>k:
         raise RuntimeError("Requested fewer blocks than connected components")
