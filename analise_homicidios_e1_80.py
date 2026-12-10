@@ -231,7 +231,7 @@ def main(versao_causas="v2"):
         raise ValueError("versao_causas deve ser v2 ou v3")
     CAUSAS_2015 = EXPVIDA / f"CAUSAS_OBITOS_2015_2019_{versao_causas.upper()}.csv"
     CAUSAS_OUTROS = EXPVIDA / f"CAUSAS_OBITOS_OUTROS_PERIODOS_{versao_causas.upper()}.csv"
-    SAIDA = MOSAICO / f"resultado_homicidios_e1_80_{versao_causas.upper()}.csv"
+    SAIDA = EXPVIDA / f"resultado_homicidios_e1_80_{versao_causas.upper()}.csv"
     exigir_arquivos()
     print("EXPVIDA + MOSAICO-SUS | análise de homicídios e e1-80")
     print("Reconstruindo e1-80 a partir dos dados etários do EXPVIDA...")
