@@ -153,6 +153,24 @@ Rank mobility describes relative position, so it does not establish whether micr
 
 The mean change was positive in both sex-specific panels, but the distribution was heterogeneous: 199 male and 88 female microregions had lower e0–80 in 2022–24 than in 2000–04. The wider lower tail among men indicates that the stronger male rank reordering coexisted with a more dispersed pattern of absolute territorial changes. These summaries are not population-weighted and do not identify causes of local change.
 
+### 3.6 Sensitivity to the minimum-death threshold
+
+The fixed-panel definition was recalculated using minimum thresholds of 50, 75, 100, 125, 150, 200 and 250 deaths per sex-period. Across these specifications, the long-term Spearman correlation between 2000–04 and 2022–24 changed only modestly: from 0.2180 to 0.2096 among men and from 0.5511 to 0.5639 among women. The corresponding descriptive difference (men minus women) remained negative, ranging from −0.3332 to −0.3543. The panel sizes declined from 557 to 552 among men and from 557 to 535 among women as the threshold increased from 50 to 250 deaths. The P90–P10 endpoint values were also similar across thresholds: 2.91 years among men and 1.58–1.60 years among women in 2022–24. These results indicate that the direction and approximate magnitude of the long-term sex contrast are not driven by the specific 100-death cutoff. This threshold sensitivity is descriptive; spatial-bootstrap intervals were not recalculated for each alternative threshold.
+
+**Table 6. Sensitivity of long-term rank association to the minimum-death threshold**
+
+| Minimum deaths | Men n | Men rho | Women n | Women rho | Difference in rho (men − women) |
+|---:|---:|---:|---:|---:|---:|
+| 50 | 557 | 0.2180 | 557 | 0.5511 | −0.3332 |
+| 75 | 557 | 0.2180 | 554 | 0.5531 | −0.3351 |
+| 100 (primary) | 557 | 0.2180 | 554 | 0.5531 | −0.3351 |
+| 125 | 555 | 0.2108 | 553 | 0.5510 | −0.3402 |
+| 150 | 555 | 0.2108 | 553 | 0.5510 | −0.3402 |
+| 200 | 554 | 0.2103 | 545 | 0.5538 | −0.3435 |
+| 250 | 552 | 0.2096 | 535 | 0.5639 | −0.3543 |
+
+Note: Each threshold defines a new sex-specific balanced panel requiring the threshold to be met in all six periods. The difference in correlations is descriptive and does not have a separately estimated confidence interval in this threshold analysis.
+
 **Available-case rank sensitivity.** Pairwise Spearman correlations using all stable observations available in both periods were: men, 0.3668 (n=557), 0.2180 (n=557), and 0.7883 (n=557); women, 0.6269 (n=554), 0.5531 (n=554), and 0.7690 (n=556), for 2000–04 versus 2015–19, 2000–04 versus 2022–24, and 2015–19 versus 2022–24, respectively. The first two comparisons reproduce the fixed-panel estimates because their available-case samples equal the fixed panels. In the recent female comparison, two additional microregions are available under pairwise inclusion, and the correlation is 0.7690 rather than 0.7758 in the 554-unit fixed panel. These are descriptive sensitivity estimates without separate spatial-bootstrap intervals.
 
 ## 4. Discussion
