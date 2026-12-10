@@ -1,6 +1,7 @@
 ﻿from pathlib import Path
 import sys
 import warnings
+import argparse
 import numpy as np
 import pandas as pd
 from scipy.stats import rankdata, spearmanr
@@ -224,7 +225,13 @@ def analisar(sex, sex_name, sample_name, results, homicide, excluded):
     }
 
 
-def main():
+def main(versao_causas="v2"):
+    global CAUSAS_2015, CAUSAS_OUTROS, SAIDA
+    if versao_causas not in ("v2", "v3"):
+        raise ValueError("versao_causas deve ser v2 ou v3")
+    CAUSAS_2015 = EXPVIDA / f"CAUSAS_OBITOS_2015_2019_{versao_causas.upper()}.csv"
+    CAUSAS_OUTROS = EXPVIDA / f"CAUSAS_OBITOS_OUTROS_PERIODOS_{versao_causas.upper()}.csv"
+    SAIDA = MOSAICO / f"resultado_homicidios_e1_80_{versao_causas.upper()}.csv"
     exigir_arquivos()
     print("EXPVIDA + MOSAICO-SUS | análise de homicídios e e1-80")
     print("Reconstruindo e1-80 a partir dos dados etários do EXPVIDA...")
@@ -271,4 +278,6 @@ def main():
 
 if __name__ == "__main__":
     warnings.filterwarnings("ignore", category=RuntimeWarning)
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--versao-causas", choices=("v2", "v3"), default="v2")
+    main(parser.parse_args().versao_causas)
