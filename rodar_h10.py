@@ -64,7 +64,7 @@ def principal():
                         data_dir=DATA_DIR,
                         period=periodo,
                         sex=sexo,
-                        strict_closure=False,
+                        strict_closure=True,
                         agrupamento="violencia_detalhada",
                         versao_causas="v2",
                         idade_inicial=1,
