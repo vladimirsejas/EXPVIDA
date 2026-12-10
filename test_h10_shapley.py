@@ -171,6 +171,18 @@ class TestH10Shapley(unittest.TestCase):
         with self.assertRaises(ValueError):
             shapley_variance(self.deaths[:, :17, :], self.py[:, :17], 1)
 
+    def test_rejects_nan_in_deaths(self):
+        deaths = self.deaths.copy()
+        deaths[0, 0, 0] = np.nan
+        with self.assertRaisesRegex(ValueError, "NaN ou infinito"):
+            shapley_variance(deaths, self.py, 1)
+
+    def test_rejects_infinite_person_years(self):
+        py = self.py.copy()
+        py[0, 0] = np.inf
+        with self.assertRaisesRegex(ValueError, "NaN ou infinito"):
+            shapley_variance(self.deaths, py, 1)
+
 
 if __name__ == "__main__":
     unittest.main()
