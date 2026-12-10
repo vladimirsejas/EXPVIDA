@@ -188,7 +188,7 @@ Boyle, G. E., & McCarthy, T. G. (1999). Simple measures of convergence in per ca
 
 DATASUS. (n.d.). *Sistema de Informação sobre Mortalidade (SIM): bancos de dados de disseminação de mortalidade*. Ministério da Saúde. https://dadosabertos.saude.gov.br/dataset/sim
 
-Instituto Brasileiro de Geografia e Estatística. (1990). *Divisão regional do Brasil em mesorregiões e microrregiões geográficas*. IBGE. https://www.ibge.gov.br/geociencias/organizacao-do-territorio/estrutura-territorial/15778-divisoes-regionais.html
+Instituto Brasileiro de Geografia e Estatística. (1990). *Divisão regional do Brasil em mesorregiões e microrregiões geográficas*. IBGE. https://www.ibge.gov.br/biblioteca/visualizacao/monografias/GEBIS%20-%20RJ/DRB/Divisao%20regional_v01.pdf
 
 Janssen, F., van den Hende, A., de Beer, J. A. A., & van Wissen, L. J. G. (2016). Sigma and beta convergence in regional mortality: A case study of the Netherlands. *Demographic Research, 35*, 81–116. https://doi.org/10.4054/DemRes.2016.35.4
 
