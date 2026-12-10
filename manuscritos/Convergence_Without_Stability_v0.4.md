@@ -34,7 +34,7 @@ Our central question is: **Did the narrowing of the territorial distribution of 
 
 ### 2.1 Study area, units and periods
 
-The unit of analysis is the Brazilian microregion as represented in the EXPVIDA analytical file. The territorial crosswalk contains 586 codes, but this total is not the number of analytical microregions: 558 codes correspond to microregions included in the panel; 26 are special municipality codes for an unidentified municipality within a state (xx000), one is the code 00000 (unknown or outside Brazil), and one is a special code outside the analytical panel. The 26 unidentified-municipality codes have no assignable microregion and are excluded from territorial rankings. The 558 panel microregions are retained in the source file; observations flagged as unstable (instavel=1) are excluded from each period/sex comparison. Consequently, pairwise sample sizes vary by sex and comparison and are reported with each estimate. The six periods are 2000–04, 2005–09, 2010–14, 2015–19, 2020–21 (pandemic), and 2022–24.
+The unit of analysis is the Brazilian microregion as represented in the EXPVIDA analytical file. The territorial crosswalk contains 586 codes, but this total is not the number of analytical microregions: 558 codes correspond to microregions included in the panel; 26 are special municipality codes for an unidentified municipality within a state (xx000), one is the code 00000 (unknown or outside Brazil), and one is the special code 52998 outside the analytical panel. A code-count summary is archived as `analises_reordenacao/reconciliacao_universo_territorial_558_586.csv`; the full code-level reconciliation is available in `ENTREGA_H10/TABELAS_FIGURAS/T_A8_reconciliacao_558_586.csv`. The 26 unidentified-municipality codes have no assignable microregion and are excluded from territorial rankings. The 558 panel microregions are retained in the source file; observations flagged as unstable (instavel=1) are excluded from each period/sex comparison. Consequently, pairwise sample sizes vary by sex and comparison and are reported with each estimate. The six periods are 2000–04, 2005–09, 2010–14, 2015–19, 2020–21 (pandemic), and 2022–24.
 
 ### 2.2 Outcome
 
@@ -58,7 +58,7 @@ Uncertainty was estimated with 5,000 bootstrap replications for each of three gr
 
 Sex differences were tested using a paired spatial-block bootstrap: the same sequence of sampled geographic blocks was used for men and women in each replication. The contrast is rho(men) minus rho(women), directly testing the difference between correlations rather than comparing separate confidence intervals.
 
-The 555 microregions represented in the adjacency edge list form one connected component. Two eligible microregions (33013 and 35054) have no edge in that file and were retained as singleton blocks. Among non-singleton blocks, sizes were 18–43 for 20 blocks, 8–22 for 40 blocks, and 5–14 for 60 blocks; each partition also contains the same two singleton units. The partition is a reproducible graph-contiguous heuristic, not a unique or optimal regionalization. The 27-UF cluster bootstrap is retained as a separate geographic-cluster robustness analysis.
+The 555 microregions represented in the adjacency edge list form one connected component. Two eligible microregions (33013 and 35054) have no edge in that file and were retained as singleton blocks. Among non-singleton blocks, sizes were 18–43 for 20 blocks, 8–22 for 40 blocks, and 5–14 for 60 blocks; each partition also contains the same two singleton units. The partition is a reproducible graph-contiguous heuristic, not a unique or optimal regionalization. To assess sensitivity to the chosen spanning tree, five additional partitions were generated at each resolution by randomizing the BFS root and neighbor traversal order, with 1,000 paired bootstrap replications per partition. The long-term sex contrast remained negative with intervals excluding zero across all alternative partitions; the recent sex contrast continued to include zero. The 27-UF cluster bootstrap is retained as a separate geographic-cluster robustness analysis.
 
 
 ### 2.6 Quintile transitions
@@ -81,7 +81,7 @@ Among men, Spearman's correlation was 0.3668 (n=557; 95% spatial-block interval 
 
 Among women, the corresponding correlations were higher: 0.6269 (n=554; 0.5399–0.7034) and 0.5531 (n=554; 0.4650–0.6400), respectively. Thus, territorial rank persistence over the long term was lower among men.
 
-With 40 contiguous blocks, the paired difference in correlations (men minus women) was −0.2601 (95% interval −0.3749 to −0.1295) for 2000–04 versus 2015–19, and −0.3351 (−0.4453 to −0.2143) for 2000–04 versus 2022–24. Both intervals excluded zero. The corresponding estimates remained negative for 20 and 60 blocks.
+With 40 contiguous blocks, the paired difference in correlations (men minus women) was −0.2601 (95% interval −0.3749 to −0.1295) for 2000–04 versus 2015–19, and −0.3351 (−0.4453 to −0.2143) for 2000–04 versus 2022–24. Both intervals excluded zero. The corresponding estimates remained negative for 20 and 60 blocks. Across five alternative BFS spanning-tree realizations per resolution, the long-term sex contrast remained below zero and the recent contrast continued to include zero.
 
 ### 3.3 Recent rank persistence
 
@@ -115,7 +115,7 @@ Brazilian microregions experienced a narrowing of the territorial distribution o
 
 ## Data and code availability
 
-The mortality and population inputs are derived from publicly available SIM/DATASUS and population-estimate sources. The derived microregional analytical file, adjacency data, statistical scripts, and outputs are archived in the EXPVIDA repository. For double-anonymous peer review, an anonymized repository link should be supplied at submission; the identifying repository link and branch should be disclosed after the review process. The versioned working copy for this manuscript is maintained in the `analise-spearman-espacial-2026-12` branch.
+The mortality and population inputs are derived from publicly available SIM/DATASUS and population-estimate sources. The derived microregional analytical file, adjacency data, territorial crosswalk reconciliation, statistical scripts, and outputs are archived in the EXPVIDA repository. For double-anonymous peer review, an anonymized repository link should be supplied at submission; the identifying repository link and branch should be disclosed after the review process. The versioned working copy for this manuscript is maintained in the `analise-spearman-espacial-2026-12` branch.
 
 ## Ethics statement
 
