@@ -1,7 +1,7 @@
 # Graph-contiguous spatial-block bootstrap — fixed balanced panel
 
 Date: 10 December 2026  
-Branch: `analise-spearman-espacial-2026-12`  
+Working branch: `revisao-artigo-v0.4-2026-12` (original analysis branch retained as provenance)  
 Input survival file SHA: `e1a30f18b464a53a6f663f9d237ef7b471e7ca4b`  
 Adjacency file SHA: `aa3fe5fae9ae8a00b3708c8e97b1c02840096469`
 
@@ -84,20 +84,28 @@ The fixed-panel analysis supports coexistence of a declining P90–P10 gap and l
 
 The two units absent from the edge list were retained as singleton blocks. The bootstrap quantifies uncertainty under the selected graph-block scheme, not all possible spatial dependence structures. These are ecological descriptive associations and do not identify causes of rank reordering.
 
-## 8. Reproducibility files
 
-- `P90_P10_painel_fixo.csv`
-- `matrizes_transicao_quintis_painel_fixo.csv`
-- `spearman_bootstrap_blocos_espaciais.csv`
-- `diferenca_sexos_bootstrap_blocos_espaciais.csv`
-- `diagnostico_particoes_espaciais.csv`
-- `sensibilidade_replicas_particao_espacial.csv`
-- `bootstrap_spearman_blocos_espaciais.py`
-- `bootstrap_spearman_partition_sensitivity.py`
+## 9. Common-panel sensitivity: 554 microregions in both sexes
 
-Run from the repository root:
+A separate paired bootstrap restricted both sexes to the intersection of the fixed panels (554 microregions). It used 5,000 replications at each block resolution and the same paired geographic-block draws for men and women. This addresses the possibility that the sex contrast is driven by the three territories present in the male panel but absent from the female panel.
 
-```bash
-python analises_reordenacao/bootstrap_spearman_blocos_espaciais.py BRASIL_microrregioes.csv MICRORREGIOES_VIZINHAS.csv --out analises_reordenacao
-python analises_reordenacao/bootstrap_spearman_partition_sensitivity.py BRASIL_microrregioes.csv MICRORREGIOES_VIZINHAS.csv --out analises_reordenacao
-```
+| Blocks | Comparison | Difference in rho (men − women) | 95% interval |
+|---:|---|---:|---:|
+| 20 | 2000–04 vs 2015–19 | −0.268775 | −0.403049 to −0.084870 |
+| 20 | 2000–04 vs 2022–24 | −0.342789 | −0.481225 to −0.161972 |
+| 20 | 2015–19 vs 2022–24 | 0.010688 | −0.052999 to 0.061747 |
+| 40 | 2000–04 vs 2015–19 | −0.268775 | −0.381124 to −0.142471 |
+| 40 | 2000–04 vs 2022–24 | −0.342789 | −0.452299 to −0.217558 |
+| 40 | 2015–19 vs 2022–24 | 0.010688 | −0.048433 to 0.066830 |
+| 60 | 2000–04 vs 2015–19 | −0.268775 | −0.367657 to −0.160579 |
+| 60 | 2000–04 vs 2022–24 | −0.342789 | −0.442656 to −0.228229 |
+| 60 | 2015–19 vs 2022–24 | 0.010688 | −0.044118 to 0.061155 |
+
+The long-term contrasts remain negative with intervals excluding zero at all three resolutions; the recent contrast includes zero throughout. This independently supports the conclusion that the long-term sex contrast is not an artifact of the three-unit difference in panel composition.
+
+Reproducibility files:
+- `analises_reordenacao/bootstrap_painel_comum_554.py`
+- `analises_reordenacao/diferenca_sexos_bootstrap_painel_comum_554.csv`
+
+The CSV records B=5,000 and seeds 20261230, 20261250 and 20261270 for 20, 40 and 60 blocks, respectively. The panel-common result is a sensitivity analysis of the sex contrast; it does not replace the sex-specific fixed-panel estimates of the marginal Spearman correlations.
+
