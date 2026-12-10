@@ -1,6 +1,6 @@
 # Convergence Without Stability? Territorial Reordering of Survival across Brazilian Microregions, 2000–2024
 
-**Target journal:** Spatial Demography  
+**Target journal:** Revista Brasileira de Estudos de População (REBEP)  
 **Version:** 0.4 — 10 December 2026  
 **Status:** analytical draft; primary spatial-block bootstrap and minimum-death-threshold sensitivity reproduced; independent graph-partition and life-table uncertainty analyses remain pending; not ready for submission.
 
