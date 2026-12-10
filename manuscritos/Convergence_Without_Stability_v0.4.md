@@ -215,7 +215,7 @@ Ministério da Saúde. (2025). *Estudo de estimativas populacionais por municíp
 
 Preston, S. H., Heuveline, P., & Guillot, M. (2001). *Demography: Measuring and modeling population processes*. Blackwell Publishers.
 
-Queiroz, B. L., Lima, E. E. C., Freire, F. H. M. A., Gonzaga, M. R., et al. (2020). Temporal and spatial trends of adult mortality in small areas of Brazil, 1980–2010. *Genus, 76*, Article 36. https://doi.org/10.1186/s41118-020-00105-3
+Queiroz, B. L., Lima, E. E. C., Freire, F. H. M. A., & Gonzaga, M. R. (2020). Temporal and spatial trends of adult mortality in small areas of Brazil, 1980–2010. *Genus, 76*, Article 36. https://doi.org/10.1186/s41118-020-00105-3
 
 Schmertmann, C. P., & Gonzaga, M. R. (2018). Bayesian estimation of age-specific mortality and life expectancy for small areas with defective vital records. *Demography, 55*(4), 1363–1388. https://doi.org/10.1007/s13524-018-0695-2
 
