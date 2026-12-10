@@ -106,5 +106,6 @@ def main():
                   ci_low_max=("ci_low","max"),ci_high_min=("ci_high","min"),
                   ci_high_max=("ci_high","max")).reset_index())
     summary.to_csv(out/"sensibilidade_replicas_particao_espacial.csv",index=False)
+    print(summary.to_string(index=False))
 
 if __name__=="__main__": main()
