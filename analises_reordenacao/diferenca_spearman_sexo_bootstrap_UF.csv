@@ -1,0 +1,4 @@
+comparacao,periodo1,periodo2,diferenca_rho_homens_menos_mulheres,ic95_UF_inf,mediana_bootstrap,ic95_UF_sup,proporcao_replicas_diferenca_positiva
+homens-mulheres,2000-2004,2015-2019,-0.241640,-0.393819,-0.241640,-0.059859,0.0042
+homens-mulheres,2000-2004,2022-2024,-0.318432,-0.480071,-0.318432,-0.141803,0.0002
+homens-mulheres,2015-2019,2022-2024,0.015831,-0.071073,0.015831,0.071684,0.6758
