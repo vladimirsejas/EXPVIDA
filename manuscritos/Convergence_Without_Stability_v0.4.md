@@ -20,13 +20,15 @@
 
 ## 1. Introduction
 
-Territorial inequalities in survival are often assessed by comparing the dispersion of mortality or life-expectancy indicators across areas. A decline in dispersion is commonly interpreted as convergence. However, convergence in the distribution of outcomes does not imply that the same territories retain their relative positions. A country may exhibit a narrower gap between high- and low-survival areas while experiencing substantial changes in which areas occupy those positions.
+Territorial inequalities in survival are commonly described through changes in the dispersion of life expectancy across areas. A narrowing distribution indicates that the gap between relatively advantaged and disadvantaged territories has become smaller. Yet a decline in dispersion does not imply that territories preserve their relative positions: the distribution may contract while areas exchange places within it. These are distinct empirical dimensions and should not be inferred from one another.
 
-This distinction is consequential for spatial demography. If territorial rankings are unstable, policies based on historical disadvantage may fail to identify the areas currently facing the greatest relative disadvantage. Conversely, high rank persistence suggests that territorial positions remain comparatively durable even when overall dispersion changes.
+The distinction is established in the demographic convergence literature. Sigma convergence concerns declining dispersion, whereas gamma convergence concerns changes in the ranking of populations (Boyle & McCarthy, 1999; Borges, 2018). Recent work has explicitly combined measures of dispersion with rank concordance to study subnational mortality trajectories in France, Italy, and Spain; Martin, Camarda, and Riffe (2025), for example, use Kendall's rank correlation to track changes in provincial life-expectancy rankings. The present study does not claim to introduce the distinction between dispersion and rank mobility. Instead, it extends this line of inquiry to Brazilian microregions, a longer period that includes the COVID-19 pandemic, sex-specific comparisons, and uncertainty estimates based on graph-contiguous spatial blocks.
 
-This study separates two dimensions of territorial change in Brazil: (1) sigma convergence, measured by the P90–P10 gap in temporary life expectancy, and (2) rank persistence, measured by Spearman correlations between the same microregions across periods. We examine six periods from 2000–04 to 2022–24 and compare men and women.
+Brazilian research has documented long-standing regional differences in mortality and life expectancy. Borges (2017) described periods of regional divergence and convergence in the country's health transition, including the influence of age groups and causes of death. Borges (2018) discussed demographic convergence measures at subnational level in Latin America. More recent work has quantified geographic inequalities in Brazilian life expectancy using municipal multilevel analysis (Boing et al., 2020) and examined age- and cause-specific contributions to regional changes in life expectancy and lifespan variation (Almeida Calazans et al., 2023). These studies establish the importance of territorial mortality differences, but they do not answer the specific question addressed here: whether a narrowing of the microregional distribution of temporary life expectancy occurred alongside persistence or reordering of the same territories' relative positions over 2000–2024.
 
-Our central question is: **Did the decline in territorial dispersion of survival coincide with stable territorial rankings, or did Brazilian microregions change their relative positions—and did this reordering differ by sex?**
+We examine two complementary summaries. First, we measure distributional narrowing using the P90–P10 gap in temporary life expectancy from birth to age 80 (e0–80). This percentile spread is a robust descriptive measure of dispersion; it is not the conventional standard deviation used in some sigma-convergence studies. Second, we measure rank persistence using Spearman's rank correlation between paired microregional e0–80 values across periods. This correlation is a direct rank-association measure related to the broader gamma-convergence literature, but it is not the formal gamma-convergence index proposed in that literature. Quintile transition matrices provide an additional descriptive view of territorial mobility.
+
+Our central question is: **Did the narrowing of the territorial distribution of survival in Brazilian microregions coincide with stable territorial rankings, or did territories change their relative positions—and did this pattern differ between men and women?** We compare six periods from 2000–04 to 2022–24, explicitly separating the pandemic interval from the subsequent period.
 
 ## 2. Data and methods
 
@@ -38,9 +40,9 @@ The unit of analysis is the Brazilian microregion as represented in the EXPVIDA 
 
 The principal outcome is temporary life expectancy from birth to age 80 (e0–80), calculated from abridged life tables. It represents expected years lived between ages 0 and 80 under the period-specific mortality schedule. It should not be confused with the H10 Shapley estimand, which uses e1–80 and addresses a different question.
 
-### 2.3 Sigma convergence
+### 2.3 Distributional narrowing
 
-For each sex and period, territorial dispersion is summarized by the difference between the 90th and 10th percentiles of the microregional e0–80 distribution (P90–P10). A decline in this gap is interpreted as sigma convergence in the observed distribution. It does not imply that all territories improved at the same rate or that territorial ranks remained unchanged.
+For each sex and period, territorial dispersion is summarized by the difference between the 90th and 10th percentiles of the microregional e0–80 distribution (P90–P10). A decline in this percentile gap indicates a narrowing of the central 80% of the observed territorial distribution. We use the term distributional narrowing rather than treating P90–P10 as interchangeable with the conventional standard deviation used in some sigma-convergence studies. The measure does not imply that all territories improved at the same rate or that territorial ranks remained unchanged.
 
 Between 2000–04 and 2022–24, the P90–P10 gap declined from 5.1 to 2.9 years among men and from 2.8 to 1.6 years among women. These descriptive estimates are drawn from the EXPVIDA versioned analytical summary and must be regenerated from the frozen input before journal submission.
 
@@ -63,11 +65,15 @@ The 555 microregions represented in the adjacency edge list form one connected c
 
 As a descriptive complement, microregions were classified into sex- and period-specific quintiles of e0–80. Transition matrices were calculated for the same three period comparisons. The share remaining in the same quintile and the share moving by at least two quintiles were used to summarize rank mobility. Quintiles are relative to each period's distribution and should not be interpreted as fixed life-expectancy thresholds.
 
+### 2.7 Use of an AI language model
+
+An LLM (ChatGPT) was used during preparation to assist with coding and statistical workflow development, literature discovery, and manuscript drafting. The human author(s) must independently verify the code, numerical outputs, interpretations, references, and final text and accept responsibility for the submitted work. This disclosure should be reviewed and confirmed by the author(s) before submission.
+
 ## 3. Results
 
 ### 3.1 Declining dispersion
 
-The P90–P10 gap narrowed between 2000–04 and 2022–24 in both sexes: from 5.0812 to 2.9068 years among men and from 2.7590 to 1.6012 years among women. This is consistent with sigma convergence in the distribution of e0–80. It does not establish that territorial trajectories were parallel.
+The P90–P10 gap narrowed between 2000–04 and 2022–24 in both sexes: from 5.0812 to 2.9068 years among men and from 2.7590 to 1.6012 years among women. This is consistent with a narrowing of the distribution of e0–80. It does not establish that territorial trajectories were parallel.
 
 ### 3.2 Long-term rank reordering
 
@@ -101,11 +107,11 @@ The results do not identify why territories changed positions. Possible explanat
 
 ## 5. Limitations
 
-First, e0–80 is an aggregate period life-table measure and depends on the quality of mortality and population exposure data. Second, the analysis is ecological and cannot support individual-level inference. Third, the graph-block bootstrap uses one deterministic breadth-first spanning-tree partition for each requested block count; alternative graph partition algorithms and repeated partition realizations should be examined in future sensitivity work. The separate UF-cluster bootstrap is a robustness analysis, not a substitute for the graph-block procedure. Fourth, P90–P10 was recalculated from the frozen source file and archived with the analysis outputs. Finally, the microregion universe should be reconciled with the 586 historical codes in the territorial registry. Two eligible units were absent from the adjacency edge list and treated as singleton blocks; this limitation should be considered when interpreting spatial-block uncertainty.
+First, e0–80 is an aggregate period life-table measure and depends on the quality of mortality and population exposure data. Second, the analysis is ecological and cannot support individual-level inference. Third, the graph-block bootstrap uses one deterministic breadth-first spanning-tree partition for each requested block count; alternative graph partition algorithms and repeated partition realizations should be examined in future sensitivity work. The separate UF-cluster bootstrap is a robustness analysis, not a substitute for the graph-block procedure. Fourth, P90–P10 was recalculated from the frozen source file and archived with the analysis outputs. Finally, two eligible units were absent from the adjacency edge list and treated as singleton blocks; this limitation should be considered when interpreting spatial-block uncertainty.
 
 ## 6. Conclusion
 
-Brazilian microregions experienced a narrowing of the territorial distribution of temporary life expectancy between 2000–04 and 2022–24, but this sigma convergence coexisted with substantial changes in relative territorial ordering. Long-term rank reordering was stronger among men than women. In the more recent 2015–19 to 2022–24 interval, territorial rankings were considerably more stable in both sexes. The distinction between convergence and rank stability is therefore essential to describing the geography of survival in Brazil.
+Brazilian microregions experienced a narrowing of the territorial distribution of temporary life expectancy between 2000–04 and 2022–24, but this distributional narrowing coexisted with substantial changes in relative territorial ordering. Long-term rank reordering was stronger among men than women. In the more recent 2015–19 to 2022–24 interval, territorial rankings were considerably more stable in both sexes. The distinction between convergence and rank stability is therefore essential to describing the geography of survival in Brazil.
 
 ## Data and code availability
 
@@ -117,4 +123,16 @@ Author names, affiliations, funding, ethics statement, conflicts of interest, an
 
 ## References
 
-The bibliography requires a systematic update and verification against the final framing of the manuscript. References from the earlier EXPVIDA manuscript should not be carried forward automatically; each cited work must be checked for bibliographic accuracy and direct relevance to sigma convergence, rank mobility, spatial demography, and Brazilian mortality.
+Almeida Calazans, J., Guimarães, R., & Nepomuceno, M. R. (2023). Diferenciais regionais da mortalidade no Brasil: contribuição dos grupos etários e de causas de óbito sobre a variação da esperança de vida e da dispersão da idade à morte entre 2008 e 2018. *Revista Brasileira de Estudos de População, 40*, e0244. https://doi.org/10.20947/S0102-3098a0244
+
+Boing, A. F., Boing, A. C., Wagner, K. J. P., & Subramanian, S. V. (2020). Narrowing geographic inequality in life expectancy in Brazil: A multilevel analysis between 1991 and 2010. *Public Health, 180*, 102–108. https://doi.org/10.1016/j.puhe.2019.11.015
+
+Borges, G. M. (2017). Health transition in Brazil: Regional variations and divergence/convergence in mortality. *Cadernos de Saúde Pública, 33*(8), e00080316. https://doi.org/10.1590/0102-311X00080316
+
+Borges, G. M. (2018). Teorías y medidas de convergencia demográfica: una aplicación a nivel subnacional en América Latina. *Notas de Población, 106*, 37–64.
+
+Boyle, G. E., & McCarthy, T. G. (1999). Simple measures of convergence in per capita GDP: A note on some further international evidence. *Applied Economics Letters, 6*(6), 343–347. https://doi.org/10.1080/135048599353041
+
+Janssen, F., van den Hende, A., de Beer, J., & van Wissen, L. (2016). Sigma and beta convergence in regional mortality: A case study of the Netherlands. *Demographic Research, 35*, 81–116. https://doi.org/10.4054/DemRes.2016.35.4
+
+Martin, J., Camarda, C. G., & Riffe, T. (2025). Spatial trends in mortality convergence: The cases of France, Italy, and Spain, 1975–2019. *European Journal of Population, 41*, Article 21. https://doi.org/10.1007/s10680-025-09745-7
