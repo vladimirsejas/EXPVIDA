@@ -1,8 +1,8 @@
-"""Decomposição Shapley da variância territorial de e0-80 por grupos de causas.
+"""Decomposição Shapley da variância territorial de e0-80 ou e1-80 por grupos de causas.
 
 Módulo de pesquisa para EXPVIDA. Não é executado automaticamente.
 Entrada: óbitos [microrregião, idade, grupo de causa] e pessoas-ano [microrregião, idade].
-Estimando: variância (ddof=0, pesos iguais por microrregião) da expectativa temporária de vida 0-80.
+Estimando: variância (ddof=0, pesos iguais por microrregião) da expectativa temporária de vida; a idade inicial é um parâmetro explícito.
 Contrafactual: para cada subconjunto S, substituir as taxas locais das causas em S pela taxa nacional
 da mesma idade/sexo/período; manter as demais taxas locais.
 Contribuições positivas indicam redução da variância após equalizar a causa.
@@ -192,6 +192,10 @@ def shapley_variance(deaths_by_cause, person_years, sex, group_names=None, max_g
     py = np.asarray(person_years, dtype=float)
     if d.ndim != 3 or py.shape != d.shape[:2]:
         raise ValueError("Dimensões inválidas")
+    if not np.all(np.isfinite(d)):
+        raise ValueError("Óbitos contêm NaN ou infinito")
+    if not np.all(np.isfinite(py)):
+        raise ValueError("Pessoas-ano contêm NaN ou infinito")
     n, ages, k = d.shape
     if ages != 18:
         raise ValueError("EXPVIDA requer 18 grupos etários (0, 1-4, ..., 80+)")
