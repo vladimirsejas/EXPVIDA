@@ -23,7 +23,12 @@ def paired_common(df, sex, p1, p2, common):
     return z
 
 class XorShift32:
-    """Small deterministic PRNG matching the analysis runner's xorshift32 stream."""
+    """Deterministic xorshift32 PRNG used by this common-panel sensitivity runner.
+
+The primary sex-specific bootstrap script uses NumPy default_rng (PCG64); this
+common-panel script intentionally has its own explicit stream. Do not describe
+the two streams as identical. The CSV records the seed and B for this runner.
+"""
     def __init__(self, seed):
         self.state = seed & 0xffffffff
     def random(self):
