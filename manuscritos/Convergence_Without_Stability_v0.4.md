@@ -6,7 +6,7 @@
 
 ## Abstract
 
-**Background:** Territorial dispersion can decline even as the relative positions of areas change. These dimensions of territorial inequality should be examined separately.
+**Background:** Territorial dispersion can decline even as the relative positions of areas change.
 
 **Objective:** To assess whether the narrowing of temporary life expectancy differences across Brazilian microregions between 2000 and 2024 coincided with stable territorial rankings, and whether patterns differed by sex.
 
