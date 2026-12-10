@@ -50,13 +50,14 @@ For each sex, Spearman's rank correlation was calculated between paired microreg
 
 A lower positive correlation indicates weaker persistence in relative territorial ordering and therefore greater rank reordering. It does not by itself indicate a change in dispersion, absolute improvement, or deterioration.
 
-### 2.5 Cluster bootstrap and sex comparison
+### 2.5 Graph-contiguous spatial-block bootstrap and sex comparison
 
-Uncertainty was estimated using 5,000 bootstrap replications. The 27 UFs were sampled with replacement, retaining all eligible microregions within each selected UF. This preserves within-UF clustering and the paired temporal structure of the microregional observations. Percentile 95% intervals are the 2.5th and 97.5th percentiles of the bootstrap distribution. The random seed was 20261210.
+Uncertainty was estimated with 5,000 bootstrap replications for each of three graph-contiguous partitions containing 20, 40 or 60 blocks. The partitions were constructed from the microregion adjacency graph using a breadth-first spanning tree, followed by connected subtree partitioning. In each replication, blocks were sampled with replacement and all eligible microregions within each selected block were retained together. The temporal pair for each microregion remained intact. Percentile 95% intervals are the 2.5th and 97.5th percentiles of the bootstrap distribution.
 
-Sex differences were tested using a paired cluster bootstrap: the same sequence of sampled UFs was used for men and women in each replication. The contrast is rho(men) minus rho(women). This directly tests the difference between correlations rather than comparing separate confidence intervals.
+Sex differences were tested using a paired spatial-block bootstrap: the same sequence of sampled geographic blocks was used for men and women in each replication. The contrast is rho(men) minus rho(women), directly testing the difference between correlations rather than comparing separate confidence intervals.
 
-This approach accounts for clustering at the UF level but does not constitute a bootstrap based on contiguous microregional blocks. The repository contains a microregion adjacency file; a sensitivity analysis using contiguous spatial blocks of 20, 40 and 60 units remains necessary before submission. The spatial-block analysis was implemented using a breadth-first spanning tree of the adjacency graph, partitioned into connected subtrees. The 555 microregions represented in the adjacency file form one connected component; two eligible microregions (33013 and 35054) have no edge in that file and were retained as singleton blocks. Block sizes were 18–43 for 20 blocks, 8–22 for 40 blocks, and 5–14 for 60 blocks (including the two singletons). This is a graph-contiguous sensitivity analysis; it does not establish that the chosen partition is unique or eliminate all dependence on partition construction. UF-cluster intervals are retained as a separate robustness analysis.
+The 555 microregions represented in the adjacency edge list form one connected component. Two eligible microregions (33013 and 35054) have no edge in that file and were retained as singleton blocks. Among non-singleton blocks, sizes were 18–43 for 20 blocks, 8–22 for 40 blocks, and 5–14 for 60 blocks; each partition also contains the same two singleton units. The partition is a reproducible graph-contiguous heuristic, not a unique or optimal regionalization. The 27-UF cluster bootstrap is retained as a separate geographic-cluster robustness analysis.
+
 
 ### 2.6 Quintile transitions
 
@@ -70,15 +71,15 @@ The P90–P10 gap narrowed between 2000–04 and 2022–24 in both sexes: from 5
 
 ### 3.2 Long-term rank reordering
 
-Among men, Spearman's correlation was 0.3668 (n=557; 95% UF-bootstrap interval 0.2138–0.5750) between 2000–04 and 2015–19, and 0.2180 (n=557; 0.0673–0.4027) between 2000–04 and 2022–24.
+Among men, Spearman's correlation was 0.3668 (n=557; 95% spatial-block interval 0.2533–0.4916 using 40 blocks) between 2000–04 and 2015–19, and 0.2180 (n=557; 0.0945–0.3480) between 2000–04 and 2022–24.
 
-Among women, the corresponding correlations were higher: 0.6269 (n=554; 0.5168–0.7194) and 0.5531 (n=554; 0.4442–0.6450), respectively. Thus, territorial rank persistence over the long term was lower among men.
+Among women, the corresponding correlations were higher: 0.6269 (n=554; 0.5399–0.7034) and 0.5531 (n=554; 0.4650–0.6400), respectively. Thus, territorial rank persistence over the long term was lower among men.
 
 With 40 contiguous blocks, the paired difference in correlations (men minus women) was −0.2601 (95% interval −0.3749 to −0.1295) for 2000–04 versus 2015–19, and −0.3351 (−0.4453 to −0.2143) for 2000–04 versus 2022–24. Both intervals excluded zero. The corresponding estimates remained negative for 20 and 60 blocks.
 
 ### 3.3 Recent rank persistence
 
-Between 2015–19 and 2022–24, rank persistence was high in both sexes: 0.7883 among men (n=557; 95% UF-bootstrap interval 0.6819–0.8473) and 0.7690 among women (n=556; 0.7160–0.8118). With 40 contiguous blocks, the paired sex difference was 0.0192 (−0.0424 to 0.0774), which was not distinguishable from zero. The 20- and 60-block intervals likewise included zero.
+Between 2015–19 and 2022–24, rank persistence was high in both sexes: 0.7883 among men (n=557; 95% spatial-block interval 0.7186–0.8408 using 40 blocks) and 0.7690 among women (n=556; 0.7128–0.8140). With 40 contiguous blocks, the paired sex difference was 0.0192 (−0.0424 to 0.0774), which was not distinguishable from zero. The 20- and 60-block intervals likewise included zero.
 
 The contrast between long-term and recent comparisons indicates that the greatest reordering occurred over the longer interval beginning in 2000–04. The post-2015 ordering was considerably more stable in both sexes.
 
