@@ -57,3 +57,8 @@ The existing confidence intervals and sex contrasts are based on 5,000 bootstrap
 
 ## Interpretation
 The recalculated dispersion and rank summaries support coexistence of declining P90-P10 dispersion and long-term territorial rank reordering, more pronounced among men in comparisons beginning in 2000-04. The most recent 2015-19 to 2022-24 comparison shows high rank persistence in both sexes. These are descriptive ecological findings and do not establish causal mechanisms.
+
+
+## Status update — 10/12/2026
+
+The graph-contiguous spatial-block bootstrap listed above as pending has now been completed for 20, 40 and 60 blocks, with 5,000 replications per configuration. See `RELATORIO_BOOTSTRAP_BLOCOS_ESPACIAIS_2026-12-10.md`. The report also documents two units absent from the adjacency edge list and the corrected paired sex contrasts. The remaining work is editorial and methodological review described in the current manuscript, not the execution of the first spatial-block bootstrap.
