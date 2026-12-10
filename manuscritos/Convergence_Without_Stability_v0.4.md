@@ -10,7 +10,7 @@
 
 **Objective:** To examine whether changes in the dispersion of temporary life expectancy coexist with territorial reordering across Brazilian microregions from 2000 to 2024, and whether the pattern differs between men and women.
 
-**Data and methods:** We use the EXPVIDA microregional file, containing life-table indicators for up to 557 stable microregions across six periods. The primary outcome is temporary life expectancy from birth to age 80 (e0–80). Dispersion is summarized by the P90–P10 gap. Rank persistence is measured by Spearman correlations between paired microregional e0–80 values across periods. Uncertainty is assessed with 5,000 spatial-block bootstrap replications for graph-contiguous partitions of 20, 40 and 60 blocks, constructed from the microregion adjacency graph. Sex contrasts use paired resampling of the same spatial blocks for both sexes.
+**Data and methods:** We use the EXPVIDA microregional file, containing life-table indicators for 558 panel microregions across six periods. The primary outcome is temporary life expectancy from birth to age 80 (e0–80). Dispersion is summarized by the P90–P10 gap. Rank persistence is measured by Spearman correlations between paired microregional e0–80 values across periods. Uncertainty is assessed with 5,000 spatial-block bootstrap replications for graph-contiguous partitions of 20, 40 and 60 blocks, constructed from the microregion adjacency graph. Sex contrasts use paired resampling of the same spatial blocks for both sexes.
 
 **Results:** The P90–P10 gap declined from 5.1 to 2.9 years among men and from 2.8 to 1.6 years among women between 2000–04 and 2022–24. Yet rank persistence over the same interval was lower among men (Spearman rho=0.218; 95% spatial-block interval 0.095–0.348 using 40 blocks) than among women (rho=0.553; 0.465–0.640). The paired difference (men minus women) was −0.335 (95% interval −0.445 to −0.214). These conclusions were directionally consistent across 20- and 60-block partitions. Between 2015–19 and 2022–24, rank persistence was high in both sexes (men 0.788; women 0.769), and the sex difference was not distinguishable from zero.
 
@@ -24,7 +24,7 @@ Territorial inequalities in survival are commonly described through changes in t
 
 The distinction is established in the demographic convergence literature. Sigma convergence concerns declining dispersion, whereas gamma convergence concerns changes in the ranking of populations (Boyle & McCarthy, 1999; Borges, 2018). Recent work has explicitly combined measures of dispersion with rank concordance to study subnational mortality trajectories in France, Italy, and Spain; Martin, Camarda, and Riffe (2025), for example, use Kendall's rank correlation to track changes in provincial life-expectancy rankings. The present study does not claim to introduce the distinction between dispersion and rank mobility. Instead, it extends this line of inquiry to Brazilian microregions, a longer period that includes the COVID-19 pandemic, sex-specific comparisons, and uncertainty estimates based on graph-contiguous spatial blocks.
 
-Brazilian research has documented long-standing regional differences in mortality and life expectancy. Borges (2017) described periods of regional divergence and convergence in the country's health transition, including the influence of age groups and causes of death. Borges (2018) discussed demographic convergence measures at subnational level in Latin America. More recent work has quantified geographic inequalities in Brazilian life expectancy using municipal multilevel analysis (Boing et al., 2020) and examined age- and cause-specific contributions to regional changes in life expectancy and lifespan variation (Almeida Calazans et al., 2023). These studies establish the importance of territorial mortality differences, but they do not answer the specific question addressed here: whether a narrowing of the microregional distribution of temporary life expectancy occurred alongside persistence or reordering of the same territories' relative positions over 2000–2024.
+Brazilian research has documented long-standing regional differences in mortality and life expectancy. Borges (2017) described periods of regional divergence and convergence in the country's health transition, including the influence of age groups and causes of death. Borges (2018) discussed demographic convergence measures at subnational level in Latin America. Research in the Netherlands has also examined sigma and beta convergence in regional mortality (Janssen et al., 2016). More recent work has quantified geographic inequalities in Brazilian life expectancy using municipal multilevel analysis (Boing et al., 2020) and examined age- and cause-specific contributions to regional changes in life expectancy and lifespan variation (Almeida Calazans et al., 2023). These studies establish the importance of territorial mortality differences, but they do not answer the specific question addressed here: whether a narrowing of the microregional distribution of temporary life expectancy occurred alongside persistence or reordering of the same territories' relative positions over 2000–2024.
 
 We examine two complementary summaries. First, we measure distributional narrowing using the P90–P10 gap in temporary life expectancy from birth to age 80 (e0–80). This percentile spread is a robust descriptive measure of dispersion; it is not the conventional standard deviation used in some sigma-convergence studies. Second, we measure rank persistence using Spearman's rank correlation between paired microregional e0–80 values across periods. This correlation is a direct rank-association measure related to the broader gamma-convergence literature, but it is not the formal gamma-convergence index proposed in that literature. Quintile transition matrices provide an additional descriptive view of territorial mobility.
 
@@ -34,7 +34,7 @@ Our central question is: **Did the narrowing of the territorial distribution of 
 
 ### 2.1 Study area, units and periods
 
-The unit of analysis is the Brazilian microregion as represented in the EXPVIDA analytical file. The analysis includes up to 558 microregions, with pairwise comparisons restricted to territories observed in both periods and flagged as stable (instavel=0). The six periods are 2000–04, 2005–09, 2010–14, 2015–19, 2020–21 (pandemic), and 2022–24.
+The unit of analysis is the Brazilian microregion as represented in the EXPVIDA analytical file. The territorial crosswalk contains 586 codes, but this total is not the number of analytical microregions: 558 codes correspond to microregions included in the panel; 26 are special municipality codes for an unidentified municipality within a state (xx000), one is the code 00000 (unknown or outside Brazil), and one is a special code outside the analytical panel. The 26 unidentified-municipality codes have no assignable microregion and are excluded from territorial rankings. The 558 panel microregions are retained in the source file; observations flagged as unstable (instavel=1) are excluded from each period/sex comparison. Consequently, pairwise sample sizes vary by sex and comparison and are reported with each estimate. The six periods are 2000–04, 2005–09, 2010–14, 2015–19, 2020–21 (pandemic), and 2022–24.
 
 ### 2.2 Outcome
 
@@ -115,11 +115,15 @@ Brazilian microregions experienced a narrowing of the territorial distribution o
 
 ## Data and code availability
 
-The input data and reproducible analysis scripts are maintained in the EXPVIDA GitHub repository. The analysis branch for this version is `analise-spearman-espacial-2026-12`.
+The mortality and population inputs are derived from publicly available SIM/DATASUS and population-estimate sources. The derived microregional analytical file, adjacency data, statistical scripts, and outputs are archived in the EXPVIDA repository. For double-anonymous peer review, an anonymized repository link should be supplied at submission; the identifying repository link and branch should be disclosed after the review process. The versioned working copy for this manuscript is maintained in the `analise-spearman-espacial-2026-12` branch.
+
+## Ethics statement
+
+Ethics approval was not applicable because the study is a secondary analysis of publicly available, aggregated mortality and population data and contains no individually identifiable records.
 
 ## Declarations
 
-Author names, affiliations, funding, ethics statement, conflicts of interest, and contribution statements must be completed before submission.
+Funding, competing interests, author contributions, author names, affiliations, corresponding-author details, and ORCID identifiers must be confirmed on the separate title page and in the submission system before submission.
 
 ## References
 
