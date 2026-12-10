@@ -31,7 +31,7 @@ def paired_data(df,sex,p1,p2):
     return a.merge(b,on="codigo").dropna().sort_values("codigo").reset_index(drop=True)
 
 def make_partition(graph,eligible,k):
-    H=graph.copy(); H.add_nodes_from(eligible)
+    H=graph.subgraph(eligible).copy()
     components=sorted(nx.connected_components(H),key=lambda c:(-len(c),min(c)))
     isolates=[next(iter(c)) for c in components if len(c)==1]
     main=set().union(*(c for c in components if len(c)>1))
