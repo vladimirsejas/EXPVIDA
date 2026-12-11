@@ -65,7 +65,7 @@ def life_table_measures(mx: np.ndarray) -> dict[str, float]:
     return {"e0": e0, "e_dagger": float(ed_num)}
 
 
-def measure_from_cause_rates(flat_rates: np.ndarray, n_causes: int = 12) -> dict[str, float]:
+def measure_from_cause_rates(flat_rates: np.ndarray, n_causes: int = 13) -> dict[str, float]:
     """Interpret a flattened cause-major vector and calculate e0/e-dagger."""
     x = np.asarray(flat_rates, dtype=float)
     if x.ndim != 1 or x.size % n_causes:
