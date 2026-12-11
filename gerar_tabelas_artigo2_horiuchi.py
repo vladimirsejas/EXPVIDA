@@ -275,6 +275,10 @@ def run() -> None:
     _write_markdown_table3(table3_df)
     _write_markdown_supp_external(supp_external_df)
 
+    # Arquivos com os nomes esperados pelo montador do manuscrito.
+    (ROOT / "tab2.md").write_text((OUT / "TABELA2_HORIUCI.md").read_text(encoding="utf-8"), encoding="utf-8")
+    (ROOT / "tab3.md").write_text((OUT / "TABELA3_HORIUCI.md").read_text(encoding="utf-8"), encoding="utf-8")
+
     print(f"Arquivos gravados em: {OUT}")
     print("Maior erro absoluto de fechamento:", f"{audit_df['erro_fechamento'].abs().max():.12g}")
     print("Linhas de contribuições idade x causa:", len(age_df))
