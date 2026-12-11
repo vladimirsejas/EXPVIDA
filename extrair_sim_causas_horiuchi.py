@@ -23,7 +23,7 @@ SEXES = ("1", "2")
 
 def age_group_from_sim(raw: bytes) -> int | None:
     s = raw.decode("latin-1").strip()
-    if len(s) != 3 or not s.isdigit() or s[0] == "9":
+    if len(s) != 3 or not s.isdigit() or s[0] == "9" or s == "000":
         return None
     prefix, value = s[0], int(s[1:])
     if prefix in "0123":
@@ -135,7 +135,8 @@ def count_dbf(dbf: bytes) -> tuple[dict, dict]:
     valid, sex_missing = defaultdict(int), defaultdict(int)
     age_missing, both_missing = defaultdict(int), defaultdict(int)
     quality = {"total": 0, "sexo_ignorado": 0, "idade_ignorada": 0,
-               "ambos_ignorados": 0, "registros_completos": 0, "sem_causa": 0}
+               "idade_000_ignorada": 0, "ambos_ignorados": 0,
+               "registros_completos": 0, "sem_causa": 0}
 
     base = header_size
     for _ in range(n_records):
@@ -144,7 +145,10 @@ def count_dbf(dbf: bytes) -> tuple[dict, dict]:
         if dbf[base] != 0x2A:
             quality["total"] += 1
             sex_raw = dbf[base + s0:base + s1].strip().decode("latin-1")
-            age = age_group_from_sim(dbf[base + i0:base + i1])
+            age_raw = dbf[base + i0:base + i1].strip()
+            age = age_group_from_sim(age_raw)
+            if age_raw == b"000":
+                quality["idade_000_ignorada"] += 1
             cause = classify_cause(dbf[base + c0:base + c1])
             if cause == "sem_causa":
                 quality["sem_causa"] += 1
