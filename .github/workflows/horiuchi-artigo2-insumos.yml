@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 jobs:
@@ -101,3 +101,31 @@ jobs:
             tab2.md
             tab3.md
           retention-days: 14
+
+      - name: Versionar resultados reproduzíveis na branch de trabalho
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          DEST="resultados_artigo2_horiuchi_2008_2018"
+          mkdir -p "$DEST/SAIDA_HORIUCI_ARTIGO2"
+          cp IBGE2024_LAYOUT_INSPECAO.txt "$DEST/"
+          cp IBGE2024_TAXAS_POPULACAO_2008_2018.csv "$DEST/"
+          cp IBGE2024_AUDITORIA_2008_2018.csv "$DEST/"
+          cp IBGE2024_AX_2008_2018.csv "$DEST/"
+          cp IBGE2024_E0_2008_2018.csv "$DEST/"
+          cp IBGE2024_CONFERENCIA_AGREGACAO_UF_REGIAO.csv "$DEST/"
+          cp SIM_CAUSAS_2008_2018.csv "$DEST/"
+          cp SIM_QUALIDADE_2008_2018.csv "$DEST/"
+          cp SAIDA_HORIUCI_ARTIGO2/*.csv "$DEST/SAIDA_HORIUCI_ARTIGO2/"
+          cp SAIDA_HORIUCI_ARTIGO2/*.md "$DEST/SAIDA_HORIUCI_ARTIGO2/"
+          cp tab2.md tab3.md "$DEST/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST"
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteração nos resultados; branch já está atualizada."
+          else
+            git commit -m "Versionar resultados auditáveis das Tabelas 2 e 3"
+            git push origin "HEAD:$BRANCH_NAME"
+          fi
