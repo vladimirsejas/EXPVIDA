@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 YEARS = (2008, 2018)
-AGE_STARTS = [0, 1, *range(5, 90, 5), 90]
+AGE_STARTS = [0, 1, *range(5, 80, 5), 80]
 SEXES = ("1", "2")
 
 
@@ -38,15 +38,15 @@ def age_group_from_sim(raw: bytes) -> int | None:
         return 0
     if years < 5:
         return 1
-    if years >= 90:
-        return 90
+    if years >= 80:
+        return 80
     return (years // 5) * 5
 
 
 def classify_cause(raw: bytes) -> str:
     code = raw.decode("latin-1").strip().upper().replace(".", "").replace("-", "").replace(" ", "")
     if len(code) < 3 or not code[0].isalpha() or not code[1:3].isdigit():
-        return "outras"
+        return "sem_causa"
     letter, number = code[0], int(code[1:3])
     if letter in "ABO":
         return "infecciosas_gravidez"
@@ -135,7 +135,7 @@ def count_dbf(dbf: bytes) -> tuple[dict, dict]:
     valid, sex_missing = defaultdict(int), defaultdict(int)
     age_missing, both_missing = defaultdict(int), defaultdict(int)
     quality = {"total": 0, "sexo_ignorado": 0, "idade_ignorada": 0,
-               "ambos_ignorados": 0, "registros_completos": 0}
+               "ambos_ignorados": 0, "registros_completos": 0, "sem_causa": 0}
 
     base = header_size
     for _ in range(n_records):
@@ -146,6 +146,8 @@ def count_dbf(dbf: bytes) -> tuple[dict, dict]:
             sex_raw = dbf[base + s0:base + s1].strip().decode("latin-1")
             age = age_group_from_sim(dbf[base + i0:base + i1])
             cause = classify_cause(dbf[base + c0:base + c1])
+            if cause == "sem_causa":
+                quality["sem_causa"] += 1
             sex = sex_raw if sex_raw in SEXES else None
             if sex is None:
                 quality["sexo_ignorado"] += 1
