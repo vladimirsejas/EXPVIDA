@@ -57,15 +57,15 @@ O e† do Brasil caiu em todo o período, de 16,24 anos em 2000–2004 para 14,2
 
 Esperança de vida e dispersão da idade à morte em 2008 e 2018
 
-Entre 2008 e 2018, com a revisão de 2024, a esperança de vida do Brasil aumentou de 70,22 para 72,45 anos entre os homens (3,17%) e de 77,70 para 79,45 anos entre as mulheres (2,25%), e a dispersão da idade à morte diminuiu de 15,37 para 14,58 anos (−5,10%) e de 13,07 para 12,31 anos (−5,78%), respectivamente (Tabela 1), o que indica maior concentração dos óbitos nas idades avançadas. Todas as regiões ganharam esperança de vida e reduziram o e†, mas não no mesmo ritmo. Entre os homens, o maior ganho foi o do Sul (2,66 anos) e o menor, o do Nordeste (1,53), de modo que a diferença entre a maior e a menor esperança de vida regional aumentou de 0,72 para 1,74 ano; entre as mulheres, o maior ganho foi o do Norte (2,15) e o menor, o do Sudeste (1,58), e a diferença diminuiu de 1,13 para 0,80 ano. A diferença regional no e† diminuiu nos dois sexos: de 2,17 para 1,87 anos entre os homens e de 1,80 para 0,98 entre as mulheres. A redução do e† entre os homens foi de 0,56 ano no Norte a 1,18 no Centro-Oeste, e entre as mulheres, de 0,36 ano no Sul a 1,23 no Nordeste.
+Entre 2008 e 2018, com as taxas de mortalidade da revisão de 2024, a esperança de vida do Brasil aumentou de 70,26 para 72,49 anos entre os homens (3,18%) e de 77,75 para 79,50 anos entre as mulheres (2,25%). A dispersão da idade à morte diminuiu de 15,40 para 14,62 anos entre os homens (−5,11%) e de 13,11 para 12,35 anos entre as mulheres (−5,78%) (Tabela 1), o que indica maior concentração dos óbitos nas idades avançadas. Todas as regiões ganharam esperança de vida e reduziram o e†, mas não no mesmo ritmo. Entre os homens, o maior ganho foi o do Sul (2,66 anos) e o menor, o do Nordeste (1,54), de modo que a diferença entre a maior e a menor esperança de vida regional aumentou de 0,72 para 1,74 ano; entre as mulheres, o maior ganho foi o do Norte (2,16) e o menor, o do Sudeste (1,58), e a diferença diminuiu de 1,13 para 0,80 ano. A diferença regional no e† diminuiu nos dois sexos: de 2,19 para 1,87 anos entre os homens e de 1,80 para 0,98 entre as mulheres. A redução do e† entre os homens foi de 0,56 ano no Norte a 1,19 no Centro-Oeste, e entre as mulheres, de 0,36 ano no Sul a 1,23 no Nordeste.
 
-TABELA 1 – Esperança de vida ao nascer e dispersão da idade à morte, por sexo, Brasil e grandes regiões, 2008 e 2018 (revisão de 2024 do IBGE)
+TABELA 1 – Esperança de vida ao nascer (e₀) e dispersão da idade à morte (e†), por sexo, Brasil e grandes regiões, 2008 e 2018
 
 {T['tab1']}
 
 {FONTE24}
 
-Nota: variação percentual entre parênteses.
+Nota: variação percentual entre parênteses. O e† é uma estimativa agrupada calculada com força de mortalidade constante nas faixas etárias e grupo aberto 90+.
 
 Decomposição da esperança de vida ao nascer, 2008–2018
 
