@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 YEARS = (2008, 2018)
-AGE_STARTS = [0, 1, *range(5, 80, 5), 80]
+AGE_STARTS = [0, 1, *range(5, 90, 5), 90]
 SEXES = ("1", "2")
 
 
@@ -38,8 +38,8 @@ def age_group_from_sim(raw: bytes) -> int | None:
         return 0
     if years < 5:
         return 1
-    if years >= 80:
-        return 80
+    if years >= 90:
+        return 90
     return (years // 5) * 5
 
 
