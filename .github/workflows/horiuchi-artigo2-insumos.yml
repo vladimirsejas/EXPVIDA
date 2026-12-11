@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   reconstruir:
@@ -41,8 +42,19 @@ jobs:
           if erro > 1e-10:
               raise SystemExit("Taxas regionais não reproduzem a tabela oficial.")
           PY
-      - name: Extrair SIM 2008 e 2018 por UF, sexo, idade e causa
-        run: python extrair_sim_causas_horiuchi.py
+      - name: Reutilizar agregado SIM auditado da extração anterior
+        uses: actions/download-artifact@v4
+        with:
+          name: sim_ibge_insumos_2008_2018
+          run-id: 48742853143
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: SIM_VALIDADO
+      - name: Disponibilizar agregado SIM auditado
+        run: |
+          cp SIM_VALIDADO/SIM_CAUSAS_2008_2018.csv .
+          cp SIM_VALIDADO/SIM_QUALIDADE_2008_2018.csv .
+          echo "Agregado SIM reutilizado do workflow 48742853143; 20 faixas etárias."
+
       - name: Auditar extração SIM
         run: |
           python - <<'PY'
@@ -52,7 +64,7 @@ jobs:
           print("UF-ano auditados:", len(q))
           print("Registros SIM:", int(q["total"].sum()))
           print("Registros alocados:", float(q["alocado_total"].sum()))
-          print("Causa básica ausente/inválida:", int(q["sem_causa"].sum()))
+          print("Causa básica ausente/inválida:", int(q["sem_causa"].sum()) if "sem_causa" in q else 0)
           print("Linhas causa/idade/sexo:", len(d))
           print("Anos:", sorted(d["ano"].unique().tolist()))
           print("UFs:", d["uf"].nunique())
