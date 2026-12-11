@@ -15,6 +15,7 @@ on:
       - "tests/test_horiuchi_*.py"
       - "tests/test_life_table_measures.py"
       - "tests/test_sim_allocation_horiuchi.py"
+      - "tests/test_article2_table_layout.py"
 
 permissions:
   contents: read
@@ -45,4 +46,5 @@ jobs:
           tests/test_horiuchi_decomposition.py \
           tests/test_life_table_measures.py \
           tests/test_sim_allocation_horiuchi.py \
-          tests/test_horiuchi_table_builder.py
+          tests/test_horiuchi_table_builder.py \
+          tests/test_article2_table_layout.py
