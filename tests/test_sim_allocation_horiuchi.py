@@ -1,6 +1,6 @@
 import pytest
 
-from extrair_sim_causas_horiuchi import age_group_from_sim, redistribute_counts
+from extrair_sim_causas_horiuchi import age_group_from_sim, classify_cause, redistribute_counts
 
 
 def test_redistribution_preserves_total_and_known_cells():
@@ -27,3 +27,10 @@ def test_sim_age_codes_map_to_five_year_groups():
     assert age_group_from_sim(b"485") == 80
     assert age_group_from_sim(b"490") == 80
     assert age_group_from_sim(b"999") is None
+
+
+def test_missing_or_invalid_basic_cause_is_separate():
+    assert classify_cause(b"") == "sem_causa"
+    assert classify_cause(b"???") == "sem_causa"
+    assert classify_cause(b"R99") == "mal_definidas"
+    assert classify_cause(b"X85") == "agressoes"
