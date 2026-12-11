@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Monta o manuscrito final do Artigo 2 (Rebep) a partir do texto-base e das tabelas geradas dos CSVs.
-Entradas: base.txt (texto anterior), tab1.md, tab2.md, tab3.md, s1.md, s2.md. Saidas: artigo2_rebep_final.md e artigo2_suplementar.md"""
+Entradas: base.txt (texto anterior), tab1.md, tab2.md, tab3.md e s2.md. Saidas: artigo2_rebep_final.md e artigo2_suplementar.md"""
 import io
 
 L = io.open('base.txt', encoding='utf-8').read().split('\n')
@@ -16,14 +16,10 @@ decomp_met = ("As mudanças em e₀ e no e† entre dois momentos foram decompos
  "sem atribuir ao estudo de Calazans a utilização deste procedimento. O método supõe que a medida f (no caso, e₀ ou e†) é função de um vetor de taxas de mortalidade específicas por idade e causa, "
  "X = [x₁, x₂, …, xₙ], que muda continuamente entre os momentos t₁ e t₂. A diferença total é então a soma das contribuições de cada taxa:")
 decomp_met2 = ("em que cᵢ é a parte da mudança total produzida pela variação da i-ésima taxa, isto é, pela mortalidade de uma causa em um grupo etário. As integrais foram aproximadas numericamente em 50 passos. "
- "As decomposições foram feitas entre 2008 e 2018, o intervalo do estudo de referência, para o Brasil e as grandes regiões, por sexo, com a revisão de 2024 do IBGE e a estrutura de causas de referência, "
+ "As decomposições foram feitas entre 2008 e 2018, período selecionado para examinar mudanças por idade e causa no Brasil e nas grandes regiões, por sexo, com a revisão de 2024 do IBGE e a estrutura de causas definida neste estudo, "
  "e, para os homens, com as causas externas separadas em agressões, acidentes de transporte e demais causas externas. Em todas as decomposições examinadas, "
  "a soma das contribuições reproduziu a mudança observada com erro absoluto inferior a 0,0001 ano.")
 
-validacao = ("Não foi realizada reprodução numérica independente dos resultados de Calazans, Guimarães e Nepomuceno (2023). "
- "Os arquivos internos anteriormente apresentados como séries, tabelas de referência ou resultados dos autores não possuem procedência documental verificável e foram invalidados. "
- "A publicação é mantida exclusivamente como referência bibliográfica. As análises deste artigo devem ser entendidas como resultados próprios, calculados a partir das fontes oficiais identificadas neste manuscrito. "
- "Não se reivindica equivalência, reprodução ou validação externa em relação aos números daquela publicação.")
 
 ia = ("Uso de ferramentas de inteligência artificial\n\n"
  "Todas as escolhas e decisões deste trabalho são do autor: foi ele quem escolheu o tema, estabeleceu as diretrizes, definiu os caminhos da investigação e a forma do artigo, selecionou as fontes e os métodos, dirigiu e conferiu todas as análises, interpretou os resultados e definiu o conteúdo final do texto. "
@@ -38,11 +34,11 @@ resultados = f"""Resultados
 
 Especificações de correção da mortalidade
 
-A análise compara três especificações: revisão de 2013 do IBGE, revisão de 2024 do IBGE e ausência de correção. A comparação entre elas é parte da análise de sensibilidade do próprio estudo. Não se utiliza uma suposta reprodução numérica de Calazans et al., nem os antigos arquivos internos de cobertura ou tabelas atribuídos àqueles autores. Esses artefatos foram invalidados por ausência de procedência verificável.
+A análise compara três especificações: revisão de 2013 do IBGE, revisão de 2024 do IBGE e ausência de correção. A comparação entre elas constitui a análise de sensibilidade do próprio estudo.
 
 Desigualdade entre as grandes regiões, 2000–2024
 
-O Gráfico 1 mostra a diferença entre o maior e o menor valor regional de e₀ (painéis A e B) e de e† (painéis C e D), ano a ano, nas três versões da correção. Com a revisão de 2013, a desigualdade em e₀ cresce de forma quase linear de 2000 a 2019, de 4,92 para 5,85 anos entre os homens e de 4,50 para 5,27 entre as mulheres (valores anuais), reproduzindo o resultado central de Calazans, Guimarães e Nepomuceno (2023). A regularidade dessa linha merece atenção: tábuas projetadas tendem a produzir trajetórias suaves, e parte da tendência pode refletir as hipóteses da projeção, e não a mortalidade observada.
+O Gráfico 1 mostra a diferença entre o maior e o menor valor regional de e₀ (painéis A e B) e de e† (painéis C e D), ano a ano, nas três versões da correção. Com a revisão de 2013, a desigualdade em e₀ cresce de forma quase linear de 2000 a 2019, de 4,92 para 5,85 anos entre os homens e de 4,50 para 5,27 entre as mulheres (valores anuais),  A regularidade dessa linha merece atenção: tábuas projetadas tendem a produzir trajetórias suaves, e parte da tendência pode refletir as hipóteses da projeção, e não a mortalidade observada.
 
 GRÁFICO 1 – Diferença entre a maior e a menor esperança de vida ao nascer (e₀, painéis A e B) e dispersão da idade à morte (e†, painéis C e D) entre as grandes regiões, por sexo e versão da correção, Brasil, 2000–2024 (anos). A faixa cinza indica 2020–2021
 
@@ -52,7 +48,7 @@ GRÁFICO 1 – Diferença entre a maior e a menor esperança de vida ao nascer (
 
 Com a revisão de 2024, a trajetória de e₀ é outra. Entre os homens, a diferença cai de 2,64 anos em 2000 para 0,72 em 2008 e 0,71 em 2010, volta a subir até 1,74 em 2018, salta para 3,61 em 2020 e é de 1,67 em 2024 (valores anuais). Entre as mulheres, cai de 3,15 em 2000 para 0,63 em 2011, oscila entre 0,52 e 0,80 até 2019, sobe para 3,04 em 2020 e é de 0,50 em 2024. A versão sem correção segue o mesmo desenho geral, com níveis próximos aos da revisão de 2024 a partir de 2010. O Quadro S2 (material suplementar) apresenta os resultados por período (2000–2004, 2005–2009, 2010–2014, 2015–2019, 2020–2021 e 2022–2024), que são os valores usados no restante do texto, exceto onde indicado como anuais.
 
-O resultado tem, portanto, duas partes. Entre os homens, a diferença regional em e₀ na revisão de 2024 cai de 2,33 anos em 2000–2004 para 0,90 em 2005–2009, e sobe depois para 1,05, 1,66 e 1,72 nos períodos seguintes; no intervalo estudado por Calazans, Guimarães e Nepomuceno (2023), o aumento se mantém, de 0,72 ano em 2008 para 1,74 em 2018. O nível, porém, é cerca de um terço do obtido com a revisão de 2013 e o aumento parte de um mínimo histórico, depois de uma queda acentuada no início dos anos 2000. Entre as mulheres, o aumento de 2008 a 2018 não se confirma: a diferença passa de 1,13 para 0,80 ano, e desde 2010–2014 permanece entre 0,63 e 0,69 ano fora da pandemia. Na série completa, ambos os sexos terminam com desigualdade regional em e₀ menor do que no início, e o maior aumento isolado é o da pandemia, desfeito em grande parte até 2022.
+O resultado tem, portanto, duas partes. Entre os homens, a diferença regional em e₀ na revisão de 2024 cai de 2,33 anos em 2000–2004 para 0,90 em 2005–2009, e sobe depois para 1,05, 1,66 e 1,72 nos períodos seguintes; entre 2008 e 2018, o aumento se mantém, de 0,72 ano em 2008 para 1,74 em 2018. O nível, porém, é cerca de um terço do obtido com a revisão de 2013 e o aumento parte de um mínimo histórico, depois de uma queda acentuada no início dos anos 2000. Entre as mulheres, o aumento de 2008 a 2018 não se confirma: a diferença passa de 1,13 para 0,80 ano, e desde 2010–2014 permanece entre 0,63 e 0,69 ano fora da pandemia. Na série completa, ambos os sexos terminam com desigualdade regional em e₀ menor do que no início, e o maior aumento isolado é o da pandemia, desfeito em grande parte até 2022.
 
 Entre as 27 unidades da federação, o desvio-padrão de e₀ na revisão de 2024 segue o mesmo desenho: entre os homens, 1,43 ano em 2000–2004, 1,04 em 2005–2009, 1,06 em 2010–2014, 1,22 em 2015–2019, 1,50 na pandemia e 1,21 em 2022–2024; entre as mulheres, 1,50, 0,89, 0,81, 0,92, 1,51 e 1,03 ano. A amplitude entre unidades é bem maior do que entre regiões, o que indica que parte importante da desigualdade está dentro das próprias regiões.
 
@@ -113,14 +109,12 @@ Pandemia e período posterior
 {g(209, 213)}"""
 
 # ---------- discussão
-disc_e = ("A análise da dispersão da idade à morte qualifica esse resultado. Calazans, Guimarães e Nepomuceno (2023) haviam observado, entre 2008 e 2018, aumento da diferença regional na esperança de vida e diferenças praticamente constantes no e†. "
- "Neste estudo, com a revisão de 2024, a diferença regional em e₀ aumentou entre os homens (de 0,72 para 1,74 ano), mas a diferença em e† diminuiu nos dois sexos (de 2,17 para 1,87 anos entre os homens e de 1,80 para 0,98 entre as mulheres) e continuou a cair depois de 2018. "
- "A decomposição indica por quê: a violência de jovens elevou o e† no Norte e no Nordeste (agressões: +0,33 e +0,28 ano entre os homens) e o reduziu no Sudeste e no Sul (−0,13 e −0,11), mas esse efeito foi mais do que compensado por causas que reduziram a dispersão mais intensamente no Norte e no Nordeste, "
- "sobretudo as doenças respiratórias, as afecções perinatais e as doenças circulatórias. A diferença com o estudo de referência pode decorrer da correção adotada ou do cálculo do e†, que não foi reproduzido, e por isso não deve ser lida como contradição. "
- "O que os dados deste estudo indicam, de todo modo, é que a violência de jovens afetou o nível e, em menor grau, a dispersão, e que outros movimentos, sobretudo a redução da mortalidade infantil e respiratória nas regiões mais pobres, continuaram a aproximar as regiões na dispersão. "
- "Isso é compatível com a observação de Duarte et al. (2002) de que os ganhos de esperança de vida foram maiores onde os níveis iniciais eram mais baixos, e sugere que a convergência por ganhos em idades jovens e infantis e a divergência por mortes violentas de jovens adultos operam em direções opostas, com resultado líquido distinto conforme a medida.")
+disc_e = ("A análise da dispersão da idade à morte qualifica o resultado sobre o nível da sobrevivência. Com a revisão de 2024, a diferença regional em e₀ aumentou entre os homens de 2008 a 2018, enquanto a diferença em e† diminuiu nos dois sexos e continuou a cair depois de 2018. "
+ "A decomposição indica movimentos em direções opostas: a mortalidade por agressões elevou o e† no Norte e no Nordeste e o reduziu no Sudeste e no Sul, mas esse efeito foi mais do que compensado por causas que reduziram a dispersão mais intensamente no Norte e no Nordeste, "
+ "sobretudo doenças respiratórias, afecções perinatais e doenças circulatórias. Assim, a violência de jovens adultos ampliou desigualdades em componentes específicos da mortalidade masculina, enquanto mudanças em outras causas contribuíram para a aproximação regional da dispersão. "
+ "A coexistência desses movimentos mostra por que nível e dispersão da idade à morte precisam ser examinados conjuntamente, sem tratar uma medida como substituta da outra.")
 
-disc_lim = ("Algumas limitações devem ser consideradas. Primeiro, não foi realizada reprodução numérica independente do e† publicado por Calazans et al.; comparações preliminares baseadas em arquivos internos sem procedência foram invalidadas e não sustentam conclusões. "
+disc_lim = ("Algumas limitações devem ser consideradas. Primeiro, o estudo não tem como objetivo reproduzir numericamente resultados de outros trabalhos. "
  "Por isso, as conclusões sobre o nível se apoiam em e₀, e as sobre dispersão se limitam a comparações internas ao estudo; a construção e validação independente de tábuas por idade simples permanece uma etapa metodológica própria. "
  "Segundo, a desigualdade entre unidades da federação é bem maior do que entre regiões, o que indica que parte importante da desigualdade está dentro das regiões e merece análise própria. Terceiro, os dados de 2024 são preliminares. "
  "Quarto, as causas mal definidas e as mortes violentas de intenção indeterminada não foram redistribuídas; como a taxa total é a do IBGE, a queda das causas mal definidas aparece como contribuição positiva às demais medidas e, em parte, reflete melhora do registro. "
@@ -145,8 +139,8 @@ partes += L[:i_intro_obj] + [intro_final] + L[i_intro_obj + 1:i_dec + 2]       #
 partes += [decomp_met, '']
 partes += L[i_eq - 1:i_cj]                                                    # linha em branco + equação
 partes += [decomp_met2, '']
-partes += L[i_med:i_val + 2]                                                  # medidas de desigualdade ... "Validação" + em branco
-partes += [validacao, '', ia, '']
+partes += L[i_med:i_val]                                                      # medidas de desigualdade; exclui antiga seção de validação externa
+partes += [ia, '']
 partes += [resultados, '']
 partes += L[i_disc:i_a] + [disc_e, ''] + L[i_a + 2:i_b] + [disc_lim, ''] + L[i_cf:i_ia] + L[i_ref:]
 texto = '\n'.join(partes)
