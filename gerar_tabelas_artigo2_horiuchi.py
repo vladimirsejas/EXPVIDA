@@ -44,7 +44,7 @@ CAUSES = [
 ]
 TABLE2_GROUPS = [
     "infecciosas_gravidez", "perinatais", "circulatorias", "digestivas", "endocrinas",
-    "causas_externas", "neoplasias", "respiratorias", "mal_definidas", "outras", "todas_as_causas",
+    "causas_externas", "neoplasias", "respiratorias", "mal_definidas", "outras", "sem_causa", "todas_as_causas",
 ]
 CAUSE_LABELS = {
     "infecciosas_gravidez": "Doenças infecciosas e parasitárias, gravidez, parto e puerpério",
