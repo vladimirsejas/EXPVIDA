@@ -28,7 +28,7 @@ jobs:
         run: |
           python inspecionar_ibge_2024.py
           cat IBGE2024_LAYOUT_INSPECAO.txt
-      - name: Normalizar população e nMx IBGE em 18 faixas (80+)
+      - name: Normalizar população, nMx e nAx IBGE em 20 faixas (90+)
         run: python preparar_insumos_horiuchi.py
       - name: Extrair SIM 2008 e 2018 por UF, sexo, idade e causa
         run: python extrair_sim_causas_horiuchi.py
