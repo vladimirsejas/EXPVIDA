@@ -246,7 +246,7 @@ def _fmt_pt(value, decimals=4):
 
 def _write_markdown_table(df, groups, title, filename, measure):
     groups = [group for group in groups if group in set(df["grupo"].unique())]
-    md = [title, "", "Valores em anos; 2008–2018; revisão 2024 do IBGE; decomposição de Horiuchi, Wilmoth e Pletcher (2008), com 50 passos.", "",
+    md = ["Valores em anos; 2008–2018; revisão 2024 do IBGE; decomposição de Horiuchi, Wilmoth e Pletcher (2008), com 50 passos.", "",
           "| Sexo | Grupo | " + " | ".join(REGIONS) + " |",
           "|---|---|" + "---:|" * len(REGIONS)]
     for sex in SEXES:
