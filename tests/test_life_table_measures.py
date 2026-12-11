@@ -18,16 +18,16 @@ def test_lower_rates_increase_both_measures():
     assert b["e_dagger"] > a["e_dagger"]
 
 
-def test_age_structure_has_eighteen_groups_and_open_80_plus():
-    assert len(AGE_LABELS) == 18
+def test_age_structure_has_twenty_groups_and_open_90_plus():
+    assert len(AGE_LABELS) == 20
     assert AGE_LABELS[0] == "0"
-    assert AGE_LABELS[-1] == "80+"
+    assert AGE_LABELS[-1] == "90+"
 
 
 def test_invalid_rates_fail():
     with pytest.raises(ValueError):
-        life_table_measures(np.zeros(17))
-    bad = np.ones(18)
+        life_table_measures(np.zeros(19))
+    bad = np.ones(20)
     bad[0] = -0.1
     with pytest.raises(ValueError):
         life_table_measures(bad)
