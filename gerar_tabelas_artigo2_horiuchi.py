@@ -262,7 +262,7 @@ def _write_markdown_table(df, groups, title, filename, measure):
                 label = "Parâmetros intrafaixa da tábua (nAx; componente não atribuível a causas)"
             else:
                 label = CAUSE_LABELS[group]
-            md.append(f"| {sex} | {label} | " + " | ".join(vals) + " |")
+            md.append(f"| {sex.capitalize()} | {label} | " + " | ".join(vals) + " |")
     md.append("")
     md.append("Fonte: Ministério da Saúde, Sistema de Informações sobre Mortalidade (SIM/DATASUS), 2008 e 2018; IBGE, Projeções da População, revisão 2024.")
     if measure == "e0":
