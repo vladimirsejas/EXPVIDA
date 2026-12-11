@@ -1,5 +1,3 @@
-# Tabela 2 — contribuição das causas e dos parâmetros nAx para a variação de e₀
-
 Valores em anos; 2008–2018; revisão 2024 do IBGE; decomposição de Horiuchi, Wilmoth e Pletcher (2008), com 50 passos.
 
 | Sexo | Grupo | Norte | Nordeste | Sudeste | Sul | Centro-Oeste | Brasil |

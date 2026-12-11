@@ -1,5 +1,3 @@
-# Tabela 3 — contribuição dos grupos de causas para a variação de e†
-
 Valores em anos; 2008–2018; revisão 2024 do IBGE; decomposição de Horiuchi, Wilmoth e Pletcher (2008), com 50 passos.
 
 | Sexo | Grupo | Norte | Nordeste | Sudeste | Sul | Centro-Oeste | Brasil |
