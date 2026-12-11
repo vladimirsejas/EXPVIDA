@@ -24,8 +24,8 @@ def test_sim_age_codes_map_to_five_year_groups():
     assert age_group_from_sim(b"401") == 1
     assert age_group_from_sim(b"405") == 5
     assert age_group_from_sim(b"480") == 80
-    assert age_group_from_sim(b"485") == 80
-    assert age_group_from_sim(b"490") == 80
+    assert age_group_from_sim(b"485") == 85
+    assert age_group_from_sim(b"490") == 90
     assert age_group_from_sim(b"999") is None
 
 
