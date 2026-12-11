@@ -5,32 +5,27 @@ import io
 
 L = io.open('base.txt', encoding='utf-8').read().split('\n')
 g = lambda a, b: '\n'.join(L[a - 1:b])           # linhas a..b (1-indexadas)
-T = {k: io.open(k + '.md', encoding='utf-8').read().strip() for k in ['tab1', 'tab2', 'tab3', 's1', 's2']}
+T = {k: io.open(k + '.md', encoding='utf-8').read().strip() for k in ['tab1', 'tab2', 'tab3', 's2']}
 
-intro_final = ("Este artigo toma o estudo de Calazans, Guimarães e Nepomuceno (2023) como ponto de partida e entrega o mesmo conjunto de resultados, "
+intro_final = ("Este artigo dialoga com a literatura sobre desigualdades regionais de sobrevivência, incluindo Calazans, Guimarães e Nepomuceno (2023), sem reivindicar reprodução numérica daquele estudo. "
  "isto é, a esperança de vida ao nascer e a dispersão da idade à morte por região e sexo, e a decomposição de suas mudanças por idade e grupo de causas, "
- "com um procedimento próprio, descrito nos Métodos e confrontado com os valores publicados. Estende o estudo em três direções: no tempo, de 2000 a 2024; "
+ "com pergunta, dados e procedimentos próprios. A investigação estende o debate em três direções: no tempo, de 2000 a 2024; "
  "no território, do Brasil e das cinco grandes regiões às 27 unidades da federação; e no detalhamento das causas, com a separação de agressões, "
  "acidentes de transporte e covid-19. O objetivo é responder se a desigualdade territorial de sobrevivência no Brasil diminuiu ou aumentou entre 2000 e 2024, "
  "em que fases e por quais causas, no nível e na dispersão da idade à morte, e em que medida a resposta depende do tratamento dado aos óbitos não registrados.")
 
 decomp_met = ("As mudanças em e₀ e no e† entre dois momentos foram decompostas por grupo etário quinquenal e grupo de causas pelo método de mudança contínua de Horiuchi, Wilmoth e Pletcher (2008), "
- "o mesmo empregado no estudo de referência. O método supõe que a medida f (no caso, e₀ ou e†) é função de um vetor de taxas de mortalidade específicas por idade e causa, "
+ "sem atribuir ao estudo de Calazans a utilização deste procedimento. O método supõe que a medida f (no caso, e₀ ou e†) é função de um vetor de taxas de mortalidade específicas por idade e causa, "
  "X = [x₁, x₂, …, xₙ], que muda continuamente entre os momentos t₁ e t₂. A diferença total é então a soma das contribuições de cada taxa:")
 decomp_met2 = ("em que cᵢ é a parte da mudança total produzida pela variação da i-ésima taxa, isto é, pela mortalidade de uma causa em um grupo etário. As integrais foram aproximadas numericamente em 50 passos. "
  "As decomposições foram feitas entre 2008 e 2018, o intervalo do estudo de referência, para o Brasil e as grandes regiões, por sexo, com a revisão de 2024 do IBGE e a estrutura de causas de referência, "
  "e, para os homens, com as causas externas separadas em agressões, acidentes de transporte e demais causas externas. Em todas as decomposições examinadas, "
  "a soma das contribuições reproduziu a mudança observada com erro absoluto inferior a 0,0001 ano.")
 
-validacao = ("Para verificar se o procedimento reproduz os valores do estudo de referência, calcularam-se e₀ e e† para 2008 e 2018, por sexo, para o Brasil e as cinco regiões, com as taxas corrigidas pela revisão de 2013 do IBGE, "
- "e os valores foram comparados aos da Tabela 1 de Calazans, Guimarães e Nepomuceno (2023), sem nenhum ajuste para aproximá-los. A esperança de vida ao nascer foi reproduzida com diferença absoluta máxima de 0,08 ano em todas as 24 comparações. "
- "O e† apresentou diferenças sistemáticas, com valores inferiores aos publicados para os homens (de 0,43 a 0,89 ano) e diferenças entre −0,57 e +0,25 ano para as mulheres. "
- "Testaram-se cerca de vinte especificações alternativas do cálculo de e†, combinando a fórmula (vida restante média de quem morre no intervalo ou e(x) no início do intervalo), a extensão do grupo aberto pelo modelo de Kannisto "
- "e escolhas de tábua como a primeira faixa 0–4, o grupo final fechado e a idade final de 80 anos. Nenhuma reduziu a diferença máxima para menos de 0,64 ano, e as variantes que alteram o grupo final pioram também a reprodução de e₀. "
- "Como as diferenças persistem sob especificações razoáveis, é provável que decorram de detalhes do procedimento original não descritos no artigo, como a construção de tábuas por idade simples; "
- "o repositório que os autores indicam para os scripts estava vazio em 7 de dezembro de 2026, o que impediu a conferência direta. "
- "Por isso, os níveis de e† não são comparáveis aos publicados, e o e† é analisado aqui apenas por suas diferenças entre regiões e ao longo do tempo dentro deste estudo, calculado sempre pelo mesmo procedimento. "
- "As análises foram feitas em Python. O código e as tabelas de resultados serão disponibilizados em repositório público após a avaliação, e podem ser fornecidos aos editores durante o processo.")
+validacao = ("Não foi realizada reprodução numérica independente dos resultados de Calazans, Guimarães e Nepomuceno (2023). "
+ "Os arquivos internos anteriormente apresentados como séries, tabelas de referência ou resultados dos autores não possuem procedência documental verificável e foram invalidados. "
+ "A publicação é mantida exclusivamente como referência bibliográfica. As análises deste artigo devem ser entendidas como resultados próprios, calculados a partir das fontes oficiais identificadas neste manuscrito. "
+ "Não se reivindica equivalência, reprodução ou validação externa em relação aos números daquela publicação.")
 
 ia = ("Uso de ferramentas de inteligência artificial\n\n"
  "Todas as escolhas e decisões deste trabalho são do autor: foi ele quem escolheu o tema, estabeleceu as diretrizes, definiu os caminhos da investigação e a forma do artigo, selecionou as fontes e os métodos, dirigiu e conferiu todas as análises, interpretou os resultados e definiu o conteúdo final do texto. "
@@ -45,7 +40,7 @@ resultados = f"""Resultados
 
 Validação e escolha da correção
 
-Com a correção pela revisão de 2013 do IBGE, a mesma usada por Calazans, Guimarães e Nepomuceno (2023), a esperança de vida ao nascer foi reproduzida com diferença entre −0,08 e +0,01 ano nas 24 comparações (cinco regiões e Brasil, dois sexos, 2008 e 2018). Sem correção, as diferenças chegaram a 6,11 anos, o que confirma que o tratamento do sub-registro é decisivo para os níveis regionais (Quadro S1, no material suplementar).
+A revisão de 2013 do IBGE é examinada aqui como uma especificação de correção da mortalidade, em contraste com a revisão de 2024 e com os dados sem correção. Não se trata de reprodução dos resultados de Calazans, Guimarães e Nepomuceno (2023), nem de comparação numérica com tabelas atribuídas àquela publicação.
 
 Reproduzir o estudo, porém, não garante que a correção usada nele seja a mais adequada. O diagnóstico de cobertura mostra que a revisão de 2013 produz valores implausíveis com frequência: em 1.028 das 4.950 combinações de unidade, sexo, ano e faixa etária (21%), o SIM registraria mais mortes do que a tábua admite (897 casos com cobertura acima de 1,05) ou menos da metade (131 casos). Nas cinco grandes regiões, 138 dos 167 casos implausíveis (83%) ocorrem no Sul e no Sudeste. Para os homens do Sudeste, a cobertura implícita passa de 0,93 em 2000 para 1,07 em 2010 e 1,17 em 2024; no Sul, de 0,96 para 1,09 e 1,17. Em outras palavras, a revisão de 2013 subestima a mortalidade do Sul e do Sudeste, o que eleva artificialmente a esperança de vida dessas regiões e amplia a distância em relação ao Norte e ao Nordeste.
 
@@ -131,8 +126,8 @@ disc_e = ("A análise da dispersão da idade à morte qualifica esse resultado. 
  "O que os dados deste estudo indicam, de todo modo, é que a violência de jovens afetou o nível e, em menor grau, a dispersão, e que outros movimentos, sobretudo a redução da mortalidade infantil e respiratória nas regiões mais pobres, continuaram a aproximar as regiões na dispersão. "
  "Isso é compatível com a observação de Duarte et al. (2002) de que os ganhos de esperança de vida foram maiores onde os níveis iniciais eram mais baixos, e sugere que a convergência por ganhos em idades jovens e infantis e a divergência por mortes violentas de jovens adultos operam em direções opostas, com resultado líquido distinto conforme a medida.")
 
-disc_lim = ("Algumas limitações devem ser consideradas. Primeiro, o e† não pôde ser reproduzido: cerca de vinte especificações da tábua de vida e da fórmula foram testadas e nenhuma reduziu a diferença máxima para menos de 0,64 ano. "
- "Por isso, as conclusões sobre o nível se apoiam em e₀, e as sobre dispersão se limitam a comparações internas ao estudo; replicá-las com tábuas por idade simples é o passo seguinte. "
+disc_lim = ("Algumas limitações devem ser consideradas. Primeiro, não foi realizada reprodução numérica independente do e† publicado por Calazans et al.; comparações preliminares baseadas em arquivos internos sem procedência foram invalidadas e não sustentam conclusões. "
+ "Por isso, as conclusões sobre o nível se apoiam em e₀, e as sobre dispersão se limitam a comparações internas ao estudo; a construção e validação independente de tábuas por idade simples permanece uma etapa metodológica própria. "
  "Segundo, a desigualdade entre unidades da federação é bem maior do que entre regiões, o que indica que parte importante da desigualdade está dentro das regiões e merece análise própria. Terceiro, os dados de 2024 são preliminares. "
  "Quarto, as causas mal definidas e as mortes violentas de intenção indeterminada não foram redistribuídas; como a taxa total é a do IBGE, a queda das causas mal definidas aparece como contribuição positiva às demais medidas e, em parte, reflete melhora do registro. "
  "A verificação aqui feita, restrita a homens de 15 a 29 anos, mostra que a queda das causas mal definidas não explica a elevação da participação das agressões no Norte e no Nordeste, mas não elimina a possibilidade de que parte dos homicídios esteja registrada como intenção indeterminada, "
@@ -166,12 +161,6 @@ io.open('artigo2_rebep_final.md', 'w', encoding='utf-8').write(texto)
 sup = f"""Material suplementar
 
 Convergência interrompida: violência, pandemia e desigualdades regionais na esperança de vida no Brasil, 2000–2024
-
-QUADRO S1 – Diferença entre os valores aqui calculados e os de Calazans, Guimarães e Nepomuceno (2023), Brasil e grandes regiões, 2008 e 2018 (anos; 24 comparações por linha)
-
-{T['s1']}
-
-{FONTE}
 
 QUADRO S2 – Diferença entre a maior e a menor esperança de vida ao nascer (e₀) e dispersão da idade à morte (e†) entre as grandes regiões, por sexo, versão da correção e período (anos)
 
