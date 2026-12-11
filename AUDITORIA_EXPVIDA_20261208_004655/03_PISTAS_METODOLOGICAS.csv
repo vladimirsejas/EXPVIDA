@@ -430,4 +430,3 @@ PACOTE_FONTES_H10\divergencia_modelo.py;18;obitos(i) ~ Poisson( E(i) * exp(mu + 
 PACOTE_FONTES_H10\divergencia_modelo.py;20;tau e o desvio-padrao, entre microrregioes, do log da razao de risco REAL (sem o acaso de Poisson):
 PACOTE_FONTES_H10\divergencia_modelo.py;74;# ------------------------------------------------------------------ modelo Poisson-lognormal
 
-# ERRATA: a referência a calazans_ampliacao.py foi retirada por não haver arquivo-fonte verificável; a antiga atribuição dos resultados a Calazans foi invalidada. Ver AVISO_ESTRUTURA_CALAZANS_INVALIDADA.md.
