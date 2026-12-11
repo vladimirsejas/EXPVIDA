@@ -78,7 +78,7 @@ respiratórias; mal definidas; outras.
 5. python gerar_tabelas_artigo2_horiuchi.py
 
 Os arquivos finais são gravados em SAIDA_HORIUCI_ARTIGO2/:
-- TABELA2_HORIUCI.md e TABELA2_HORIUCI_E0.csv;
+- TABELA2_HORIUCI.md e TABELA2_HORIUCI_E0.csv;\n- tab2.md (cópia no nome esperado por montar_artigo2.py);
 - TABELA3_HORIUCI.md e TABELA3_HORIUCI_EXTERNAS_HOMENS_E0.csv;
 - TABELA_SUPLEMENTAR_EDAGGER_HORIUCI.md e .csv;
 - CONTRIBUICOES_HORIUCI_IDADE_CAUSA.csv;
