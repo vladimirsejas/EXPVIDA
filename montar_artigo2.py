@@ -7,11 +7,9 @@ L = io.open('base.txt', encoding='utf-8').read().split('\n')
 g = lambda a, b: '\n'.join(L[a - 1:b])           # linhas a..b (1-indexadas)
 T = {k: io.open(k + '.md', encoding='utf-8').read().strip() for k in ['tab1', 'tab2', 'tab3', 's2']}
 
-intro_final = ("Este artigo dialoga com a literatura sobre desigualdades regionais de sobrevivência, incluindo Calazans, Guimarães e Nepomuceno (2023), sem reivindicar reprodução numérica daquele estudo. "
- "isto é, a esperança de vida ao nascer e a dispersão da idade à morte por região e sexo, e a decomposição de suas mudanças por idade e grupo de causas, "
- "com pergunta, dados e procedimentos próprios. A investigação estende o debate em três direções: no tempo, de 2000 a 2024; "
- "no território, do Brasil e das cinco grandes regiões às 27 unidades da federação; e no detalhamento das causas, com a separação de agressões, "
- "acidentes de transporte e covid-19. O objetivo é responder se a desigualdade territorial de sobrevivência no Brasil diminuiu ou aumentou entre 2000 e 2024, "
+intro_final = ("Este artigo investiga a evolução das desigualdades territoriais de sobrevivência no Brasil, em diálogo com estudos anteriores sobre diferenciais regionais de mortalidade, entre eles Calazans, Guimarães e Nepomuceno (2023). "
+ "Não reivindica reprodução numérica daquele estudo. A contribuição própria está em examinar o período de 2000 a 2024; ampliar a análise das cinco grandes regiões para as 27 unidades da federação; "
+ "e detalhar grupos de causas, incluindo agressões, acidentes de transporte e covid-19. O objetivo é responder se a desigualdade territorial de sobrevivência no Brasil diminuiu ou aumentou, "
  "em que fases e por quais causas, no nível e na dispersão da idade à morte, e em que medida a resposta depende do tratamento dado aos óbitos não registrados.")
 
 decomp_met = ("As mudanças em e₀ e no e† entre dois momentos foram decompostas por grupo etário quinquenal e grupo de causas pelo método de mudança contínua de Horiuchi, Wilmoth e Pletcher (2008), "
@@ -38,13 +36,9 @@ FONTE24 = "Fonte: Ministério da Saúde, Sistema de Informações sobre Mortalid
 
 resultados = f"""Resultados
 
-Validação e escolha da correção
+Especificações de correção da mortalidade
 
-A revisão de 2013 do IBGE é examinada aqui como uma especificação de correção da mortalidade, em contraste com a revisão de 2024 e com os dados sem correção. Não se trata de reprodução dos resultados de Calazans, Guimarães e Nepomuceno (2023), nem de comparação numérica com tabelas atribuídas àquela publicação.
-
-Reproduzir o estudo, porém, não garante que a correção usada nele seja a mais adequada. O diagnóstico de cobertura mostra que a revisão de 2013 produz valores implausíveis com frequência: em 1.028 das 4.950 combinações de unidade, sexo, ano e faixa etária (21%), o SIM registraria mais mortes do que a tábua admite (897 casos com cobertura acima de 1,05) ou menos da metade (131 casos). Nas cinco grandes regiões, 138 dos 167 casos implausíveis (83%) ocorrem no Sul e no Sudeste. Para os homens do Sudeste, a cobertura implícita passa de 0,93 em 2000 para 1,07 em 2010 e 1,17 em 2024; no Sul, de 0,96 para 1,09 e 1,17. Em outras palavras, a revisão de 2013 subestima a mortalidade do Sul e do Sudeste, o que eleva artificialmente a esperança de vida dessas regiões e amplia a distância em relação ao Norte e ao Nordeste.
-
-Com a revisão de 2024, que incorpora dois censos, os casos implausíveis caem para 69 (1,4%). Metade deles (33) está em 2024, ano de dados ainda preliminares, e 26 estão entre 2000 e 2004; entre as unidades da federação, concentram-se no Maranhão (15), no Distrito Federal (8) e no Rio Grande do Norte (6). Para os homens, a cobertura implícita fica entre 0,94 e 1,05 no Sul e no Sudeste nos anos mostrados, e no Norte e no Nordeste sobe de 0,66 e 0,68 em 2000 para 0,98 e 1,00 em 2024. Esse padrão é coerente com a melhora do registro de óbitos descrita por Lima e Queiroz (2014) e por Queiroz et al. (2017). Por essas razões, a revisão de 2024 foi tomada como correção principal e a de 2013 é apresentada para comparação com o estudo de referência. Há uma ressalva: como a revisão de 2024 foi construída com os próprios registros de óbitos e com os censos, uma cobertura próxima de 1 é em parte consequência do método, e não uma verificação independente.
+A análise compara três especificações: revisão de 2013 do IBGE, revisão de 2024 do IBGE e ausência de correção. A comparação entre elas é parte da análise de sensibilidade do próprio estudo. Não se utiliza uma suposta reprodução numérica de Calazans et al., nem os antigos arquivos internos de cobertura ou tabelas atribuídos àqueles autores. Esses artefatos foram invalidados por ausência de procedência verificável.
 
 Desigualdade entre as grandes regiões, 2000–2024
 
