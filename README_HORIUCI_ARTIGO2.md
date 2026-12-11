@@ -73,7 +73,7 @@ Gravadas em `SAIDA_HORIUCI_ARTIGO2/`:
 - `AUDITORIA_FECHAMENTO_HORIUCI.csv`;
 - `MEDIDAS_ENDPOINTES_2008_2018.csv`.
 
-Também são escritos `tab2.md` e `tab3.md` na raiz, com os nomes esperados pelo montador do manuscrito.
+Na raiz ficam `tab1.md`, `tab2.md` e `tab3.md`, prontos para o montador do manuscrito. O gráfico por idade e causa é produzido em `results/grafico2_artigo2.png` pelo script `gerar_grafico2_artigo2.py`.
 
 ## Critérios de aceitação
 
