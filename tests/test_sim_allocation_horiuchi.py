@@ -1,0 +1,28 @@
+import pytest
+
+from extrair_sim_causas_horiuchi import age_group_from_sim, redistribute_counts
+
+
+def test_redistribution_preserves_total_and_known_cells():
+    valid = {
+        ("1", 0, "outras"): 80, ("2", 0, "outras"): 20,
+        ("1", 5, "circulatorias"): 30, ("2", 5, "circulatorias"): 70,
+    }
+    out = redistribute_counts(
+        valid,
+        {(0, "outras"): 10},
+        {("1", "circulatorias"): 5},
+        {"outras": 5},
+    )
+    assert sum(out.values()) == pytest.approx(220)
+    assert out[("1", 0, "outras")] >= 80
+    assert out[("2", 0, "outras")] >= 20
+
+
+def test_sim_age_codes_map_to_five_year_groups():
+    assert age_group_from_sim(b"400") == 0
+    assert age_group_from_sim(b"401") == 1
+    assert age_group_from_sim(b"405") == 5
+    assert age_group_from_sim(b"485") == 85
+    assert age_group_from_sim(b"490") == 90
+    assert age_group_from_sim(b"999") is None
