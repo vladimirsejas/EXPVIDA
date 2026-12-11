@@ -12,13 +12,14 @@ intro_final = ("Este artigo investiga a evolução das desigualdades territoriai
  "e detalhar grupos de causas, incluindo agressões, acidentes de transporte e covid-19. O objetivo é responder se a desigualdade territorial de sobrevivência no Brasil diminuiu ou aumentou, "
  "em que fases e por quais causas, no nível e na dispersão da idade à morte, e em que medida a resposta depende do tratamento dado aos óbitos não registrados.")
 
-decomp_met = ("As mudanças em e₀ e no e† entre dois momentos foram decompostas por grupo etário quinquenal e grupo de causas pelo método de mudança contínua de Horiuchi, Wilmoth e Pletcher (2008), "
- "O método supõe que a medida f (no caso, e₀ ou e†) é função de um vetor de taxas de mortalidade específicas por idade e causa, "
- "X = [x₁, x₂, …, xₙ], que muda continuamente entre os momentos t₁ e t₂. A diferença total é então a soma das contribuições de cada taxa:")
-decomp_met2 = ("em que cᵢ é a parte da mudança total produzida pela variação da i-ésima taxa, isto é, pela mortalidade de uma causa em um grupo etário. As integrais foram aproximadas numericamente em 50 passos. "
- "As decomposições foram feitas entre 2008 e 2018, período selecionado para examinar mudanças por idade e causa no Brasil e nas grandes regiões, por sexo, com a revisão de 2024 do IBGE e a estrutura de causas definida neste estudo, "
- "e, para os homens, com as causas externas separadas em agressões, acidentes de transporte e demais causas externas. Em todas as decomposições examinadas, "
- "a soma das contribuições reproduziu a mudança observada com erro absoluto inferior a 0,0001 ano.")
+decomp_met = ("As mudanças em e₀ e no e† entre 2008 e 2018 foram decompostas pelo método de Horiuchi, Wilmoth e Pletcher (2008), com 50 passos e diferenças finitas centradas. "
+ "Para e₀, o vetor de decomposição reúne as taxas nMx específicas por idade e causa, derivadas das taxas totais do IBGE e das participações por causa no SIM, e os parâmetros nAx dos 19 intervalos fechados da tábua. "
+ "A contribuição da mudança em nAx é apresentada separadamente, pois representa alteração da distribuição das mortes dentro dos intervalos etários, e não uma causa de óbito. "
+ "Para e†, a função é calculada como a integral da idade à morte ponderada pela distribuição de óbitos, assumindo força de mortalidade constante dentro de cada faixa etária e grupo aberto 90+.")
+decomp_met2 = ("A trajetória entre 2008 e 2018 é linear no vetor de taxas e, para e₀, também nos parâmetros nAx. "
+ "A soma das contribuições por causa e do componente nAx reproduz a mudança oficial de e₀ do IBGE; para e†, a soma das contribuições por causa reproduz a mudança da medida calculada sob a convenção agrupada descrita acima. "
+ "Em todas as decomposições, o erro absoluto de fechamento foi inferior a 0,0001 ano. "
+ "Para os homens, as causas externas foram adicionalmente separadas em agressões, acidentes de transporte e demais causas externas.")
 
 
 ia = ("Uso de ferramentas de inteligência artificial\n\n"
