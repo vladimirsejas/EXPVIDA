@@ -30,6 +30,17 @@ jobs:
           cat IBGE2024_LAYOUT_INSPECAO.txt
       - name: Normalizar população, nMx e nAx IBGE em 20 faixas (90+)
         run: python preparar_insumos_horiuchi.py
+      - name: Confirmar concordância das taxas regionais IBGE
+        run: |
+          python - <<'PY'
+          import pandas as pd
+          x = pd.read_csv("IBGE2024_CONFERENCIA_AGREGACAO_UF_REGIAO.csv", sep=";")
+          erro = x["diferenca_abs"].abs().max()
+          print("Linhas comparadas:", len(x))
+          print("Diferença absoluta máxima UF ponderada vs região IBGE:", f"{erro:.3e}")
+          if erro > 1e-10:
+              raise SystemExit("Taxas regionais não reproduzem a tabela oficial.")
+          PY
       - name: Extrair SIM 2008 e 2018 por UF, sexo, idade e causa
         run: python extrair_sim_causas_horiuchi.py
       - name: Auditar extração SIM
