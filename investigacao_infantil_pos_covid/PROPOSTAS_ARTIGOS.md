@@ -12,7 +12,7 @@ Decisão: **não é viável hoje**; só depois de baixar SIH/SUS.
 
 Pergunta: a mortalidade de 1 a 14 anos voltou ao patamar anterior de modo desigual entre territórios? Hipóteses H1 a H3. Método: taxas por faixa e UF, razão 2022-2024/2015-2019, depois Poisson multinível com microrregião, Moran e LISA, sensibilidade ao denominador do Censo 2022. Resultados preliminares: razão de 0,85 (CE) a 1,32 (RR), I² = 77% entre UFs; cinco UFs significativamente acima de 1.
 Notas: originalidade 6; relevância 8; qualidade dos dados 6 (SIM é bom, mas denominador de 2022 em dúvida e janelas curtas); viabilidade 8, usa dados que já estão no EXPVIDA; robustez 5 (precisa testar o denominador e usar séries anuais); contribuição 6; RESS 8; internacional 5.
-Decisão: **o mais viável**. Fortalecer com série anual (arquivos CALAZANS ou novo SIM), checagem do denominador e busca em SciELO/LILACS.
+Decisão: **o mais viável**. Fortalecer com série anual obtida diretamente do SIM e documentada por arquivos de origem, checagem do denominador e busca em SciELO/LILACS. Não utilizar arquivos ou séries anteriormente atribuídos a Calazans, pois essa atribuição foi invalidada por falta de procedência.
 
 ## Artigo C: Fatores ambientais, climáticos e epidemiológicos na saúde respiratória infantil pós-pandemia
 
