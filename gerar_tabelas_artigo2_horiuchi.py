@@ -40,7 +40,7 @@ SEX_CODE = {"1": "homens", "2": "mulheres", "homens": "homens", "mulheres": "mul
 CAUSES = [
     "infecciosas_gravidez", "perinatais", "circulatorias", "digestivas", "endocrinas",
     "agressoes", "transporte", "externas_demais", "neoplasias", "respiratorias",
-    "mal_definidas", "outras",
+    "mal_definidas", "outras", "sem_causa",
 ]
 TABLE2_GROUPS = [
     "infecciosas_gravidez", "perinatais", "circulatorias", "digestivas", "endocrinas",
@@ -57,6 +57,7 @@ CAUSE_LABELS = {
     "respiratorias": "Doenças do aparelho respiratório",
     "mal_definidas": "Causas mal definidas",
     "outras": "Outras causas",
+    "sem_causa": "Causa básica ausente ou inválida",
     "todas_as_causas": "Todas as causas",
 }
 
