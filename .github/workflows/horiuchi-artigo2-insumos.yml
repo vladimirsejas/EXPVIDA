@@ -1,4 +1,4 @@
-name: Artigo 2 — extrair insumos 2008 e 2018
+name: Artigo 2 — extrair insumos e gerar Tabelas 2 e 3
 
 on:
   push:
@@ -12,9 +12,9 @@ permissions:
   contents: read
 
 jobs:
-  extrair:
+  reconstruir:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,33 +24,54 @@ jobs:
           python-version: "3.12"
       - name: Dependências
         run: python -m pip install --upgrade pip numpy pandas openpyxl
-      - name: Inspecionar fontes oficiais IBGE — revisão 2024
+      - name: Baixar e inspecionar fontes oficiais IBGE — revisão 2024
         run: |
           python inspecionar_ibge_2024.py
           cat IBGE2024_LAYOUT_INSPECAO.txt
+      - name: Normalizar população e nMx IBGE em 18 faixas (80+)
+        run: python preparar_insumos_horiuchi.py
       - name: Extrair SIM 2008 e 2018 por UF, sexo, idade e causa
         run: python extrair_sim_causas_horiuchi.py
-      - name: Conferir totais da extração
+      - name: Auditar extração SIM
         run: |
           python - <<'PY'
           import pandas as pd
           q = pd.read_csv("SIM_QUALIDADE_2008_2018.csv", sep=";")
           d = pd.read_csv("SIM_CAUSAS_2008_2018.csv", sep=";")
           print("UF-ano auditados:", len(q))
-          print("Registros SIM:", q["total"].sum())
-          print("Registros alocados:", q["alocado_total"].sum())
+          print("Registros SIM:", int(q["total"].sum()))
+          print("Registros alocados:", float(q["alocado_total"].sum()))
+          print("Causa básica ausente/inválida:", int(q["sem_causa"].sum()))
           print("Linhas causa/idade/sexo:", len(d))
           print("Anos:", sorted(d["ano"].unique().tolist()))
           print("UFs:", d["uf"].nunique())
+          print("Faixas:", sorted(d["idade_inicio"].unique().tolist()))
           PY
-      - name: Guardar insumos e inspeção
+      - name: Gerar Tabelas 2 e 3 e auditorias
+        run: python gerar_tabelas_artigo2_horiuchi.py
+      - name: Mostrar tabelas e fechamento
+        run: |
+          cat SAIDA_HORIUCI_ARTIGO2/TABELA2_HORIUCI.md
+          cat SAIDA_HORIUCI_ARTIGO2/TABELA3_HORIUCI.md
+          cat SAIDA_HORIUCI_ARTIGO2/TABELA_SUPLEMENTAR_EXTERNAS_HOMENS_E0.md
+          python - <<'PY'
+          import pandas as pd
+          a = pd.read_csv("SAIDA_HORIUCI_ARTIGO2/AUDITORIA_FECHAMENTO_HORIUCI.csv", sep=";")
+          print("AUDITORIA DE FECHAMENTO")
+          print(a.to_string(index=False))
+          print("ERRO ABSOLUTO MÁXIMO:", a["erro_fechamento"].abs().max())
+          PY
+      - name: Guardar dados, tabelas e auditorias
         uses: actions/upload-artifact@v4
         with:
-          name: insumos-artigo2-horiuchi-2008-2018
+          name: tabelas-artigo2-horiuchi-2008-2018
           path: |
             IBGE2024_LAYOUT_INSPECAO.txt
-            projecoes_2024_tab1_idade_simples.xlsx
-            projecoes_2024_tab5_tabuas_mortalidade.xlsx
+            IBGE2024_TAXAS_POPULACAO_2008_2018.csv
+            IBGE2024_AUDITORIA_2008_2018.csv
             SIM_CAUSAS_2008_2018.csv
             SIM_QUALIDADE_2008_2018.csv
+            SAIDA_HORIUCI_ARTIGO2/
+            tab2.md
+            tab3.md
           retention-days: 14
