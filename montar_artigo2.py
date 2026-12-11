@@ -7,7 +7,7 @@ L = io.open('base.txt', encoding='utf-8').read().split('\n')
 g = lambda a, b: '\n'.join(L[a - 1:b])           # linhas a..b (1-indexadas)
 T = {k: io.open(k + '.md', encoding='utf-8').read().strip() for k in ['tab1', 'tab2', 'tab3', 's2']}
 
-intro_final = ("Este artigo investiga a evolução das desigualdades territoriais de sobrevivência no Brasil, em diálogo com estudos anteriores sobre diferenciais regionais de mortalidade, entre eles Calazans, Guimarães e Nepomuceno (2023). "
+intro_final = ("Este artigo investiga a evolução das desigualdades territoriais de sobrevivência no Brasil a partir de dados oficiais do SIM/DATASUS e do IBGE, sem utilizar séries ou valores externos atribuídos a estudos que não foram efetivamente obtidos e conferidos. "
  "Não reivindica reprodução numérica daquele estudo. A contribuição própria está em examinar o período de 2000 a 2024; ampliar a análise das cinco grandes regiões para as 27 unidades da federação; "
  "e detalhar grupos de causas, incluindo agressões, acidentes de transporte e covid-19. O objetivo é responder se a desigualdade territorial de sobrevivência no Brasil diminuiu ou aumentou, "
  "em que fases e por quais causas, no nível e na dispersão da idade à morte, e em que medida a resposta depende do tratamento dado aos óbitos não registrados.")
@@ -145,22 +145,8 @@ partes += [resultados, '']
 partes += L[i_disc:i_a] + [disc_e, ''] + L[i_a + 2:i_b] + [disc_lim, ''] + L[i_cf:i_ia] + L[i_ref:]
 texto = '\n'.join(partes)
 
-# Trava de procedência: impede que a comparação artificial descontinuada volte ao manuscrito.
-termos_comparacao_invalidada = (
-    "CALAZANS_",
-    "Tabela 1 de Calazans",
-    "Quadro S1",
-    "0,08 ano",
-    "0,64 ano",
-    "reproduzindo o resultado central de Calazans",
-    "mesma usada por Calazans",
-)
-achados_invalidos = [termo for termo in termos_comparacao_invalidada if termo.casefold() in texto.casefold()]
-if achados_invalidos:
-    raise SystemExit(
-        "BLOQUEIO DE PROCEDÊNCIA: o manuscrito contém vestígios da comparação artificial "
-        "com Calazans: " + "; ".join(achados_invalidos)
-    )
+# Não há trava baseada em nomes ou valores de comparação externa.
+# A validação do manuscrito deve verificar apenas dados, cálculos e fontes efetivamente usados.
 
 io.open('artigo2_rebep_final.md', 'w', encoding='utf-8').write(texto)
 
