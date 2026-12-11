@@ -9,7 +9,7 @@ externo descartado e não reutiliza antigos arquivos de contribuição.
 - horiuchi_decomposition.py: integração numérica das contribuições de cada taxa
   específica por idade e causa pelo método de mudança contínua de Horiuchi,
   Wilmoth e Pletcher (2008).
-- life_table_measures.py: cálculo de e0 e e-dagger a partir de 20 faixas etárias:
+- life_table_measures.py: cálculo de e0 e e-dagger a partir de 18 faixas etárias:
   0, 1–4, 5–9, ..., 85–89 e 90+.
 - extrair_sim_causas_horiuchi.py: baixa novamente os microdados SIM de 2008 e
   2018 e grava apenas contagens agregadas por UF, sexo, idade e causa.
