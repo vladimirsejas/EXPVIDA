@@ -6,7 +6,7 @@ MUNICIPIOS_INDICADORES.csv;SIM + IBGE/IDHM (derivado);janela agregada;municipio;
 CNES_EQUIPES_MUNICIPIO.csv;CNES/DATASUS;2010-2024 (a confirmar);municipio x tipo de equipe;equipes;nao se aplica;oferta de APS por municipio;log mostra equipes com data de desativacao; cobertura anual a conferir;lido (cabecalho), nao analisado
 IBGE_SOCIOECONOMICO_MUNICIPIOS.csv;IBGE;varios;municipio;indicadores socioeconomicos;nao verificado;vulnerabilidade, renda;nao aberto nesta rodada (248 MB);nao
 CENSO2022_SOCIO_MUNICIPIOS.csv e CENSO2022_COMPACTO.csv;IBGE Censo 2022;2022;municipio;variaveis do Censo;nao verificado;denominador e saneamento;nao abertos (678 MB e 33 MB);nao
-CALAZANS_CAUSAS_ANUAL.csv;SIM (projeto Calazans);anual;nao verificado;causas por ano;nao verificado;serie anual por causa;857 MB, acima do limite de copia; nao aberto;nao (possivel fonte de serie anual)
-CALAZANS_SERIE_ANUAL.csv;SIM (projeto Calazans);anual;nao verificado;serie anual;nao verificado;resolucao anual de ondas;copiado, nao analisado;nao
 VIOLENCIA_ANUAL_MUNICIPIO.csv;SIM (homicidio por ocorrencia);anual;municipio;homicidios;nao verificado;violencia contra criancas;nao aberto;nao
 SIH/SUS, SIA, SINAN, SIVEP-Gripe, SI-PNI, SISAB, SINASC, PeNSE, INEP, INMET, INPE;nao existem no EXPVIDA;-;-;-;-;-;ver LACUNAS_DADOS.md;nao
+
+# AVISO: antigas linhas CALAZANS_* removidas por erro de procedência; consultar AVISO_ESTRUTURA_CALAZANS_INVALIDADA.md
