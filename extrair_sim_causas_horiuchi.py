@@ -21,6 +21,10 @@ AGE_STARTS = [0, 1, *range(5, 90, 5), 90]
 SEXES = ("1", "2")
 
 
+def is_non_fetal(raw: bytes) -> bool:
+    return raw.decode("latin-1").strip() == "2"
+
+
 def age_group_from_sim(raw: bytes) -> int | None:
     s = raw.decode("latin-1").strip()
     if len(s) != 3 or not s.isdigit() or s[0] == "9" or s == "000":
@@ -125,16 +129,19 @@ def count_dbf(dbf: bytes) -> tuple[dict, dict]:
 
     n_records, header_size, record_size, columns = inv.ler_dbf(dbf)
     positions = {name: (start, end) for name, start, end in columns}
-    required = ("SEXO", "IDADE", "CAUSABAS")
+    required = ("TIPOBITO", "SEXO", "IDADE", "CAUSABAS")
     missing = [name for name in required if name not in positions]
     if missing:
         raise RuntimeError(f"campos ausentes no DBF: {missing}")
+    t0, t1 = positions["TIPOBITO"]
     s0, s1 = positions["SEXO"]
     i0, i1 = positions["IDADE"]
     c0, c1 = positions["CAUSABAS"]
     valid, sex_missing = defaultdict(int), defaultdict(int)
     age_missing, both_missing = defaultdict(int), defaultdict(int)
-    quality = {"total": 0, "sexo_ignorado": 0, "idade_ignorada": 0,
+    quality = {"registros_arquivo": 0, "fetais_excluidos": 0,
+               "tipo_obito_invalido": 0, "total": 0,
+               "sexo_ignorado": 0, "idade_ignorada": 0,
                "idade_000_ignorada": 0, "ambos_ignorados": 0,
                "registros_completos": 0, "sem_causa": 0}
 
@@ -143,6 +150,16 @@ def count_dbf(dbf: bytes) -> tuple[dict, dict]:
         if base + record_size > len(dbf):
             break
         if dbf[base] != 0x2A:
+            quality["registros_arquivo"] += 1
+            tipo_obito = dbf[base + t0:base + t1].strip()
+            if tipo_obito == b"1":
+                quality["fetais_excluidos"] += 1
+                base += record_size
+                continue
+            if not is_non_fetal(tipo_obito):
+                quality["tipo_obito_invalido"] += 1
+                base += record_size
+                continue
             quality["total"] += 1
             sex_raw = dbf[base + s0:base + s1].strip().decode("latin-1")
             age_raw = dbf[base + i0:base + i1].strip()
