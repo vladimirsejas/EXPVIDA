@@ -12,7 +12,7 @@
 |---|---|---|---|
 | Queiroz et al. 2017, RBE 20(S1):21-33, Tab. 1 (GGB, SEG-adj; homens) | UF | 1991/2000 e 2000/2010 | `sensibilidade_subregistro_3059.py` (τ, homens 30-59) |
 | Cenários k=1,2,3 sobre o déficit da UF | UF | 2000-2009 | `bootstrap_subregistro_*.py`, `ADENDO_*` |
-| Cobertura implícita = óbitos SIM / óbitos das tábuas IBGE (revisões 2013/2024) | Brasil/região/UF, por ano | 2000-2024 | `CALAZANS_COBERTURA_SIM.csv` (`calazans_ampliacao.py`) |
+| Cobertura implícita = óbitos SIM / óbitos das tábuas IBGE (revisões 2013/2024) | Brasil/região/UF, por ano | 2000-2024 | **Não validada nesta auditoria.** A antiga atribuição a `CALAZANS_COBERTURA_SIM.csv` foi invalidada por erro de procedência; consultar `AVISO_ESTRUTURA_CALAZANS_INVALIDADA.md`. |
 | Costa et al. 2020 (SIM ≈ 98% em 2015-16) | Brasil | 2015-16 | citado em `SENSIBILIDADE_SUBREGISTRO_3059.md` |
 | Lima et al. 2024 | ver §3 | 1980-2010 | só citado; nunca aplicado |
 
