@@ -1,6 +1,6 @@
 import pytest
 
-from extrair_sim_causas_horiuchi import age_group_from_sim, classify_cause, redistribute_counts
+from extrair_sim_causas_horiuchi import age_group_from_sim, classify_cause, is_non_fetal, redistribute_counts
 
 
 def test_redistribution_preserves_total_and_known_cells():
@@ -39,3 +39,10 @@ def test_missing_or_invalid_basic_cause_is_separate():
     assert classify_cause(b"???") == "sem_causa"
     assert classify_cause(b"R99") == "mal_definidas"
     assert classify_cause(b"X85") == "agressoes"
+
+
+
+def test_only_non_fetal_deaths_are_used():
+    assert is_non_fetal(b"2")
+    assert not is_non_fetal(b"1")
+    assert not is_non_fetal(b"")
