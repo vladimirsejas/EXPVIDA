@@ -364,6 +364,10 @@ def run() -> None:
     supp_df = pd.DataFrame(rows_supp_external)
     endpoint_df = pd.DataFrame(endpoint_rows)
 
+    max_closure = float(audit_df["erro_fechamento"].abs().max())
+    if max_closure >= 1e-4:
+        raise ValueError(f"Erro de fechamento Horiuchi excede 0,0001 ano: {max_closure:.12g}")
+
     age_df.to_csv(OUT / "CONTRIBUICOES_HORIUCI_IDADE_CAUSA.csv", sep=";", index=False, float_format="%.12f")
     audit_df.to_csv(OUT / "AUDITORIA_FECHAMENTO_HORIUCI.csv", sep=";", index=False, float_format="%.12f")
     table2_df.to_csv(OUT / "TABELA2_HORIUCI_E0.csv", sep=";", index=False, float_format="%.12f")
