@@ -140,7 +140,7 @@ def main():
     brazil = joined.copy()
     brazil["regiao"] = "Brasil"
     weighted = pd.concat([weighted, brazil], ignore_index=True)
-    weighted["mx_pop"] = weighted["mx"] * weighted["pop"]
+    weighted["mx_pop"] = weighted["nMx"] * weighted["pop"]
     weighted = weighted.groupby(["regiao", "sexo", "ano", "idade_inicio"], as_index=False).agg(
         numerador=("mx_pop", "sum"), denominador=("pop", "sum")
     )
