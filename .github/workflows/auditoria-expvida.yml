@@ -36,3 +36,5 @@ jobs:
           fi
       - name: Executar testes de classificacao, H10 e tau por periodo
         run: python -m unittest -v test_classificacao_causas test_h10_shapley test_causas_tau_periodos
+      - name: Executar testes independentes sinteticos da auditoria H10
+        run: python -m unittest -v ENTREGA_H10.CODIGO_VALIDACAO.testes_h10_auditoria.TestTabuaDeVida ENTREGA_H10.CODIGO_VALIDACAO.testes_h10_auditoria.TestShapleyAbstrato ENTREGA_H10.CODIGO_VALIDACAO.testes_h10_auditoria.TestShapleyVarianciaTerritorial
