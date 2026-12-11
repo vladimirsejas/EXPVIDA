@@ -6,6 +6,9 @@ on:
       - reconstrucao-horiuchi-artigo2
     paths:
       - ".github/workflows/rebuild-horiuchi-tables.yml"
+      - "gerar_tabelas_artigo2_horiuchi.py"
+      - "life_table_measures.py"
+      - "horiuchi_decomposition.py"
   workflow_dispatch:
 
 permissions:
