@@ -6,6 +6,8 @@ on:
       - reconstrucao-horiuchi-artigo2
     paths:
       - ".github/workflows/horiuchi-artigo2-insumos.yml"
+      - "extrair_sim_causas_horiuchi.py"
+      - "tests/test_sim_allocation_horiuchi.py"
   workflow_dispatch:
 
 permissions:
@@ -42,18 +44,8 @@ jobs:
           if erro > 1e-10:
               raise SystemExit("Taxas regionais não reproduzem a tabela oficial.")
           PY
-      - name: Reutilizar agregado SIM auditado da extração anterior
-        uses: actions/download-artifact@v4
-        with:
-          name: insumos-artigo2-horiuchi-2008-2018
-          run-id: 48742853143
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: SIM_VALIDADO
-      - name: Disponibilizar agregado SIM auditado
-        run: |
-          cp SIM_VALIDADO/SIM_CAUSAS_2008_2018.csv .
-          cp SIM_VALIDADO/SIM_QUALIDADE_2008_2018.csv .
-          echo "Agregado SIM reutilizado do workflow 48742853143; 20 faixas etárias."
+      - name: Extrair novamente o SIM com a correção de IDADE=000
+        run: python extrair_sim_causas_horiuchi.py
 
       - name: Auditar extração SIM
         run: |
