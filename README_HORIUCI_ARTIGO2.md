@@ -13,7 +13,7 @@ Esta branch reconstrói as decomposições de 2008–2018 com taxas da revisão 
 
 A Tabela 1 oficial do IBGE fornece população por idade simples; a Tabela 5 fornece nMx, nAx e e₀ das tábuas de mortalidade da revisão 2024. A análise usa 20 grupos: 0, 1–4, 5–9, …, 85–89 e 90+. O grupo aberto é 90+, sem agregar prematuramente as faixas 80–84 e 85–89.
 
-O SIM é extraído dos arquivos DBC anuais de 2008 e 2018 por UF. Os óbitos são agrupados nas mesmas 20 faixas. Sexo e idade ignorados são redistribuídos proporcionalmente à estrutura conjunta observada entre registros completos da mesma UF-ano; o total de óbitos antes e depois da alocação é conferido. Causa básica ausente ou inválida permanece em grupo separado e é auditada.
+O SIM é extraído dos arquivos DBC anuais de 2008 e 2018 por UF. Antes da classificação etária, o campo TIPOBITO é verificado: registros fetais (TIPOBITO=1) são excluídos do denominador de mortalidade pós-neonatal/geral e contabilizados separadamente; somente óbitos não fetais (TIPOBITO=2) entram na análise. No campo IDADE, o código 000 é tratado como ignorado (não como idade inferior a um ano); os demais códigos de minutos, horas, dias e meses são corretamente alocados à faixa 0. Sexo e idade ignorados são redistribuídos proporcionalmente à estrutura observada entre registros completos da mesma UF-ano, com uso de distribuições condicionais quando apenas um dos campos está ausente. A auditoria registra registros totais do arquivo, fetais excluídos, tipo de óbito inválido, IDADE=000, sexo/idade ignorados e totais alocados. O total de óbitos não fetais antes e depois da alocação é conferido. Causa básica ausente ou inválida permanece em grupo separado e é auditada.
 
 ## Construção das taxas por causa
 
