@@ -10,13 +10,13 @@ reproduce every internal interpolation convention used by IBGE.
 from __future__ import annotations
 import numpy as np
 
-AGE_STARTS = np.array([0, 1, *range(5, 90, 5), 90], dtype=int)
-AGE_WIDTHS = np.array([1, 4, *([5] * 17), np.nan], dtype=float)
-AGE_LABELS = ["0", "1-4", *[f"{a}-{a+4}" for a in range(5, 90, 5)], "90+"]
+AGE_STARTS = np.array([0, 1, *range(5, 80, 5), 80], dtype=int)
+AGE_WIDTHS = np.array([1, 4, *([5] * 15), np.nan], dtype=float)
+AGE_LABELS = ["0", "1-4", *[f"{a}-{a+4}" for a in range(5, 80, 5)], "80+"]
 
 
 def life_table_measures(mx: np.ndarray) -> dict[str, float]:
-    """Return e0 and e-dagger from 20 grouped central mortality rates.
+    """Return e0 and e-dagger from 18 grouped central mortality rates.
 
     e0 = integral l(a) da / l(0).
     e-dagger = integral d(a)e(a) da, where d(a)=mu(a)l(a) and e(a)=T(a)/l(a).
@@ -27,7 +27,7 @@ def life_table_measures(mx: np.ndarray) -> dict[str, float]:
     if not np.all(np.isfinite(m)) or np.any(m < 0):
         raise ValueError("taxas devem ser finitas e não negativas")
     if m[-1] <= 0:
-        raise ValueError("a taxa do grupo aberto 90+ deve ser positiva")
+        raise ValueError("a taxa do grupo aberto 80+ deve ser positiva")
 
     widths = AGE_WIDTHS[:-1]
     forces = m[:-1]
