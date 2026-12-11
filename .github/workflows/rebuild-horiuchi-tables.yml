@@ -9,10 +9,11 @@ on:
       - "gerar_tabelas_artigo2_horiuchi.py"
       - "life_table_measures.py"
       - "horiuchi_decomposition.py"
+      - "gerar_grafico2_artigo2.py"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 jobs:
@@ -27,7 +28,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Dependências
-        run: python -m pip install --upgrade pip numpy pandas openpyxl
+        run: python -m pip install --upgrade pip numpy pandas openpyxl matplotlib
       - name: Baixar insumos e resultados auditados
         uses: actions/download-artifact@v4
         with:
@@ -44,12 +45,25 @@ jobs:
           cp VALIDADO/SIM_QUALIDADE_2008_2018.csv .
       - name: Regenerar Tabelas 2 e 3
         run: python gerar_tabelas_artigo2_horiuchi.py
+      - name: Gerar gráfico 2 por idade e causa
+        run: python gerar_grafico2_artigo2.py
       - name: Mostrar tabelas e auditoria
         run: |
-          cat SAIDA_HORIUCI_ARTIGO2/TABELA2_HORIUCI.md
-          cat SAIDA_HORIUCI_ARTIGO2/TABELA3_HORIUCI.md
+          cat tab2.md
+          cat tab3.md
           cat SAIDA_HORIUCI_ARTIGO2/TABELA_SUPLEMENTAR_EXTERNAS_HOMENS_E0.md
           cat SAIDA_HORIUCI_ARTIGO2/AUDITORIA_FECHAMENTO_HORIUCI.csv
+      - name: Commitar tabelas, auditoria e gráfico na branch de trabalho
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tab2.md tab3.md SAIDA_HORIUCI_ARTIGO2/ results/grafico2_artigo2.png
+          if git diff --cached --quiet; then
+            echo "Nenhuma saída nova para commit."
+          else
+            git commit -m "Atualiza Tabelas 2 e 3 e gráfico 2 do Artigo 2"
+            git push origin HEAD:reconstrucao-horiuchi-artigo2
+          fi
       - name: Guardar tabelas revisadas e dados de auditoria
         uses: actions/upload-artifact@v4
         with:
