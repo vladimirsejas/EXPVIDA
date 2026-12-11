@@ -1,0 +1,56 @@
+name: Horiuchi Artigo 2 — testes e integridade
+
+on:
+  push:
+    branches:
+      - reconstrucao-horiuchi-artigo2
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "horiuchi_decomposition.py"
+      - "life_table_measures.py"
+      - "extrair_sim_causas_horiuchi.py"
+      - "gerar_tabelas_artigo2_horiuchi.py"
+      - "tests/test_horiuchi_*.py"
+      - "tests/test_life_table_measures.py"
+      - "tests/test_sim_allocation_horiuchi.py"
+      - "tests/test_article2_table_layout.py"
+      - "shapley_decomposition.py"
+      - "tests/test_shapley_decomposition.py"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependencies
+        run: python -m pip install --upgrade pip numpy pandas pytest
+      - name: Compile new modules
+        run: |
+          python -m py_compile \
+            horiuchi_decomposition.py \
+            life_table_measures.py \
+            extrair_sim_causas_horiuchi.py \
+            gerar_tabelas_artigo2_horiuchi.py \
+            inspecionar_ibge_2024.py \
+            shapley_decomposition.py \
+            comparar_decomposicoes_artigo2.py
+      - name: Unit tests
+        run: |
+          python -m pytest -q \
+            tests/test_horiuchi_decomposition.py \
+            tests/test_life_table_measures.py \
+            tests/test_sim_allocation_horiuchi.py \
+            tests/test_horiuchi_table_builder.py \
+            tests/test_article2_table_layout.py \
+            tests/test_shapley_decomposition.py

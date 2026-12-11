@@ -1,0 +1,35 @@
+name: Inspecionar tabelas oficiais IBGE 2024
+
+on:
+  push:
+    branches:
+      - reconstrucao-horiuchi-artigo2
+    paths:
+      - ".github/workflows/inspect-ibge-2024.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip pandas openpyxl
+      - name: Baixar e inspecionar arquivos IBGE
+        run: |
+          python inspecionar_ibge_2024.py
+          cat IBGE2024_LAYOUT_INSPECAO.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: layout-ibge-revisao-2024
+          path: |
+            IBGE2024_LAYOUT_INSPECAO.txt
+            projecoes_2024_tab1_idade_simples.xlsx
+            projecoes_2024_tab5_tabuas_mortalidade.xlsx
+          retention-days: 14
