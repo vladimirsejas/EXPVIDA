@@ -8,6 +8,8 @@ on:
       - ".github/workflows/horiuchi-artigo2-insumos.yml"
       - "extrair_sim_causas_horiuchi.py"
       - "tests/test_sim_allocation_horiuchi.py"
+      - "comparar_decomposicoes_artigo2.py"
+      - "shapley_decomposition.py"
   workflow_dispatch:
 
 permissions:
@@ -68,6 +70,8 @@ jobs:
           PY
       - name: Gerar Tabelas 2 e 3 e auditorias
         run: python gerar_tabelas_artigo2_horiuchi.py
+      - name: Comparar Horiuchi com Shapley exato
+        run: python comparar_decomposicoes_artigo2.py
       - name: Mostrar tabelas e fechamento
         run: |
           cat SAIDA_HORIUCI_ARTIGO2/TABELA2_HORIUCI.md
