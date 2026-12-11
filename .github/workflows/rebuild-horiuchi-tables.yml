@@ -1,0 +1,58 @@
+name: Artigo 2 — reconstruir tabelas a partir dos insumos validados
+
+on:
+  push:
+    branches:
+      - reconstrucao-horiuchi-artigo2
+    paths:
+      - ".github/workflows/rebuild-horiuchi-tables.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependências
+        run: python -m pip install --upgrade pip numpy pandas openpyxl
+      - name: Baixar insumos e resultados auditados
+        uses: actions/download-artifact@v4
+        with:
+          name: tabelas-artigo2-horiuchi-2008-2018
+          run-id: 48746314219
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: VALIDADO
+      - name: Repor entradas normalizadas
+        run: |
+          cp VALIDADO/IBGE2024_TAXAS_POPULACAO_2008_2018.csv .
+          cp VALIDADO/IBGE2024_AX_2008_2018.csv .
+          cp VALIDADO/IBGE2024_E0_2008_2018.csv .
+          cp VALIDADO/SIM_CAUSAS_2008_2018.csv .
+          cp VALIDADO/SIM_QUALIDADE_2008_2018.csv .
+      - name: Regenerar Tabelas 2 e 3
+        run: python gerar_tabelas_artigo2_horiuchi.py
+      - name: Mostrar tabelas e auditoria
+        run: |
+          cat SAIDA_HORIUCI_ARTIGO2/TABELA2_HORIUCI.md
+          cat SAIDA_HORIUCI_ARTIGO2/TABELA3_HORIUCI.md
+          cat SAIDA_HORIUCI_ARTIGO2/TABELA_SUPLEMENTAR_EXTERNAS_HOMENS_E0.md
+          cat SAIDA_HORIUCI_ARTIGO2/AUDITORIA_FECHAMENTO_HORIUCI.csv
+      - name: Guardar tabelas revisadas e dados de auditoria
+        uses: actions/upload-artifact@v4
+        with:
+          name: tabelas-artigo2-horiuchi-revisadas
+          path: |
+            tab2.md
+            tab3.md
+            SAIDA_HORIUCI_ARTIGO2/
+          retention-days: 14
