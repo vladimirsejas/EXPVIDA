@@ -144,8 +144,4 @@ git switch bootstrap-h10-referencia-fixa
 git pull --ff-only
 ```
 
-Para voltar à branch em que se trabalhava antes desta tarefa:
-
-```powershell
-git switch calazans-ampliacao
-```
+A antiga instrução para alternar à branch `calazans-ampliacao` foi removida: essa branch não existe no repositório. Consulte `git branch -a` para listar branches disponíveis.
