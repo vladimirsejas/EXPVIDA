@@ -115,7 +115,7 @@ disc_e = ("A análise da dispersão da idade à morte qualifica o resultado sobr
  "A coexistência desses movimentos mostra por que nível e dispersão da idade à morte precisam ser examinados conjuntamente, sem tratar uma medida como substituta da outra.")
 
 disc_lim = ("Algumas limitações devem ser consideradas. Primeiro, a medida e† depende da construção da tábua de vida e da escolha do intervalo etário aberto; por isso, sua interpretação deve permanecer restrita às comparações internas feitas com procedimento uniforme. "
- "Por isso, as conclusões sobre o nível se apoiam em e₀, e as sobre dispersão se limitam a comparações internas ao estudo; a construção e validação independente de tábuas por idade simples permanece uma etapa metodológica própria. "
+ "As conclusões sobre o nível se apoiam em e₀, e as sobre dispersão se limitam a comparações internas ao estudo; a construção e validação independente de tábuas por idade simples permanece uma etapa metodológica própria. "
  "Segundo, a desigualdade entre unidades da federação é bem maior do que entre regiões, o que indica que parte importante da desigualdade está dentro das regiões e merece análise própria. Terceiro, os dados de 2024 são preliminares. "
  "Quarto, as causas mal definidas e as mortes violentas de intenção indeterminada não foram redistribuídas; como a taxa total é a do IBGE, a queda das causas mal definidas aparece como contribuição positiva às demais medidas e, em parte, reflete melhora do registro. "
  "A verificação aqui feita, restrita a homens de 15 a 29 anos, mostra que a queda das causas mal definidas não explica a elevação da participação das agressões no Norte e no Nordeste, mas não elimina a possibilidade de que parte dos homicídios esteja registrada como intenção indeterminada, "
@@ -144,6 +144,24 @@ partes += [ia, '']
 partes += [resultados, '']
 partes += L[i_disc:i_a] + [disc_e, ''] + L[i_a + 2:i_b] + [disc_lim, ''] + L[i_cf:i_ia] + L[i_ref:]
 texto = '\n'.join(partes)
+
+# Trava de procedência: impede que a comparação artificial descontinuada volte ao manuscrito.
+termos_comparacao_invalidada = (
+    "CALAZANS_",
+    "Tabela 1 de Calazans",
+    "Quadro S1",
+    "0,08 ano",
+    "0,64 ano",
+    "reproduzindo o resultado central de Calazans",
+    "mesma usada por Calazans",
+)
+achados_invalidos = [termo for termo in termos_comparacao_invalidada if termo.casefold() in texto.casefold()]
+if achados_invalidos:
+    raise SystemExit(
+        "BLOQUEIO DE PROCEDÊNCIA: o manuscrito contém vestígios da comparação artificial "
+        "com Calazans: " + "; ".join(achados_invalidos)
+    )
+
 io.open('artigo2_rebep_final.md', 'w', encoding='utf-8').write(texto)
 
 sup = f"""Material suplementar
