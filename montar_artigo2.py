@@ -13,7 +13,7 @@ intro_final = ("Este artigo investiga a evolução das desigualdades territoriai
  "em que fases e por quais causas, no nível e na dispersão da idade à morte, e em que medida a resposta depende do tratamento dado aos óbitos não registrados.")
 
 decomp_met = ("As mudanças em e₀ e no e† entre dois momentos foram decompostas por grupo etário quinquenal e grupo de causas pelo método de mudança contínua de Horiuchi, Wilmoth e Pletcher (2008), "
- "sem atribuir ao estudo de Calazans a utilização deste procedimento. O método supõe que a medida f (no caso, e₀ ou e†) é função de um vetor de taxas de mortalidade específicas por idade e causa, "
+ "O método supõe que a medida f (no caso, e₀ ou e†) é função de um vetor de taxas de mortalidade específicas por idade e causa, "
  "X = [x₁, x₂, …, xₙ], que muda continuamente entre os momentos t₁ e t₂. A diferença total é então a soma das contribuições de cada taxa:")
 decomp_met2 = ("em que cᵢ é a parte da mudança total produzida pela variação da i-ésima taxa, isto é, pela mortalidade de uma causa em um grupo etário. As integrais foram aproximadas numericamente em 50 passos. "
  "As decomposições foram feitas entre 2008 e 2018, período selecionado para examinar mudanças por idade e causa no Brasil e nas grandes regiões, por sexo, com a revisão de 2024 do IBGE e a estrutura de causas definida neste estudo, "
@@ -114,7 +114,7 @@ disc_e = ("A análise da dispersão da idade à morte qualifica o resultado sobr
  "sobretudo doenças respiratórias, afecções perinatais e doenças circulatórias. Assim, a violência de jovens adultos ampliou desigualdades em componentes específicos da mortalidade masculina, enquanto mudanças em outras causas contribuíram para a aproximação regional da dispersão. "
  "A coexistência desses movimentos mostra por que nível e dispersão da idade à morte precisam ser examinados conjuntamente, sem tratar uma medida como substituta da outra.")
 
-disc_lim = ("Algumas limitações devem ser consideradas. Primeiro, o estudo não tem como objetivo reproduzir numericamente resultados de outros trabalhos. "
+disc_lim = ("Algumas limitações devem ser consideradas. Primeiro, a medida e† depende da construção da tábua de vida e da escolha do intervalo etário aberto; por isso, sua interpretação deve permanecer restrita às comparações internas feitas com procedimento uniforme. "
  "Por isso, as conclusões sobre o nível se apoiam em e₀, e as sobre dispersão se limitam a comparações internas ao estudo; a construção e validação independente de tábuas por idade simples permanece uma etapa metodológica própria. "
  "Segundo, a desigualdade entre unidades da federação é bem maior do que entre regiões, o que indica que parte importante da desigualdade está dentro das regiões e merece análise própria. Terceiro, os dados de 2024 são preliminares. "
  "Quarto, as causas mal definidas e as mortes violentas de intenção indeterminada não foram redistribuídas; como a taxa total é a do IBGE, a queda das causas mal definidas aparece como contribuição positiva às demais medidas e, em parte, reflete melhora do registro. "
