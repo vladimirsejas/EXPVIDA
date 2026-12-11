@@ -2,22 +2,23 @@
 
 Esta branch contém uma implementação nova e independente. Ela não lê valores
 arredondados do DOCX, não usa arquivos ou resultados atribuídos ao estudo
-externo que foi descartado e não reutiliza os antigos arquivos de contribuição.
+externo descartado e não reutiliza antigos arquivos de contribuição.
 
 ## Componentes criados
 
-- horiuchi_decomposition.py: integração numérica das contribuições de cada
-  taxa específica por idade e causa pelo método de mudança contínua de
-  Horiuchi, Wilmoth e Pletcher (2008).
-- life_table_measures.py: cálculo de e0 e e-dagger a partir de 20 faixas
-  etárias: 0, 1–4, 5–9, ..., 85–89 e 90+.
-- extrair_sim_causas_horiuchi.py: baixa novamente os microdados SIM de 2008
-  e 2018 e grava apenas contagens agregadas por UF, sexo, idade e causa.
+- horiuchi_decomposition.py: integração numérica das contribuições de cada taxa
+  específica por idade e causa pelo método de mudança contínua de Horiuchi,
+  Wilmoth e Pletcher (2008).
+- life_table_measures.py: cálculo de e0 e e-dagger a partir de 20 faixas etárias:
+  0, 1–4, 5–9, ..., 85–89 e 90+.
+- extrair_sim_causas_horiuchi.py: baixa novamente os microdados SIM de 2008 e
+  2018 e grava apenas contagens agregadas por UF, sexo, idade e causa.
   Redistribui sexo/idade ignorados dentro de cada UF-ano a partir da estrutura
   dos registros completos.
 - gerar_tabelas_artigo2_horiuchi.py: calcula taxas específicas por causa,
-  executa 50 passos de Horiuchi e grava as Tabelas 2 e 3, a decomposição por
-  idade e causa, medidas de endpoint e relatório de fechamento.
+  executa 50 passos de Horiuchi e grava a Tabela 2 (e0), a Tabela 3 (causas
+  externas masculinas), uma decomposição suplementar de e-dagger, a
+  decomposição por idade e causa, medidas de endpoint e relatório de fechamento.
 - inspecionar_ibge_2024.py: baixa e inspeciona as planilhas oficiais de
   população por idade simples e tábuas de mortalidade da revisão 2024. O
   relatório de inspeção é necessário para mapear as colunas reais sem
@@ -43,8 +44,8 @@ direta da medida; o script grava o erro de fechamento sem o ocultar.
 
 ## Definição operacional de e-dagger
 
-A implementação calcula e† = integral d(a)e(a) da. Para tornar explícita
-a interpolação entre faixas quinquenais, interpreta cada nMx como força de
+A implementação calcula e† = integral d(a)e(a) da. Para tornar explícita a
+interpolação entre faixas quinquenais, interpreta cada nMx como força de
 mortalidade constante dentro da faixa e usa uma cauda exponencial no grupo
 aberto 90+. A integral é resolvida analiticamente por faixa. Essa é uma
 convenção computacional explícita; antes de declarar reprodução final do
@@ -77,8 +78,9 @@ respiratórias; mal definidas; outras.
 5. python gerar_tabelas_artigo2_horiuchi.py
 
 Os arquivos finais são gravados em SAIDA_HORIUCI_ARTIGO2/:
-- TABELA2_HORIUCI.md e .csv (e0 e e†);
-- TABELA3_HORIUCI.md e .csv (causas externas, homens);
+- TABELA2_HORIUCI.md e TABELA2_HORIUCI_E0.csv;
+- TABELA3_HORIUCI.md e TABELA3_HORIUCI_EXTERNAS_HOMENS_E0.csv;
+- TABELA_SUPLEMENTAR_EDAGGER_HORIUCI.md e .csv;
 - CONTRIBUICOES_HORIUCI_IDADE_CAUSA.csv;
 - AUDITORIA_FECHAMENTO_HORIUCI.csv;
 - MEDIDAS_ENDPOINTES_2008_2018.csv.
