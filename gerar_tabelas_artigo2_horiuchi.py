@@ -146,31 +146,35 @@ def _measure(measure_name: str):
     return f
 
 
-def _table_rows(result, cmat, region, sex, measure_name, rows_table2, rows_supp_edagger, rows_table3):
+def _table_rows(result, cmat, region, sex, measure_name, rows_table2, rows_table3, rows_supp_external):
     by_cause = cmat.sum(axis=1)
+    grouped = {}
+    for cause, value in zip(CAUSES, by_cause):
+        group = "causas_externas" if cause in {"agressoes", "transporte", "externas_demais"} else cause
+        grouped[group] = grouped.get(group, 0.0) + float(value)
+
     if measure_name == "e0":
-        for cause, value in zip(CAUSES, by_cause):
-            group = "causas_externas" if cause in {"agressoes", "transporte", "externas_demais"} else cause
+        for group, value in grouped.items():
             rows_table2.append({"regiao": region, "sexo": sex, "grupo": group,
-                                "contribuicao_anos": float(value)})
+                                "contribuicao_anos": value})
         rows_table2.append({"regiao": region, "sexo": sex, "grupo": "todas_as_causas",
                             "contribuicao_anos": result.observed_change})
         if sex == "homens":
             ext = {cause: float(by_cause[CAUSES.index(cause)])
                    for cause in ("agressoes", "transporte", "externas_demais")}
-            rows_table3.append({
+            rows_supp_external.append({
                 "regiao": region, **ext,
                 "causas_externas": sum(ext.values()),
                 "mudanca_total_e0": result.observed_change,
                 "erro_fechamento": result.closure_error,
             })
     else:
-        for cause, value in zip(CAUSES, by_cause):
-            group = "causas_externas" if cause in {"agressoes", "transporte", "externas_demais"} else cause
-            rows_supp_edagger.append({"regiao": region, "sexo": sex, "grupo": group,
-                                      "contribuicao_anos": float(value)})
-        rows_supp_edagger.append({"regiao": region, "sexo": sex, "grupo": "todas_as_causas",
-                                  "contribuicao_anos": result.observed_change})
+        for group, value in grouped.items():
+            rows_table3.append({"regiao": region, "sexo": sex, "grupo": group,
+                                "contribuicao_anos": value})
+        rows_table3.append({"regiao": region, "sexo": sex, "grupo": "todas_as_causas",
+                            "contribuicao_anos": result.observed_change})
+
 
 
 def _write_markdown_table2(df: pd.DataFrame):
@@ -190,38 +194,39 @@ def _write_markdown_table2(df: pd.DataFrame):
 
 
 def _write_markdown_table3(df: pd.DataFrame):
-    md = ["# Tabela 3 — contribuição das causas externas para a mudança de e₀ dos homens",
+    md = ["# Tabela 3 — contribuição dos grupos de causas para a variação de e†",
+          "", "Valores em anos; 2008–2018; revisão 2024 do IBGE.", "",
+          "| Sexo | Grupo de causas | " + " | ".join(REGIONS) + " |",
+          "|---|---|" + "---:|" * len(REGIONS)]
+    for sex in SEXES:
+        part = df[df["sexo"] == sex]
+        for group in TABLE2_GROUPS:
+            vals = []
+            for region in REGIONS:
+                found = part[(part["regiao"] == region) & (part["grupo"] == group)]
+                vals.append("—" if found.empty else f"{float(found.iloc[0]['contribuicao_anos']):+.4f}")
+            md.append(f"| {sex} | {CAUSE_LABELS[group]} | " + " | ".join(vals) + " |")
+    (OUT / "TABELA3_HORIUCI.md").write_text("\n".join(md), encoding="utf-8")
+
+
+
+def _write_markdown_supp_external(df: pd.DataFrame):
+    md = ["# Tabela suplementar — decomposição das causas externas na variação de e₀ dos homens",
           "", "Valores em anos; 2008–2018; revisão 2024 do IBGE.", "",
           "| Região | Agressões | Transporte | Demais externas | Causas externas | Mudança total de e₀ | Erro de fechamento |",
           "|---|---:|---:|---:|---:|---:|---:|"]
     for row in df.to_dict("records"):
         md.append("| {regiao} | {agressoes:+.4f} | {transporte:+.4f} | {externas_demais:+.4f} | "
                    "{causas_externas:+.4f} | {mudanca_total_e0:+.4f} | {erro_fechamento:+.2e} |".format(**row))
-    (OUT / "TABELA3_HORIUCI.md").write_text("\n".join(md), encoding="utf-8")
+    (OUT / "TABELA_SUPLEMENTAR_EXTERNAS_HOMENS_E0.md").write_text("\n".join(md), encoding="utf-8")
 
-
-def _write_markdown_supp_edagger(df: pd.DataFrame):
-    md = ["# Tabela suplementar — decomposição de e† por grupo de causas",
-          "", "Valores em anos; 2008–2018; revisão 2024 do IBGE.", "",
-          "| Sexo | Grupo de causas | " + " | ".join(REGIONS) + " |",
-          "|---|---|" + "---:|" * len(REGIONS)]
-    groups = TABLE2_GROUPS
-    for sex in SEXES:
-        part = df[df["sexo"] == sex]
-        for group in groups:
-            vals = []
-            for region in REGIONS:
-                found = part[(part["regiao"] == region) & (part["grupo"] == group)]
-                vals.append("—" if found.empty else f"{float(found.iloc[0]['contribuicao_anos']):+.4f}")
-            md.append(f"| {sex} | {CAUSE_LABELS[group]} | " + " | ".join(vals) + " |")
-    (OUT / "TABELA_SUPLEMENTAR_EDAGGER_HORIUCI.md").write_text("\n".join(md), encoding="utf-8")
 
 
 def run() -> None:
     rates, causes = _load_inputs()
     OUT.mkdir(exist_ok=True)
     rows_age_cause, rows_audit = [], []
-    rows_table2, rows_table3, rows_supp_edagger, endpoint_rows = [], [], [], []
+    rows_table2, rows_table3, rows_supp_external, endpoint_rows = [], [], [], []
 
     for region in REGIONS:
         for sex in SEXES:
@@ -249,27 +254,26 @@ def run() -> None:
                     {"regiao": region, "sexo": sex, "ano": 2018, **life_table_measures(mx1)},
                 ])
                 _table_rows(result, cmat, region, sex, measure_name,
-                            rows_table2, rows_supp_edagger, rows_table3)
+                            rows_table2, rows_table3, rows_supp_external)
 
     age_df = pd.DataFrame(rows_age_cause)
     audit_df = pd.DataFrame(rows_audit)
     table2_df = (pd.DataFrame(rows_table2)
                  .groupby(["regiao", "sexo", "grupo"], as_index=False)["contribuicao_anos"].sum())
     table3_df = pd.DataFrame(rows_table3)
-    supp_df = (pd.DataFrame(rows_supp_edagger)
-               .groupby(["regiao", "sexo", "grupo"], as_index=False)["contribuicao_anos"].sum())
+    supp_external_df = pd.DataFrame(rows_supp_external)
     endpoint_df = pd.DataFrame(endpoint_rows).drop_duplicates()
 
     age_df.to_csv(OUT / "CONTRIBUICOES_HORIUCI_IDADE_CAUSA.csv", sep=";", index=False, float_format="%.12f")
     audit_df.to_csv(OUT / "AUDITORIA_FECHAMENTO_HORIUCI.csv", sep=";", index=False, float_format="%.12f")
     table2_df.to_csv(OUT / "TABELA2_HORIUCI_E0.csv", sep=";", index=False, float_format="%.12f")
-    table3_df.to_csv(OUT / "TABELA3_HORIUCI_EXTERNAS_HOMENS_E0.csv", sep=";", index=False, float_format="%.12f")
-    supp_df.to_csv(OUT / "TABELA_SUPLEMENTAR_HORIUCI_EDAGGER.csv", sep=";", index=False, float_format="%.12f")
+    table3_df.to_csv(OUT / "TABELA3_HORIUCI_EDAGGER.csv", sep=";", index=False, float_format="%.12f")
+    supp_external_df.to_csv(OUT / "TABELA_SUPLEMENTAR_EXTERNAS_HOMENS_E0.csv", sep=";", index=False, float_format="%.12f")
     endpoint_df.to_csv(OUT / "MEDIDAS_ENDPOINTES_2008_2018.csv", sep=";", index=False, float_format="%.12f")
 
     _write_markdown_table2(table2_df)
     _write_markdown_table3(table3_df)
-    _write_markdown_supp_edagger(supp_df)
+    _write_markdown_supp_external(supp_external_df)
 
     print(f"Arquivos gravados em: {OUT}")
     print("Maior erro absoluto de fechamento:", f"{audit_df['erro_fechamento'].abs().max():.12g}")
