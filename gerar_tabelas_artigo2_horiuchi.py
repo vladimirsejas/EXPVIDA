@@ -159,7 +159,7 @@ def _table_rows(result, cmat, region, sex, measure_name, rows_table2, rows_table
                                 "contribuicao_anos": value})
         rows_table2.append({"regiao": region, "sexo": sex, "grupo": "todas_as_causas",
                             "contribuicao_anos": result.observed_change})
-        if sex == "homens":
+        if sex == "homens" and region != "Brasil":
             ext = {cause: float(by_cause[CAUSES.index(cause)])
                    for cause in ("agressoes", "transporte", "externas_demais")}
             rows_supp_external.append({
