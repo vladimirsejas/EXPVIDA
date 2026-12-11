@@ -26,8 +26,8 @@ def test_age_structure_has_eighteen_groups_and_open_80_plus():
 
 def test_invalid_rates_fail():
     with pytest.raises(ValueError):
-        life_table_measures(np.zeros(19))
-    bad = np.ones(20)
+        life_table_measures(np.zeros(17))
+    bad = np.ones(18)
     bad[0] = -0.1
     with pytest.raises(ValueError):
         life_table_measures(bad)
