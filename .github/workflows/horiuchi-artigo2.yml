@@ -42,9 +42,10 @@ jobs:
             gerar_tabelas_artigo2_horiuchi.py \
             inspecionar_ibge_2024.py
       - name: Unit tests
-        run: python -m pytest -q \
-          tests/test_horiuchi_decomposition.py \
-          tests/test_life_table_measures.py \
-          tests/test_sim_allocation_horiuchi.py \
-          tests/test_horiuchi_table_builder.py \
-          tests/test_article2_table_layout.py
+        run: |
+          python -m pytest -q \
+            tests/test_horiuchi_decomposition.py \
+            tests/test_life_table_measures.py \
+            tests/test_sim_allocation_horiuchi.py \
+            tests/test_horiuchi_table_builder.py \
+            tests/test_article2_table_layout.py
