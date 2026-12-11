@@ -45,7 +45,7 @@ jobs:
       - name: Reutilizar agregado SIM auditado da extração anterior
         uses: actions/download-artifact@v4
         with:
-          name: sim_ibge_insumos_2008_2018
+          name: insumos-artigo2-horiuchi-2008-2018
           run-id: 48742853143
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: SIM_VALIDADO
