@@ -9,4 +9,3 @@ CENSO2022_SOCIO_MUNICIPIOS.csv e CENSO2022_COMPACTO.csv;IBGE Censo 2022;2022;mun
 VIOLENCIA_ANUAL_MUNICIPIO.csv;SIM (homicidio por ocorrencia);anual;municipio;homicidios;nao verificado;violencia contra criancas;nao aberto;nao
 SIH/SUS, SIA, SINAN, SIVEP-Gripe, SI-PNI, SISAB, SINASC, PeNSE, INEP, INMET, INPE;nao existem no EXPVIDA;-;-;-;-;-;ver LACUNAS_DADOS.md;nao
 
-# AVISO: antigas linhas CALAZANS_* removidas por erro de procedência; consultar AVISO_ESTRUTURA_CALAZANS_INVALIDADA.md
