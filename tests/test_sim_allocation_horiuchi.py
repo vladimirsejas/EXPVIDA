@@ -20,6 +20,11 @@ def test_redistribution_preserves_total_and_known_cells():
 
 
 def test_sim_age_codes_map_to_five_year_groups():
+    assert age_group_from_sim(b"000") is None
+    assert age_group_from_sim(b"001") == 0
+    assert age_group_from_sim(b"103") == 0
+    assert age_group_from_sim(b"204") == 0
+    assert age_group_from_sim(b"305") == 0
     assert age_group_from_sim(b"400") == 0
     assert age_group_from_sim(b"401") == 1
     assert age_group_from_sim(b"405") == 5
