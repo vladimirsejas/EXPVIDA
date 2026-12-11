@@ -83,6 +83,7 @@ def _read_life_table() -> pd.DataFrame:
     raw = raw.dropna(subset=["IDADE", "ANO", "nMx"])
     raw["IDADE"] = raw["IDADE"].astype(int)
     raw["ANO"] = raw["ANO"].astype(int)
+    raw["ano"] = raw["ANO"]
     raw["sexo"] = raw["SEXO"].map(SEX_MAP)
     raw["uf"] = raw["SIGLA"].astype(str).str.strip()
     raw["idade_inicio"] = raw["IDADE"].map(_age5)
