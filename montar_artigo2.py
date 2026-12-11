@@ -8,7 +8,7 @@ g = lambda a, b: '\n'.join(L[a - 1:b])           # linhas a..b (1-indexadas)
 T = {k: io.open(k + '.md', encoding='utf-8').read().strip() for k in ['tab1', 'tab2', 'tab3', 's2']}
 
 intro_final = ("Este artigo investiga a evolução das desigualdades territoriais de sobrevivência no Brasil a partir de dados oficiais do SIM/DATASUS e do IBGE, sem utilizar séries ou valores externos atribuídos a estudos que não foram efetivamente obtidos e conferidos. "
- "Não reivindica reprodução numérica daquele estudo. A contribuição própria está em examinar o período de 2000 a 2024; ampliar a análise das cinco grandes regiões para as 27 unidades da federação; "
+ "Não reivindica reprodução numérica de estudos anteriores. A contribuição própria está em examinar o período de 2000 a 2024; ampliar a análise das cinco grandes regiões para as 27 unidades da federação; "
  "e detalhar grupos de causas, incluindo agressões, acidentes de transporte e covid-19. O objetivo é responder se a desigualdade territorial de sobrevivência no Brasil diminuiu ou aumentou, "
  "em que fases e por quais causas, no nível e na dispersão da idade à morte, e em que medida a resposta depende do tratamento dado aos óbitos não registrados.")
 
