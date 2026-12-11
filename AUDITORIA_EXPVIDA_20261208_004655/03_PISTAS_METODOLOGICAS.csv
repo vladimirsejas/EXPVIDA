@@ -24,8 +24,6 @@ brasil_expectativa.py;15;3. Calcula incerteza por simulacao (obitos como contage
 brasil_expectativa.py;40;import piloto_expectativa as pil     # tabua de vida, Poisson, percentis, FTP
 brasil_expectativa.py;279;t = pil.tabua([pil.poisson(d, rng) for d in D], PY, sexo)
 brasil_expectativa.py;424;"""Incerteza (IC 95%%) por simulação de Poisson, considerando só os óbitos (a incerteza da população não entra). """
-calazans_ampliacao.py;531;"df = pd.DataFrame(saida, columns=[""nivel"", ""unidade"", ""sexo"", ""medida"", ""correcao"", ""versao_causas"", ""de"", ""para"","
-calazans_ampliacao.py;538;"cab = [""ano"", ""uf"", ""microrregiao"", ""sexo"", ""idade"", ""versao_causas"", ""correcao"", ""grupo_causa"", ""obitos""]"
 causas_comparacao.py;3;Comparacao dirigida de tau entre grupos de causa e a mortalidade geral, com IC 95% por bootstrap em BLOCOS DE UF
 causas_tau.py;5;2) Para cada sexo, faixa de idade e grupo de causa: tau (mesmo modelo Poisson-lognormal da mortalidade geral, referencia = resto do
 causas_tau.py;6;Brasil na mesma causa e idade), IC 95% por bootstrap em BLOCOS DE UF (300 sorteios) e numero de obitos.
@@ -431,3 +429,5 @@ PACOTE_FONTES_H10\divergencia_modelo.py;17;modelo Poisson-lognormal:
 PACOTE_FONTES_H10\divergencia_modelo.py;18;obitos(i) ~ Poisson( E(i) * exp(mu + u(i)) ),   u(i) ~ Normal(0, tau^2)
 PACOTE_FONTES_H10\divergencia_modelo.py;20;tau e o desvio-padrao, entre microrregioes, do log da razao de risco REAL (sem o acaso de Poisson):
 PACOTE_FONTES_H10\divergencia_modelo.py;74;# ------------------------------------------------------------------ modelo Poisson-lognormal
+
+# ERRATA: a referência a calazans_ampliacao.py foi retirada por não haver arquivo-fonte verificável; a antiga atribuição dos resultados a Calazans foi invalidada. Ver AVISO_ESTRUTURA_CALAZANS_INVALIDADA.md.
