@@ -198,6 +198,8 @@ def _group_cause_contributions(cmat):
     by_cause = cmat.sum(axis=1)
     grouped = {}
     for cause, value in zip(CAUSES, by_cause):
+        if cause == "sem_causa" and abs(float(value)) < 1e-12:
+            continue
         group = "causas_externas" if cause in {"agressoes", "transporte", "externas_demais"} else cause
         grouped[group] = grouped.get(group, 0.0) + float(value)
     return grouped, by_cause
@@ -238,8 +240,13 @@ def _append_table3_rows(rows, region, sex, grouped, total):
                  "contribuicao_anos": float(total)})
 
 
+def _fmt_pt(value, decimals=4):
+    return f"{float(value):+.{decimals}f}".replace(".", ",")
+
+
 def _write_markdown_table(df, groups, title, filename, measure):
-    md = [title, "", f"Valores em anos; 2008–2018; revisão 2024 do IBGE; Horiuchi com {STEPS} passos.", "",
+    groups = [group for group in groups if group in set(df["grupo"].unique())]
+    md = [title, "", "Valores em anos; 2008–2018; revisão 2024 do IBGE; decomposição de Horiuchi, Wilmoth e Pletcher (2008), com 50 passos.", "",
           "| Sexo | Grupo | " + " | ".join(REGIONS) + " |",
           "|---|---|" + "---:|" * len(REGIONS)]
     for sex in SEXES:
@@ -248,20 +255,44 @@ def _write_markdown_table(df, groups, title, filename, measure):
             vals = []
             for region in REGIONS:
                 found = part[(part["regiao"] == region) & (part["grupo"] == group)]
-                vals.append("—" if found.empty else f"{float(found.iloc[0]['contribuicao_anos']):+.4f}")
-            md.append(f"| {sex} | {CAUSE_LABELS[group]} | " + " | ".join(vals) + " |")
+                vals.append("—" if found.empty else _fmt_pt(found.iloc[0]["contribuicao_anos"]))
+            if group == "todas_as_causas":
+                label = "Mudança total de e₀" if measure == "e0" else "Mudança total de e†"
+            elif group == "parametro_nAx":
+                label = "Parâmetros intrafaixa da tábua (nAx; componente não atribuível a causas)"
+            else:
+                label = CAUSE_LABELS[group]
+            md.append(f"| {sex} | {label} | " + " | ".join(vals) + " |")
+    md.append("")
+    md.append("Fonte: Ministério da Saúde, Sistema de Informações sobre Mortalidade (SIM/DATASUS), 2008 e 2018; IBGE, Projeções da População, revisão 2024.")
+    if measure == "e0":
+        md.append("")
+        md.append("Nota: a contribuição de nAx é apresentada separadamente por representar a mudança dos parâmetros de distribuição intrafaixa da tábua, e não uma causa de óbito. A soma das contribuições por causa e do componente nAx reproduz a mudança oficial de e₀ do IBGE, com erro inferior a 0,0001 ano.")
+    else:
+        md.append("")
+        md.append("Nota: e† foi calculado como a integral da idade à morte ponderada pela distribuição de óbitos, com força de mortalidade constante em cada faixa e grupo aberto 90+. Contribuição negativa indica redução da dispersão. Os resultados devem ser comparados sob essa mesma convenção de cálculo.")
     (OUT / filename).write_text("\n".join(md), encoding="utf-8")
 
 
 def _write_markdown_supp_external(df):
     md = ["# Tabela suplementar — decomposição das causas externas na variação de e₀ dos homens",
-          "", f"Valores em anos; 2008–2018; Horiuchi com {STEPS} passos.", "",
+          "", f"Valores em anos; 2008–2018; decomposição de Horiuchi, Wilmoth e Pletcher (2008), com {STEPS} passos.", "",
           "| Região | Agressões | Transporte | Demais externas | Causas externas | Componente nAx | Mudança total de e₀ | Erro fechamento |",
           "|---|---:|---:|---:|---:|---:|---:|---:|"]
     for row in df.to_dict("records"):
-        md.append("| {regiao} | {agressoes:+.4f} | {transporte:+.4f} | {externas_demais:+.4f} | "
-                  "{causas_externas:+.4f} | {parametro_nAx:+.4f} | {mudanca_total_e0:+.4f} | "
-                  "{erro_fechamento:+.2e} |".format(**row))
+        md.append("| {regiao} | {agressoes} | {transporte} | {externas_demais} | "
+                  "{causas_externas} | {parametro_nAx} | {mudanca_total_e0} | {erro_fechamento} |".format(
+                      regiao=row["regiao"],
+                      agressoes=_fmt_pt(row["agressoes"]),
+                      transporte=_fmt_pt(row["transporte"]),
+                      externas_demais=_fmt_pt(row["externas_demais"]),
+                      causas_externas=_fmt_pt(row["causas_externas"]),
+                      parametro_nAx=_fmt_pt(row["parametro_nAx"]),
+                      mudanca_total_e0=_fmt_pt(row["mudanca_total_e0"]),
+                      erro_fechamento=f'{row["erro_fechamento"]:+.2e}'.replace(".", ","),
+                  ))
+    md.extend(["", "Fonte: Ministério da Saúde, SIM/DATASUS, 2008 e 2018; IBGE, Projeções da População, revisão 2024.",
+               "Nota: o componente nAx é exibido separadamente e não é atribuído às causas externas."])
     (OUT / "TABELA_SUPLEMENTAR_EXTERNAS_HOMENS_E0.md").write_text("\n".join(md), encoding="utf-8")
 
 
@@ -376,7 +407,7 @@ def run() -> None:
     endpoint_df.to_csv(OUT / "MEDIDAS_ENDPOINTES_2008_2018.csv", sep=";", index=False, float_format="%.12f")
 
     _write_markdown_table(table2_df, TABLE2_GROUPS,
-                          "# Tabela 2 — contribuição dos grupos de causas para a variação de e₀",
+                          "# Tabela 2 — contribuição das causas e dos parâmetros nAx para a variação de e₀",
                           "TABELA2_HORIUCI.md", "e0")
     _write_markdown_table(table3_df, TABLE3_GROUPS,
                           "# Tabela 3 — contribuição dos grupos de causas para a variação de e†",
