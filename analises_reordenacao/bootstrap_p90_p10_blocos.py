@@ -58,8 +58,6 @@ def main():
             lookup = {code: i for i, code in enumerate(codes)}
             bidx = [np.array([lookup[x] for x in sorted(block) if x in lookup],
                              dtype=int) for block in blocks]
-            if any(len(x) == 0 for x in bidx):
-                bidx = [x for x in bidx if len(x)]
             values = {}
             for period in PERIODS:
                 part = df[(df.nivel == "microrregiao") &
