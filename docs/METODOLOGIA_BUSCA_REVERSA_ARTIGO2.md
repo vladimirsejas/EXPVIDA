@@ -280,3 +280,8 @@ A regra de encerramento é simples: **nenhum resultado entra como validado sem l
 ---
 
 **Registro de manutenção:** atualizar este documento sempre que uma nova tabela for reconstruída, um arquivo-fonte for confirmado, uma hipótese for refutada ou uma pendência for encerrada. Preservar versões anteriores por commits; não apagar o histórico das decisões.
+
+
+## 11. Auditoria específica das Tabelas 2 e 3 e do painel 557/558
+
+A auditoria específica foi registrada em [`AUDITORIA_RASTREABILIDADE_TABELAS_2_3_E_PAINEL_557_558.md`](AUDITORIA_RASTREABILIDADE_TABELAS_2_3_E_PAINEL_557_558.md). Ela separa a decomposição Horiuchi regional de 2008–2018 (com scripts, insumos e saídas versionados) da Tabela 2 do manuscrito V19 (comparação microrregional 2010–2014 versus 2022–2024), cujo código final de seleção dos grupos e bootstrap ainda precisa ser ligado aos resultados publicados. Também registra as contagens recuperadas de 558, 557 homens e 554 mulheres para o painel `e1–80`, sem presumir que as exclusões sejam idênticas na análise de e₀ do V19.
