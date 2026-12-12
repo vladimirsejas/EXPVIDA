@@ -7,7 +7,7 @@ sys.dont_write_bytecode=True
 # 1. Life expectancy between ages 0 and 80 per microregion and sex, uncorrected, 2000-2004 and 2022-2024.
 # 2. Only microregions with at least 100 deaths in every one of the six periods for that sex.
 # 3. Each period ranked separately and converted to percentiles among the retained microregions.
-# 4. Map shows end percentile minus start percentile; excluded units in grey. Boundaries: IBGE 2022, joined by code.
+# 4. Map shows end percentile minus start percentile; excluded units in grey, lagoons in blue. Boundaries: IBGE 2022, joined by code.
 import tempfile
 import numpy as np, pandas as pd, matplotlib.pyplot as plt, shapefile, zipfile, os
 from matplotlib.path import Path
@@ -32,18 +32,20 @@ for s in (1,2):
     w=d[d.sexo==s].pivot(index='codigo',columns='periodo',values='e0_80').loc[keep]
     pc=lambda x:100*(x.rank()-1)/(len(x)-1)
     out[s]=pc(w['2022-2024'])-pc(w['2000-2004'])
+WATER=set(codes)-set(d.codigo)
+assert WATER=={'43777','43888'}   # Lagoa Mirim, Lagoa dos Patos
 cmap=plt.get_cmap('PuOr'); norm=TwoSlopeNorm(0,-60,60)
-plt.rcParams.update({'font.size':9,'xtick.labelsize':8.5,'axes.labelsize':9,'legend.fontsize':8.5,'savefig.dpi':400,'savefig.bbox':'tight','legend.frameon':False})
+plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9,'xtick.labelsize':8.5,'axes.labelsize':9,'legend.fontsize':8.5,'savefig.dpi':400,'savefig.bbox':'tight','legend.frameon':False})
 fig,axs=plt.subplots(1,2,figsize=(6.85,3.95))
 fig.subplots_adjust(left=0.01,right=0.99,top=0.93,bottom=0.17,wspace=0.02)
 for ax,s,title,lt in zip(axs,(1,2),('Men','Women'),'ab'):
-    fc=[cmap(norm(out[s][c])) if c in out[s].index else (0.45,0.45,0.45,1) for c in codes]
+    fc=[cmap(norm(out[s][c])) if c in out[s].index else ((0.80,0.89,0.96,1) if c in WATER else (0.45,0.45,0.45,1)) for c in codes]
     ax.add_collection(PathCollection(paths,facecolors=fc,edgecolors='#555555',linewidths=0.3))
     ax.set_xlim(-74.3,-34.5); ax.set_ylim(-34,5.6); ax.set_aspect(1/np.cos(np.radians(14))); ax.axis('off')
     ax.text(0,1.0,f'{lt}  {title}',transform=ax.transAxes,fontsize=10,fontweight='bold')
 cax=fig.add_axes([0.22,0.12,0.4,0.03])
 cb=fig.colorbar(plt.cm.ScalarMappable(norm=norm,cmap=cmap),cax=cax,orientation='horizontal',extend='both',ticks=[-60,-30,0,30,60])
 cb.set_label('Change in percentile rank (positive = moved up)')
-fig.legend(handles=[Patch(color=(0.45,0.45,0.45),label='Excluded')],loc='lower right',bbox_to_anchor=(0.92,0.08))
+fig.legend(handles=[Patch(color=(0.45,0.45,0.45),label='Excluded (< 100 deaths)'),Patch(color=(0.80,0.89,0.96),label='Lagoons')],loc='lower right',bbox_to_anchor=(1.0,0.0))
 fig.savefig(RES/'Figure2_map.png')
 plt.close(fig)
