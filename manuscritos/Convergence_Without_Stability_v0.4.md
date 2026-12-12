@@ -6,17 +6,9 @@
 
 ## Abstract
 
-**Background:** Territorial dispersion can decline even as the relative positions of areas change.
+Territorial inequalities in survival may narrow even as territories change their relative positions. This study assessed whether the distribution of temporary life expectancy from birth to age 80 (e0–80) across Brazilian microregions narrowed between 2000–04 and 2022–24 while territorial rankings persisted or changed, and whether patterns differed by sex. We analyzed mortality and population data for six periods from 2000 to 2024 using fixed panels of 557 male and 554 female microregions. Distributional change was measured by the P90–P10 gap, and rank persistence by Spearman correlations between paired microregional values. Uncertainty was estimated with 5,000 graph-contiguous spatial-block bootstrap replications at 20, 40 and 60 blocks, with paired resampling for sex contrasts. The P90–P10 gap declined from 5.08 to 2.91 years among men and from 2.76 to 1.60 among women. Long-term rank persistence was lower among men (ρ=0.218) than women (ρ=0.553); the paired difference was −0.335 (95% interval −0.445 to −0.214). Recent rank persistence was high in both sexes, with no distinguishable sex difference. Mean unweighted e0–80 increased in both panels, although it declined in 199 male and 88 female microregions. Distributional narrowing therefore coexisted with long-term territorial reordering, especially among men; the analysis is descriptive and does not identify causal mechanisms.
 
-**Objective:** To assess whether the narrowing of temporary life expectancy differences across Brazilian microregions between 2000 and 2024 coincided with stable territorial rankings, and whether patterns differed by sex.
-
-**Methods:** We analyzed e0–80 using fixed balanced panels of 557 male and 554 female microregions observed as stable across all six periods. Distributional change was measured by the P90–P10 gap. Rank persistence was measured by Spearman correlations between paired microregional values. Uncertainty for rank correlations, paired sex contrasts and P90–P10 gaps was estimated using 5,000 spatial-block bootstrap replications for graph-contiguous partitions of 20, 40 and 60 blocks. Sex contrasts used paired resampling of the same blocks.
-
-**Results:** Between 2000–04 and 2022–24, the P90–P10 gap declined from 5.08 to 2.91 years among men (endpoint change −2.17; 95% spatial-block interval −2.96 to −1.54 using 40 blocks) and from 2.76 to 1.60 among women (−1.16; −1.48 to −0.86). Over the same interval, rank persistence was lower among men (rho=0.218; 95% interval 0.095–0.348 using 40 blocks) than women (rho=0.553; 0.465–0.640). The paired difference was −0.335 (−0.445 to −0.214), consistent across all three block resolutions. Between 2015–19 and 2022–24, rank persistence was high in both sexes and their difference was not distinguishable from zero. Mean unweighted e0–80 change from 2000–04 to 2022–24 was +0.76 years among men and +0.95 among women, although e0–80 declined in 199 male and 88 female microregions.
-
-**Conclusion:** Distributional narrowing coexisted with long-term territorial reordering, more pronounced among men. Recent rankings were more stable in both sexes. The analysis is descriptive and does not identify causal mechanisms.
-
-**Keywords:** temporary life expectancy; mortality inequalities; rank persistence; spatial demography; microregions; Brazil.
+**Keywords:** temporary life expectancy; mortality inequalities; rank persistence; spatial demography; small areas; Brazil.
 
 ## 1. Introduction
 
@@ -44,7 +36,7 @@ The principal outcome is temporary life expectancy from birth to age 80 (e0–80
 
 For each sex and period, territorial dispersion is summarized by the difference between the 90th and 10th percentiles of the microregional e0–80 distribution (P90–P10). A decline in this percentile gap indicates a narrowing of the central 80% of the observed territorial distribution. We use the term distributional narrowing rather than treating P90–P10 as interchangeable with the conventional standard deviation used in some sigma-convergence studies. The measure does not imply that all territories improved at the same rate or that territorial ranks remained unchanged.
 
-Between 2000–04 and 2022–24, the P90–P10 gap declined from 5.0812 to 2.9068 years among men and from 2.7590 to 1.5992 years among women. All period-specific values were recalculated directly from the frozen analytical file on the fixed balanced panel and are archived in `analises_reordenacao/P90_P10_painel_fixo.csv`. Spatial-block bootstrap intervals for each period-specific gap and for the endpoint change were calculated with 5,000 replications at 20, 40 and 60 blocks; the full results are archived in `analises_reordenacao/bootstrap_p90_p10_blocos_espaciais.csv`, with endpoint-change intervals summarized in `analises_reordenacao/SUPPLEMENTARY_P90_P10_SPATIAL_BOOTSTRAP_V0_4.md`. The bootstrap resamples graph-contiguous blocks and is conditional on the supplied adjacency graph and the observed e0–80 values.
+Between 2000–04 and 2022–24, the P90–P10 gap declined from 5.0812 to 2.9068 years among men and from 2.7590 to 1.5992 years among women. All period-specific values were recalculated directly from the frozen analytical file on the fixed balanced panel and are archived in `analises_reordenacao/P90_P10_painel_fixo.csv`. Spatial-block bootstrap intervals for each period-specific gap and for the endpoint change were calculated with 5,000 replications at 20, 40 and 60 blocks; the full results are archived in `analises_reordenacao/bootstrap_p90_p10_blocos_espaciais.csv`, with full period-specific intervals in Online Resource 1 and machine-readable estimates in Online Resource 2. The bootstrap resamples graph-contiguous blocks and is conditional on the supplied adjacency graph and the observed e0–80 values.
 
 ### 2.4 Rank persistence and reordering
 
@@ -63,7 +55,7 @@ The 555 microregions represented in the adjacency edge list form one connected c
 
 ### 2.6 Quintile transitions
 
-As a descriptive complement, microregions were classified into sex- and period-specific quintiles of e0–80. Transition matrices were calculated for the same three period comparisons. The share remaining in the same quintile and the share moving by at least two quintiles were used to summarize rank mobility. Quintiles are relative to each period's distribution and should not be interpreted as fixed life-expectancy thresholds. The six complete 5×5 count matrices, with row and column totals, are archived in `analises_reordenacao/SUPPLEMENTARY_TABLES_QUINTILE_TRANSITIONS_V0_4.md`; the source machine-readable file is `analises_reordenacao/matrizes_transicao_quintis_painel_fixo.csv`.
+As a descriptive complement, microregions were classified into sex- and period-specific quintiles of e0–80. Transition matrices were calculated for the same three period comparisons. The share remaining in the same quintile and the share moving by at least two quintiles were used to summarize rank mobility. Quintiles are relative to each period's distribution and should not be interpreted as fixed life-expectancy thresholds. The six complete 5×5 count matrices and row/column totals are provided in Online Resource 1; the machine-readable matrices are provided in Online Resource 2.
 
 ### 2.7 Use of an AI language model
 
@@ -93,6 +85,8 @@ Note: n is the number of microregions in the fixed sex-specific panel stable in 
 Table 2 summarizes rank persistence for all three comparisons using the 40-block partition as the primary spatial resolution. Among men, Spearman's correlation was 0.3668 (n=557; 95% interval 0.2533–0.4916) between 2000–04 and 2015–19, and 0.2180 (n=557; 0.0945–0.3480) between 2000–04 and 2022–24. Among women, the corresponding correlations were higher: 0.6269 (n=554; 0.5399–0.7034) and 0.5531 (n=554; 0.4650–0.6400), respectively. Thus, territorial rank persistence over the long term was lower among men.
 
 **Table 2. Spearman rank persistence and 95% spatial-block bootstrap intervals (40 blocks)**
+
+Fig. 1 Territorial dispersion and rank persistence of temporary life expectancy (e0–80) across Brazilian microregions, by sex. Panel (a) shows P90–P10 gaps by period with 95% spatial-block bootstrap intervals (40 blocks). Panel (b) shows Spearman rank correlations between periods with 95% spatial-block bootstrap intervals (40 blocks). Fixed panels: 557 microregions for men and 554 for women.
 
 | Sex | Comparison | n | Spearman rho | 95% interval |
 |---|---|---:|---:|---:|
@@ -197,7 +191,7 @@ Between 2000–04 and 2022–24, the P90–P10 distribution of temporary life ex
 
 ## Data and code availability
 
-The mortality inputs are publicly available from the Ministry of Health's SIM open-data portal (https://dadosabertos.saude.gov.br/dataset/sim). Municipal population-by-age-and-sex estimates are provided through the Ministry of Health/DATASUS population data portal (https://www.gov.br/saude/pt-br/composicao/seidigi/demas/dados-populacionais/dados-populacionais). The territorial framework is documented by IBGE's regional-division materials (https://www.ibge.gov.br/biblioteca/visualizacao/monografias/GEBIS%20-%20RJ/DRB/Divisao%20regional_v01.pdf). The derived microregional analytical file, fixed-panel P90–P10 estimates and spatial-bootstrap intervals, complete fixed-panel quintile transition matrices and their supplementary presentation, adjacency data, territorial crosswalk reconciliation, statistical scripts, common-panel bootstrap sensitivity results, alternative-BFS partition sensitivity outputs, P90–P10 bootstrap results and their supplementary report, and bootstrap reports are archived in the EXPVIDA repository. For double-anonymous peer review, an anonymized repository link should be supplied at submission; the identifying repository link and branch should be disclosed after the review process. The versioned working copy for this manuscript is maintained in the `revisao-artigo-v0.4-2026-12` branch.
+The mortality inputs are publicly available from the Ministry of Health's SIM open-data portal (https://dadosabertos.saude.gov.br/dataset/sim). Municipal population-by-age-and-sex estimates are provided through the Ministry of Health/DATASUS population data portal (https://www.gov.br/saude/pt-br/composicao/seidigi/demas/dados-populacionais/dados-populacionais). The territorial framework is documented by IBGE's regional-division materials. Anonymized supplementary results and machine-readable tables are provided in Online Resources 1 and 2. The executable analysis scripts and source analytical inputs are available from the corresponding author on reasonable request during peer review; a persistent public repository record should be supplied before final publication.
 
 ## Ethics statement
 
