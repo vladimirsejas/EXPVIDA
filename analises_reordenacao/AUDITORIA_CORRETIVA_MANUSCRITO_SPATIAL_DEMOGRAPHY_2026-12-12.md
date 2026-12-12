@@ -53,11 +53,24 @@ Source: `analises_reordenacao/sensibilidade_replicas_particao_espacial.csv`.
 
 Five alternative BFS spanning-tree realizations per resolution were inspected. Long-term contrast intervals remain entirely negative; recent contrast intervals include zero. This does not establish robustness to a fundamentally different graph-partition algorithm.
 
-## 3. New P90–P10 spatial uncertainty analysis
+## 3. P90–P10 spatial uncertainty analysis — completed
 
-Added `analises_reordenacao/bootstrap_p90_p10_blocos.py` and a CI workflow step to calculate 5,000 graph-block bootstrap replications for the P90–P10 gap in each of the six periods and for the 2022–24 minus 2000–04 change, separately by sex, at 20, 40 and 60 blocks.
+Added `analises_reordenacao/bootstrap_p90_p10_blocos.py` and a CI workflow step. GitHub Actions run `49014435529` completed successfully (conclusion: success) on 12 December 2026. It executed 5,000 graph-block bootstrap replications for each of 20, 40 and 60 blocks, separately by sex, producing intervals for all six period-specific P90–P10 gaps and for the 2022–24 minus 2000–04 change.
 
-**Execution status:** the GitHub Actions run was triggered by the commit adding this step. Its numerical results are not certified in this document until the run completes successfully and the output file `analises_reordenacao/bootstrap_p90_p10_blocos_espaciais.csv` is inspected. If the run fails, the P90–P10 intervals remain pending and the manuscript's explicit limitation must remain.
+The archived output is `analises_reordenacao/bootstrap_p90_p10_blocos_espaciais.csv` (42 result rows: 36 period-specific intervals and six endpoint-change intervals). The supplementary interpretation is in `analises_reordenacao/SUPPLEMENTARY_P90_P10_SPATIAL_BOOTSTRAP_V0_4.md`.
+
+Endpoint-change results (2022–24 minus 2000–04):
+
+| Blocks | Sex | Change (years) | 95% interval |
+|---:|---|---:|---:|
+| 20 | Men | −2.1744 | −2.9845 to −1.2665 |
+| 40 | Men | −2.1744 | −2.9604 to −1.5431 |
+| 60 | Men | −2.1744 | −2.8530 to −1.6876 |
+| 20 | Women | −1.1598 | −1.4964 to −0.8036 |
+| 40 | Women | −1.1598 | −1.4842 to −0.8563 |
+| 60 | Women | −1.1598 | −1.4630 to −0.8705 |
+
+All six intervals are entirely below zero. The conclusion that the P90–P10 gap narrowed is stable across the three tested block resolutions. These intervals remain conditional on the supplied adjacency graph and observed e0–80 values; they do not propagate mortality-count, exposure or life-table uncertainty.
 
 ## 4. Scientific issues not silently treated as solved
 
@@ -71,4 +84,4 @@ Added `analises_reordenacao/bootstrap_p90_p10_blocos.py` and a CI workflow step 
 
 ## 5. Submission disposition
 
-The manuscript has been improved and the archived outputs have been cross-checked, but it must not be represented as fully submission-ready while the adjacency provenance, full uncertainty propagation, alternative partition family, complete reference audit and author declarations remain unresolved. The P90–P10 bootstrap result is an additional pending check until the Actions run succeeds and its output is inspected.
+The manuscript has been improved and the archived outputs have been cross-checked, but it must not be represented as fully submission-ready while the adjacency provenance, full uncertainty propagation, alternative partition family, complete reference audit and author declarations remain unresolved. The P90–P10 bootstrap has now been executed and archived. Its conditional spatial-block intervals support endpoint narrowing at all three tested resolutions; they do not close the separate life-table/count uncertainty issue.
