@@ -1,0 +1,50 @@
+life tables reproduce project file
+sex 1 median factor 1.09 signed diff median full-partial 1.46
+sex 2 median factor 1.08 signed diff median full-partial 1.21
+corr x 1 sex 1 gap0 3.89 {'observed': np.float64(0.317), '0-4': np.float64(0.212), '5-14': np.float64(0.313), '15-39': np.float64(0.504), '40-59': np.float64(0.363), '60-79': np.float64(0.341)}
+corr x 1 sex 2 gap0 2.46 {'observed': np.float64(0.585), '0-4': np.float64(0.586), '5-14': np.float64(0.588), '15-39': np.float64(0.573), '40-59': np.float64(0.537), '60-79': np.float64(0.542)}
+corr x 2 sex 1 gap0 3.67 {'observed': np.float64(0.376), '0-4': np.float64(0.239), '5-14': np.float64(0.369), '15-39': np.float64(0.447), '40-59': np.float64(0.428), '60-79': np.float64(0.45)}
+corr x 2 sex 2 gap0 2.62 {'observed': np.float64(0.51), '0-4': np.float64(0.497), '5-14': np.float64(0.514), '15-39': np.float64(0.498), '40-59': np.float64(0.486), '60-79': np.float64(0.505)}
+poisson diff observed [-0.289 -0.416 -0.162]
+poisson diff 0-4 [-0.369 -0.502 -0.228]
+poisson diff 5-14 [-0.294 -0.424 -0.161]
+poisson diff 15-39 [-0.063 -0.172  0.056]
+poisson diff 40-59 [-0.205 -0.326 -0.086]
+poisson diff 60-79 [-0.26  -0.393 -0.128]
+  sex scenario  gap_start  gap_end  change     lo     hi  vs_obs_lo  vs_obs_hi
+  men observed      5.081    2.907  -2.174 -3.019 -1.567      0.000      0.000
+  men      0-4      4.756    2.548  -2.208 -2.921 -1.682     -0.344      0.387
+  men     5-14      4.988    2.819  -2.169 -3.043 -1.624     -0.149      0.093
+  men    15-39      3.901    1.760  -2.141 -2.633 -1.814     -0.385      0.531
+  men    40-59      3.354    2.181  -1.173 -1.728 -0.671      0.757      1.414
+  men    60-79      3.347    2.750  -0.597 -1.342 -0.095      1.240      1.872
+women observed      2.759    1.599  -1.160 -1.501 -0.847      0.000      0.000
+women      0-4      2.428    1.370  -1.058 -1.293 -0.760     -0.038      0.352
+women     5-14      2.755    1.577  -1.178 -1.490 -0.838     -0.086      0.085
+women    15-39      2.542    1.435  -1.107 -1.446 -0.803     -0.115      0.193
+women    40-59      1.986    1.164  -0.823 -1.050 -0.568      0.199      0.520
+women    60-79      1.749    1.132  -0.617 -0.850 -0.427      0.301      0.783
+1 men observed 3.89 2.91 change -0.99
+1 men 0-4 3.76 2.55 change -1.22
+1 men 5-14 3.93 2.82 change -1.11
+1 men 15-39 3.04 1.76 change -1.28
+1 men 40-59 2.76 2.18 change -0.58
+1 men 60-79 3.13 2.75 change -0.38
+1 women observed 2.46 1.6 change -0.86
+1 women 0-4 1.96 1.37 change -0.59
+1 women 5-14 2.44 1.58 change -0.86
+1 women 15-39 2.24 1.44 change -0.81
+1 women 40-59 1.82 1.16 change -0.65
+1 women 60-79 1.77 1.13 change -0.63
+2 men observed 3.67 2.91 change -0.77
+2 men 0-4 3.38 2.55 change -0.83
+2 men 5-14 3.57 2.82 change -0.75
+2 men 15-39 2.56 1.76 change -0.8
+2 men 40-59 2.78 2.18 change -0.6
+2 men 60-79 3.12 2.75 change -0.37
+2 women observed 2.62 1.6 change -1.02
+2 women 0-4 1.94 1.37 change -0.57
+2 women 5-14 2.56 1.58 change -0.98
+2 women 15-39 2.34 1.44 change -0.91
+2 women 40-59 2.01 1.16 change -0.85
+2 women 60-79 2.06 1.13 change -0.93

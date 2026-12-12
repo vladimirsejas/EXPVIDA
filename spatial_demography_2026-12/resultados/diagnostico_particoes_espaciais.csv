@@ -1,0 +1,4 @@
+blocks,n_blocks,min_size,median_size,max_size,singleton_blocks,all_non_singleton_blocks_connected
+20,20,16,27.5,41,0,True
+40,40,6,14.0,22,0,True
+60,60,5,9.0,13,0,True
