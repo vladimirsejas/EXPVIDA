@@ -215,7 +215,7 @@ Boing, A. F., Boing, A. C., Wagner, K. J. P., & Subramanian, S. V. (2020). Narro
 
 Borges, G. M. (2017). Health transition in Brazil: Regional variations and divergence/convergence in mortality. *Cadernos de Saúde Pública, 33*(8), e00080316. https://doi.org/10.1590/0102-311X00080316
 
-Borges, G. M. (2018). Teorías y medidas de convergencia demográfica: una aplicación a nivel subnacional en América Latina. *Notas de Población, 106*, 37–64.
+Borges, G. M. (2018). Teorías y medidas de convergencia demográfica: una aplicación a nivel subnacional en América Latina. *Notas de Población, 45*(106), 37–64. Comisión Económica para América Latina y el Caribe. https://www.cepal.org/es/publicaciones/43794-teorias-medidas-convergencia-demografica-aplicacion-nivel-subnacional-america
 
 Boyle, G. E., & McCarthy, T. G. (1999). Simple measures of convergence in per capita GDP: A note on some further international evidence. *Applied Economics Letters, 6*(6), 343–347. https://doi.org/10.1080/135048599353041
 
